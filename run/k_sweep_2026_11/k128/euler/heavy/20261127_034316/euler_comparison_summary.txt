@@ -1,0 +1,18 @@
+==============================================================================
+Euler framework comparison summary  (100 matrices, first 5 dropped as warm-up)
+==============================================================================
+
+[1] Matching-extraction time vs. BvN baseline (same engine, same matrices)
+    'max-leaf' = slowest single leaf (simulated parallel extraction);
+    'split' = splitting phase (sum over levels of the slowest split), reported separately.
+
+config                        units  split ms max-leaf ms vs baseline   vs lvl     cycle   perms
+------------------------------------------------------------------------------------------------
+bvn_baseline (depth 0)            1         -      574.57       1.000        -      4091     775
+euler_heuristic_ruined_depth1    2.0      9.30      204.01       0.355    0.355      4091    1001
+euler_heuristic_ruined_depth2    4.0     14.37       78.45       0.137    0.385      4091    1324
+euler_heuristic_ruined_depth3    8.0     17.50       33.66       0.059    0.429      4091    1758
+euler_heuristic_ruined_depth4   16.0     19.76       17.48       0.030    0.519      4091    2323
+
+    Halving hypothesis: 'vs lvl' ~= 0.5 means each split level halves the
+    max-leaf extraction time (geometric per-level ratio when depths skip).
