@@ -189,7 +189,9 @@ print("fine grid (drawing only):", {labels[w]: f"{(winf == w).mean() * 100:.1f}%
 # cropping), setups named as the paper names them, and the same legend order as Figure 9.
 from winner_colors import PAPER_RC, paper_name, tex_time, COLORS
 with plt.rc_context(PAPER_RC):
-    W_IN, L_IN, R_IN, MAP_H, BOT_IN, TOP_IN = 3.33, 0.62, 0.16, 1.85, 0.42, 0.06
+    from _venue import FULL_W, SAND
+    # SAND (LIPIcs): the whole text width, the map taller in proportion (Ofek 2026-11-29)
+    W_IN, L_IN, R_IN, MAP_H, BOT_IN, TOP_IN = FULL_W, 0.62, 0.16, 2.4 if SAND else 1.85, 0.42, 0.06
     H_IN = TOP_IN + MAP_H + BOT_IN
     figW = plt.figure(figsize=(W_IN, H_IN))
     axW = figW.add_axes([L_IN / W_IN, BOT_IN / H_IN, (W_IN - L_IN - R_IN) / W_IN, MAP_H / H_IN])

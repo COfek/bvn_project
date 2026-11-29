@@ -19,6 +19,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from _venue import PANEL_W, FONT_PREAMBLE, SIDE_BY_SIDE, PANEL_FS, LEG_NCOL, thin_ticks
+from _venue import LEG_H as _LEG_H
 from matplotlib import patheffects
 from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter, NullFormatter
 
@@ -30,16 +32,15 @@ ENG = [("Hungarian", "#0072B2", "o"), ("GW Dynamic", "#D55E00", "s"),
 RADIX = ["B16", "B8", "B4", "B2"]
 EULER = ["Euler d1", "Euler d2", "Euler d3", "Euler d4"]
 SHORT = {"BvN": "unsplit", **{b: b[1:] for b in RADIX}, **{e: e[-1] for e in EULER}}
-N_TICKS = [500, 700, 1000, 1500, 3000, 5000]
+N_TICKS = thin_ticks([500, 700, 1000, 1500, 3000, 5000])
 T_TICKS = [20, 50, 100, 200, 500, 1000, 2000]
 
-FS = 9
+FS = PANEL_FS
 plt.rcParams.update({
     "font.size": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.labelsize": FS,
     "legend.fontsize": FS, "text.usetex": True, "font.family": "serif",
-    "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{libertine}"
-                           r"\usepackage[libertine]{newtxmath}"})
-ML, MR, MB, MT, LEG_H = 0.50, 0.06, 0.40, 0.06, 0.30   # inches, as Figures 3 and 4
+    "text.latex.preamble": FONT_PREAMBLE})
+ML, MR, MB, MT, LEG_H = 0.50, 0.06, 0.40, 0.06, _LEG_H   # inches, as Figures 3 and 4
 
 res = pd.read_csv(os.path.join(str(REPO), RUN, "tm_workload", "tm_results.csv"))
 res = res[res.regime == REGIME]
@@ -81,7 +82,7 @@ def place_labels(ax, labs):
 
 def figure(branch, tag, offsets, label_a, n_ticks):
     """Two panels, tm_<tag>_a (T against C) and tm_<tag>_b (T against N)."""
-    figs = [plt.subplots(figsize=(3.33, 2.05 + (LEG_H if i == 0 else 0))) for i in range(2)]
+    figs = [plt.subplots(figsize=(PANEL_W, 2.05 + (LEG_H if i == 0 or SIDE_BY_SIDE else 0))) for i in range(2)]
     axes = [ax for _, ax in figs]
     labels = [[], []]
     cfgs = ["BvN"] + branch
@@ -118,11 +119,11 @@ def figure(branch, tag, offsets, label_a, n_ticks):
     for ax, labs in zip(axes, labels):
         place_labels(ax, labs)
     figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
-                      bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, handlelength=0.8,
+                      bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                       handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
     for (fig, _), p in zip(figs, "ab"):
         w, h = fig.get_size_inches()
-        top = MT + (LEG_H if p == "a" else 0)
+        top = MT + (LEG_H if p == "a" or SIDE_BY_SIDE else 0)
         fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
         for e in ("pdf", "png"):
             fig.savefig(os.path.join(str(PLOTS), f"tm_{tag}_{p}.{e}"), dpi=200)

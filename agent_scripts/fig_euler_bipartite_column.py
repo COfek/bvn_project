@@ -18,6 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch, Polygon
+from _venue import FULL_W, FONT_PREAMBLE, SAND
 
 from src.algorithms.euler_splitting import euler_split_once
 from src.utils.matrix_generator import generate_matrix
@@ -26,12 +27,11 @@ OUT = PLOTS
 FS = 9
 plt.rcParams.update({
     "font.size": FS, "legend.fontsize": FS, "text.usetex": True, "font.family": "serif",
-    "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{libertine}"
-                           r"\usepackage[libertine]{newtxmath}"})
+    "text.latex.preamble": FONT_PREAMBLE})
 
 N, SEED, MAXW = 6, 40, 4.0          # the matrix of fig_splitting_paper.py
 C_RED, C_BLUE = "#D62728", "#0072B2"
-X_ROW, X_COL, DY = 0.0, 3.0, 1.0    # vertex columns and row spacing (data units)
+X_ROW, X_COL, DY = 0.0, (4.5 if SAND else 3.0), 1.0   # vertex columns, row spacing (data units)
 UNIT = 0.050                       # width of one edge (data units)
 
 
@@ -85,12 +85,12 @@ D = generate_matrix(N, k=N, max_weight=MAXW, rng=rng).astype(np.int64)
 r_e, b_e = euler_split_once(D, split_method="euler")
 r_h, b_h = euler_split_once(D, split_method="heuristic_ruined")
 
-fig, axes = plt.subplots(1, 2, figsize=(3.57, 3.8))
+fig, axes = plt.subplots(1, 2, figsize=(FULL_W, 3.6) if SAND else (3.57, 3.8))
 ca = draw(axes[0], r_e, b_e, "(a) alternating colouring")
 cb = draw(axes[1], r_h, b_h, "(b) sparse Euler splitting")
 handles = [Patch(color=C_RED, label="red edges"), Patch(color=C_BLUE, label="blue edges")]
 fig.legend(handles=handles, loc="lower center", ncol=2, frameon=False, handlelength=1.5,
-           bbox_to_anchor=(.5, -.02))
+           bbox_to_anchor=(.5, -.06 if SAND else -.02))
 fig.tight_layout(rect=[0, .07, 1, 1], w_pad=0.6)
 for ext in ("pdf", "png"):
     fig.savefig(os.path.join(OUT, f"euler_bipartite_paper.{ext}"), dpi=300, bbox_inches="tight",

@@ -105,7 +105,10 @@ from winner_colors import PAPER_RC, paper_name, tex_time, COLORS
 plt.rcParams.update(PAPER_RC)
 SCALES = [(s, {1.0: r"measured $T_{\mathrm{parallel}}$", 0.125: r"$T_{\mathrm{parallel}}/8$",
                1/64.: r"$T_{\mathrm{parallel}}/64$"}[s]) for s, _ in SCALES]
-W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = 3.33, 0.62, 0.16, 1.2, 0.33, 0.28, 0.42
+from _venue import FULL_W, SAND
+# SAND (LIPIcs): the whole text width, each map a little taller (Ofek 2026-11-29)
+W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = (FULL_W, 0.62, 0.16, 1.4 if SAND else 1.2,
+                                                   0.33, 0.28, 0.42)
 H_IN = TOP_IN + 3 * MAP_H + 2 * GAP_IN + BOT_IN
 fig = plt.figure(figsize=(W_IN, H_IN))
 axes = []

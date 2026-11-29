@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import numpy as np
 
+from _venue import FONT_PREAMBLE
+
 COLORS = {
     "Hungarian unsplit":       "#DDDDDD",
     "Hungarian Euler d1":   "#99DDFF",
@@ -87,8 +89,7 @@ def paper_name(label: str) -> str:
 # (Linux Libertine, 9 pt), at the size it is printed.
 PAPER_RC = {"font.size": 9, "axes.labelsize": 9, "xtick.labelsize": 9, "ytick.labelsize": 9,
             "legend.fontsize": 9, "text.usetex": True, "font.family": "serif",
-            "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{libertine}"
-                                   r"\usepackage[libertine]{newtxmath}"}
+            "text.latex.preamble": FONT_PREAMBLE}
 
 
 def tex_time(v, _p=None):

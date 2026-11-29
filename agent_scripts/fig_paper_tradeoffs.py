@@ -59,17 +59,18 @@ RADIX_KEYS = {"Hungarian": ("max", "maximum"), "WWFA": ("wwfa", "wwfa"), "WFA": 
 # panel labels (a)-(c) as LaTeX subcaptions below each panel. All text is the paper's body font
 # (Linux Libertine, 9 pt) at the size it is printed: the PDF is as wide as the column (3.33 in),
 # so \includegraphics[width=\columnwidth] does not rescale it.
+from _venue import PANEL_W, FONT_PREAMBLE, SIDE_BY_SIDE, PANEL_FS, LEG_NCOL, thin_ticks
+from _venue import LEG_H as _LEG_H
 from matplotlib import patheffects
 from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter, NullFormatter
-FS = 9
+FS = PANEL_FS
 # Text is set by LaTeX with the fonts acmart uses (Linux Libertine, newtxmath), so it is the
 # paper's own font. (Matplotlib draws the Libertine OpenType outlines wrongly.)
 rc = {"font.size": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.labelsize": FS,
       "legend.fontsize": FS, "text.usetex": True, "font.family": "serif",
-      "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{libertine}"
-                             r"\usepackage[libertine]{newtxmath}"}
+      "text.latex.preamble": FONT_PREAMBLE}
 LABELS = ["unsplit"] + [str(B) for B in BASES]
-N_TICKS = [500, 700, 1000, 1500, 3000, 5000]   # Chen K3: more numbers on the axes
+N_TICKS = thin_ticks([500, 700, 1000, 1500, 3000, 5000])   # Chen K3: more numbers on the axes
 T_TICKS = [20, 50, 100, 200, 500, 1000]        # ms
 # where a base label sits, in points from its marker, when the default (3, 3) would hit a point,
 # a line or another label: (panel 0-2, engine, base) -> offset
@@ -91,7 +92,7 @@ LABEL_OFFSET = {(0, "Hungarian", "unsplit"): (-4, 0, "r"), (0, "GW Static", "uns
                 (2, "Hungarian", "unsplit"): (-6, 6), (2, "Hungarian", "2"): (6, -4),
                 (2, "GW Dynamic", "8"): (5, -12), (2, "GW Dynamic", "16"): (3, -11)}
 plt.rcParams.update(rc)
-figs = [plt.subplots(figsize=(3.33, 2.05)) for _ in range(3)]
+figs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(3)]
 axes = [ax for _, ax in figs]
 BASE_LABELS = [[], [], []]   # (x, y, base, colour, offset) per panel, placed after the axes
 S_ALL = []
@@ -178,17 +179,20 @@ for ax, labs in zip(axes, BASE_LABELS):
     place_labels(ax, labs)
 # legend in one row above (a) (Chen K2); panel (c) is no longer in the paper (Chen K8, Ofek
 # 2026-11-25: dropped rather than added to Figure 4 as well), but is still written
-LEG_H = 0.30                                   # inches added on top of (a) for the legend
-figs[0][0].set_size_inches(3.33, 2.05 + LEG_H)
+LEG_H = _LEG_H                                 # inches added on top of (a) for the legend
+figs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
 figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
-                  bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, handlelength=0.8,
+                  bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                   handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
 # the same margins in inches for every panel, so the plotting areas of (a) and (b) line up
 # when stacked (tight_layout fitted each panel to its own tick labels, and they did not)
 ML, MR, MB, MT = 0.50, 0.06, 0.40, 0.06
 for (fig, _), tag in zip(figs, "abc"):
     w, h = fig.get_size_inches()
-    top = MT + (LEG_H if tag == "a" else 0)
+    if SIDE_BY_SIDE and tag != "a":
+        fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
+        w, h = fig.get_size_inches()
+    top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"scaled_tradeoff_{tag}.{e}"), dpi=200)
@@ -216,7 +220,7 @@ DLABELS = ["unsplit"] + [str(d) for d in DEPTHS]
 DEPTH_OFFSET = {(1, "GW Static", "unsplit"): (-4, 0, "r"),
                 (1, "WWFA", "unsplit"): (-5, 0, "r")}   # inside the right edge
 DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
-efigs = [plt.subplots(figsize=(3.33, 2.05)) for _ in range(2)]
+efigs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(2)]
 eaxes = [ax for _, ax in efigs]
 DEPTH_LABELS = [[], []]
 S_ref = None
@@ -263,13 +267,16 @@ for ax, labs in zip(eaxes, DEPTH_LABELS):
     place_labels(ax, labs)
 # legend in one row above (a) and the same fixed margins as Figure 3, so the panels of both
 # figures line up (Chen K9)
-efigs[0][0].set_size_inches(3.33, 2.05 + LEG_H)
+efigs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
 efigs[0][0].legend(*eaxes[0].get_legend_handles_labels(), loc="upper center",
-                   bbox_to_anchor=(0.5, 1.0), ncol=4, frameon=False, handlelength=0.8,
+                   bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                    handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
 for (fig, _), tag in zip(efigs, "ab"):
     w, h = fig.get_size_inches()
-    top = MT + (LEG_H if tag == "a" else 0)
+    if SIDE_BY_SIDE and tag != "a":
+        fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
+        w, h = fig.get_size_inches()
+    top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}.{e}"), dpi=200)

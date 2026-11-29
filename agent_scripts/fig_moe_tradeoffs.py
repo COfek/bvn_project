@@ -22,6 +22,8 @@ import pandas as pd
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from _venue import PANEL_W, FONT_PREAMBLE, PANEL_FS, LEG_NCOL, thin_ticks
+from _venue import LEG_H as _LEG_H
 from matplotlib import patheffects
 from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter, NullFormatter
 
@@ -37,16 +39,15 @@ PANELS = [("MoE throughput", "a", "C"), ("MoE throughput", "b", "N"),
 # one x range per column, so throughput and MMLU line up (Ofek 2026-11-26)
 C_LIM = (0.92, 1.48)
 N_LIM = (650, 25000)
-N_TICKS = [700, 1000, 2000, 5000, 10000, 20000]
+N_TICKS = thin_ticks([700, 1000, 2000, 5000, 10000, 20000])
 T_TICKS = [20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]
 
-FS = 9
+FS = PANEL_FS
 plt.rcParams.update({
     "font.size": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.labelsize": FS,
     "legend.fontsize": FS, "text.usetex": True, "font.family": "serif",
-    "text.latex.preamble": r"\usepackage[T1]{fontenc}\usepackage{libertine}"
-                           r"\usepackage[libertine]{newtxmath}"})
-ML, MR, MB, MT, LEG_H = 0.50, 0.06, 0.40, 0.06, 0.30   # inches, as Figure 3
+    "text.latex.preamble": FONT_PREAMBLE})
+ML, MR, MB, MT, LEG_H = 0.50, 0.06, 0.40, 0.06, _LEG_H   # inches, as Figure 3
 
 res = pd.read_csv(os.path.join(str(REPO), RUN, "moe256", "moe256_results.csv"))
 res["matrix"] = res.trace + " / " + res["sample"].astype(str)
@@ -98,7 +99,7 @@ def place_labels(ax, labs):
 
 
 for fam, tag, xkind in PANELS:
-    fig, ax = plt.subplots(figsize=(3.33, 2.8 + (LEG_H if tag in "ab" else 0)))
+    fig, ax = plt.subplots(figsize=(PANEL_W, 2.8 + (LEG_H if tag in "ab" else 0)))
     labs = []
     S = res[res.regime == fam].groupby("matrix").S.first()
     print(f"{fam}: {len(S)} matrices, S from {S.min():.0f} to {S.max():.0f}")
@@ -154,7 +155,7 @@ for fam, tag, xkind in PANELS:
     place_labels(ax, labs)
     if tag == "a":
         fig.legend(*ax.get_legend_handles_labels(), loc="upper center", bbox_to_anchor=(0.5, 1.0),
-                   ncol=4, frameon=False, handlelength=0.8, handletextpad=0.25, columnspacing=0.7,
+                   ncol=LEG_NCOL, frameon=False, handlelength=0.8, handletextpad=0.25, columnspacing=0.7,
                    borderaxespad=0.1)
     w, h = fig.get_size_inches()
     top = MT + (LEG_H if tag in "ab" else 0)   # (b) as tall as (a): the top row lines up
