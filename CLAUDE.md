@@ -14,6 +14,12 @@ paragraph it quotes, now in the SAND 2027 version of the paper:
 > authors directed this work, verified its output, and take full responsibility for the
 > content, the results and the citations.
 
+Chen must also decide **K17** (his question of 2026-11-23, "check with higher and lower k"): whether
+the k-sweep goes into the paper. Show him `run/k_sweep_2026_11_rerun/analysis/k17_overview.png` and its
+`README.md` (the k = 256 ranking holds for k = 64 to 1024) and ask: a sentence, perhaps with the
+figure, in the appendix, or kept out of the paper. The full request is in the paper repository's
+`.claude/CLAUDE.md`, section "Waiting for Chen".
+
 The live branch of this repository is `euler_splitting`; `master` is far behind it.
 
 ## Start here (new Claude session)
