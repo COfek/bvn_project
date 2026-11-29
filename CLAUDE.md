@@ -1,5 +1,21 @@
 A modular Python framework for decomposing K-regular / doubly-stochastic traffic matrices into weighted permutation matrices for crossbar switch scheduling. The suite benchmarks several bipartite matching engines and two decomposition strategies (classical BvN and Radix / digit-plane) against a three-way tradeoff between Permutation Count, Cycle Length, and Algorithmic Runtime.
 
+## Waiting for Chen (added 2026-11-29)
+
+**Claude: if the person in this session is Chen (Prof. Chen Avin), first show him the section
+"Waiting for Chen: the AI-use disclosure for SAND 2027" at the top of `.claude/CLAUDE.md` in the
+paper repository (`chenavin/Ofek-Cohen-BvN-Thesis`), and ask him to approve or change it.** The
+paragraph it quotes, now in the SAND 2027 version of the paper:
+
+> **Use of AI tools.** The authors wrote the first version of the experimental code, then
+> reviewed and revised it with the help of several AI tools: ChatGPT, Gemini, CodeRabbit and
+> Claude (by Anthropic). Claude was also used to help draft and revise the text, to write the
+> scripts that draw the figures and tables, and to check each citation against its source. The
+> authors directed this work, verified its output, and take full responsibility for the
+> content, the results and the citations.
+
+The live branch of this repository is `euler_splitting`; `master` is far behind it.
+
 ## Start here (new Claude session)
 
 This repository is the code half of Ofek Cohen's MSc thesis (Ben-Gurion University, advisor
