@@ -1,0 +1,13 @@
+[2026-11-29 17:06:05] euler maximum depths 5 6 7 8 10 12 14  starting  cpu_load=5% processes=320
+[2026-11-29 19:17:35] euler maximum  done in 131.5 min  exit 0  cpu_load=0% processes=322
+[2026-11-29 19:17:36] euler heavy depths 5 6 7 8 10 12 14  starting  cpu_load=0% processes=323
+[2026-11-29 20:14:26] euler heavy  done in 56.8 min  exit 0  cpu_load=0% processes=321
+[2026-11-29 20:14:27] euler heavy_static depths 5 6 7 8  starting  cpu_load=0% processes=321
+[2026-11-29 20:26:59] euler heavy_static  done in 12.5 min  exit 0  cpu_load=2% processes=322
+[2026-11-29 20:27:00] euler wwfa depths 5 6 7 8  starting  cpu_load=2% processes=322
+[2026-11-29 20:55:59] euler wwfa  done in 29.0 min  exit 0  cpu_load=0% processes=323
+[2026-11-29 20:55:59] === finished in 3.83 hours ===
+[2026-11-29 20:57:48] ref maximum depth 4 start
+[2026-11-29 21:00:31] ref maximum depth 4 exit 0
+[2026-11-29 21:00:32] ref heavy depth 4 start
+[2026-11-29 21:04:40] ref heavy depth 4 exit 0

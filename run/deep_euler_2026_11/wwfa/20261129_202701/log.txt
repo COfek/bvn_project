@@ -1,0 +1,28 @@
+[2026-11-29 20:27:01] [INFO] [__main__] Run directory: run\deep_euler_2026_11\wwfa\20261129_202701 |  Engine: euler_bvn | Bases: []
+[2026-11-29 20:27:01] [INFO] [bvn.timer] [bold green]Starting:[/bold green] Running Decomposition Experiment
+[2026-11-29 20:27:01] [INFO] [src.runner] Starting Experiment | n=256, matrices=105, parallel=False
+[2026-11-29 20:28:21] [INFO] [src.runner] Progress: 5/105 matrices processed (5%)
+[2026-11-29 20:29:42] [INFO] [src.runner] Progress: 10/105 matrices processed (10%)
+[2026-11-29 20:31:01] [INFO] [src.runner] Progress: 15/105 matrices processed (14%)
+[2026-11-29 20:32:23] [INFO] [src.runner] Progress: 20/105 matrices processed (19%)
+[2026-11-29 20:33:43] [INFO] [src.runner] Progress: 25/105 matrices processed (24%)
+[2026-11-29 20:35:04] [INFO] [src.runner] Progress: 30/105 matrices processed (29%)
+[2026-11-29 20:36:26] [INFO] [src.runner] Progress: 35/105 matrices processed (33%)
+[2026-11-29 20:37:48] [INFO] [src.runner] Progress: 40/105 matrices processed (38%)
+[2026-11-29 20:39:12] [INFO] [src.runner] Progress: 45/105 matrices processed (43%)
+[2026-11-29 20:40:34] [INFO] [src.runner] Progress: 50/105 matrices processed (48%)
+[2026-11-29 20:41:59] [INFO] [src.runner] Progress: 55/105 matrices processed (52%)
+[2026-11-29 20:43:21] [INFO] [src.runner] Progress: 60/105 matrices processed (57%)
+[2026-11-29 20:44:46] [INFO] [src.runner] Progress: 65/105 matrices processed (62%)
+[2026-11-29 20:46:07] [INFO] [src.runner] Progress: 70/105 matrices processed (67%)
+[2026-11-29 20:47:29] [INFO] [src.runner] Progress: 75/105 matrices processed (71%)
+[2026-11-29 20:48:53] [INFO] [src.runner] Progress: 80/105 matrices processed (76%)
+[2026-11-29 20:50:18] [INFO] [src.runner] Progress: 85/105 matrices processed (81%)
+[2026-11-29 20:51:44] [INFO] [src.runner] Progress: 90/105 matrices processed (86%)
+[2026-11-29 20:53:08] [INFO] [src.runner] Progress: 95/105 matrices processed (90%)
+[2026-11-29 20:54:33] [INFO] [src.runner] Progress: 100/105 matrices processed (95%)
+[2026-11-29 20:55:58] [INFO] [src.runner] Progress: 105/105 matrices processed (100%)
+[2026-11-29 20:55:58] [INFO] [src.runner] Experiment completed successfully.
+[2026-11-29 20:55:58] [INFO] [bvn.timer] [bold green]Finished:[/bold green] Running Decomposition Experiment in [cyan]1737.027[/cyan] seconds
+[2026-11-29 20:55:58] [INFO] [__main__] Saved CSV: run\deep_euler_2026_11\wwfa\20261129_202701\results_stats.csv
+[2026-11-29 20:55:58] [INFO] [__main__] Saved comparison summary: run\deep_euler_2026_11\wwfa\20261129_202701\euler_comparison_summary.txt

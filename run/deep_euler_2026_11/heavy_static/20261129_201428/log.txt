@@ -1,0 +1,28 @@
+[2026-11-29 20:14:28] [INFO] [__main__] Run directory: run\deep_euler_2026_11\heavy_static\20261129_201428 |  Engine: euler_bvn | Bases: []
+[2026-11-29 20:14:28] [INFO] [bvn.timer] [bold green]Starting:[/bold green] Running Decomposition Experiment
+[2026-11-29 20:14:28] [INFO] [src.runner] Starting Experiment | n=256, matrices=105, parallel=False
+[2026-11-29 20:15:05] [INFO] [src.runner] Progress: 5/105 matrices processed (5%)
+[2026-11-29 20:15:41] [INFO] [src.runner] Progress: 10/105 matrices processed (10%)
+[2026-11-29 20:16:16] [INFO] [src.runner] Progress: 15/105 matrices processed (14%)
+[2026-11-29 20:16:51] [INFO] [src.runner] Progress: 20/105 matrices processed (19%)
+[2026-11-29 20:17:26] [INFO] [src.runner] Progress: 25/105 matrices processed (24%)
+[2026-11-29 20:18:02] [INFO] [src.runner] Progress: 30/105 matrices processed (29%)
+[2026-11-29 20:18:38] [INFO] [src.runner] Progress: 35/105 matrices processed (33%)
+[2026-11-29 20:19:13] [INFO] [src.runner] Progress: 40/105 matrices processed (38%)
+[2026-11-29 20:19:49] [INFO] [src.runner] Progress: 45/105 matrices processed (43%)
+[2026-11-29 20:20:24] [INFO] [src.runner] Progress: 50/105 matrices processed (48%)
+[2026-11-29 20:21:00] [INFO] [src.runner] Progress: 55/105 matrices processed (52%)
+[2026-11-29 20:21:36] [INFO] [src.runner] Progress: 60/105 matrices processed (57%)
+[2026-11-29 20:22:12] [INFO] [src.runner] Progress: 65/105 matrices processed (62%)
+[2026-11-29 20:22:46] [INFO] [src.runner] Progress: 70/105 matrices processed (67%)
+[2026-11-29 20:23:21] [INFO] [src.runner] Progress: 75/105 matrices processed (71%)
+[2026-11-29 20:23:57] [INFO] [src.runner] Progress: 80/105 matrices processed (76%)
+[2026-11-29 20:24:34] [INFO] [src.runner] Progress: 85/105 matrices processed (81%)
+[2026-11-29 20:25:10] [INFO] [src.runner] Progress: 90/105 matrices processed (86%)
+[2026-11-29 20:25:45] [INFO] [src.runner] Progress: 95/105 matrices processed (90%)
+[2026-11-29 20:26:22] [INFO] [src.runner] Progress: 100/105 matrices processed (95%)
+[2026-11-29 20:26:58] [INFO] [src.runner] Progress: 105/105 matrices processed (100%)
+[2026-11-29 20:26:58] [INFO] [src.runner] Experiment completed successfully.
+[2026-11-29 20:26:58] [INFO] [bvn.timer] [bold green]Finished:[/bold green] Running Decomposition Experiment in [cyan]749.706[/cyan] seconds
+[2026-11-29 20:26:58] [INFO] [__main__] Saved CSV: run\deep_euler_2026_11\heavy_static\20261129_201428\results_stats.csv
+[2026-11-29 20:26:58] [INFO] [__main__] Saved comparison summary: run\deep_euler_2026_11\heavy_static\20261129_201428\euler_comparison_summary.txt
