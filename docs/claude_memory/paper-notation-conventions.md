@@ -9,7 +9,7 @@ metadata:
 ---
 
 Notation decided in Chen Avin's review of the paper (2026-08-29 session) and applied
-throughout `main_paper_with_comments.tex`:
+throughout `main_paper.tex`:
 
 - **Configurations vs permutations.** `\mathcal{C}_n` is the set of *partial permutation
   matrices* (at most one 1 per row and column) — this is what a switch configuration is.

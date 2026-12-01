@@ -1,54 +1,37 @@
 ---
 name: paper-working-files
-description: "Which paper file to edit, how it syncs to Overleaf via GitHub, and what is parked rather than deleted"
-metadata: 
+description: "Which paper files to edit, the folder layout since 2026-12-01, how it syncs to Overleaf, how to build"
+metadata:
   node_type: memory
   type: project
   originSessionId: 26bcde8f-a14e-4d6d-9736-b16700cca933
-  modified: 2026-08-29T09:28:49.864Z
+  modified: 2026-12-01T14:57:29.486Z
 ---
 
-As of 2026-08-29, in the author's local working folder `../paper/` (next to the paper repository):
+As of 2026-12-01 (Ofek: "only the final documents that I wanna present" in the root):
 
-- **`main_paper_with_comments.tex` is the working file** — it is Chen Avin's copy, carrying
-  the `\chen{}` macro. `main_paper.tex` is kept byte-identical by copying after each edit.
-  `overleaf_updated.tex` is a dated snapshot of Overleaf and is *behind*, not ahead.
-- The folder is now **its own git repo** (initialised this session; `.gitignore` covers
-  LaTeX build artifacts, root-level compiled PDFs, and the raster `plots/` folder). Commit
-  each accepted change separately.
-- **Overleaf is synced through GitHub (since 2026-09-24).** Chen linked the Overleaf
-  project to the private repo `chenavin/Ofek-Cohen-BvN-Thesis` (COfek has write access).
-  The local repo's history is NOT pushed there: remote `overleaf` plus a worktree
-  `Thesis\paper_overleaf` on branch `overleaf-main`. Publish with
-  `bash paper/push_overleaf.sh "msg"` (or `--dry-run`); it copies the files Overleaf tracks
-  plus anything `main_paper.tex` references, commits, pushes. If Overleaf has new commits
-  (Chen edited there) it stops; merge those into `main_paper_with_comments.tex`, then rerun
-  with `--integrated`. After a push, Ofek clicks Menu > GitHub > Pull GitHub changes in
-  Overleaf. The old `overleaf` git tag is obsolete.
-- **The paper needs 14 files to build**: `main_paper.tex`, five `\input` tables
-  (`tab_results_summary`, `tab_euler_all_engines`, `tab_euler_vs_radix`, `tm_tab_comparison`,
-  `moe_tab_summary`), and eight PDFs in `plots_pdf/`. The bibliography is inline — no `.bib`.
-  Everything else in the folder is superseded. It is **not** self-contained; an earlier
-  claim that it was came from a grep that silently failed.
-- **Parked, not deleted:** step-size strategies. §5.4 and §6.5 are commented out with
-  banners, because the framework now presents two choices (splitting, engine) after Chen
-  commented out the third. The data and `strategy_full_table.tex` still exist. Restoring is
-  one uncomment plus putting the sentence back in "The pipeline is a product".
-- **Still unwritten:** Abstract, Chapter 1, Chapter 2 (Background and Related Work),
-  Chapter 8. Six bibliography entries are defined but uncited (`hopcroftkarp1973`,
-  `chang2000`, `keslassy2003`, `avinschmid2025`, `harvest`, `wu2026`) — all waiting on
-  Chapter 2. Ofek's instruction: anything needing Chapter 2 waits.
+- **Root of `Thesis\paper\` (local git repo, branch master) holds only** `main_paper.tex`,
+  `sand2027_regular.tex`, `sand2027_short.tex` and their PDFs. Edit these directly.
+  `main_paper_with_comments.tex` is GONE (it was a byte-identical twin; in git history).
+- Folders: `tables/` (generated tables; scripts write there via `_paths.TABLES`), `bib/`
+  (references.bib, references_sand.bib), `lipics/` (class + 3 logos; the SAND files set
+  `\makeatletter\def\input@path{{lipics/}}\makeatother` before `\documentclass`, because the class
+  finds its logos by plain name), `plots_pdf/`, `plots_pdf_sand/`, `figure_options/`, and locally
+  only `archive/` (old drafts: archive/drafts_2026), `notes/` (HANDOFF.md etc.), `tools/`.
+- **Build:** `latexmk -pdf -f -interaction=nonstopmode -silent <file>.tex` in `paper/`;
+  `paper/.latexmkrc` puts aux files in `build/` ($bibtex_fudge = 0 so `bib/...` resolves). `-f` is
+  needed for main_paper: references.bib's "@entries" comment makes BibTeX report an error.
+- **Overleaf** (`chenavin/Ofek-Cohen-BvN-Thesis`): worktree `Thesis\paper_overleaf` on branch
+  `overleaf-main`, same layout (root = the three papers + README.md). Publish with
+  `bash paper/tools/push_overleaf.sh "msg"` (or `--dry-run`); first move
+  `paper_overleaf/.claude/reviews/cold_2026-11-07.md` out (the script does `git add -A`) and back
+  after. It copies files Overleaf tracks plus what the three papers reference; a NEW file is
+  picked up only if a paper references it. If Overleaf has unseen commits it stops; merge, rerun
+  with `--integrated`. Ofek then pulls in Overleaf (Menu > GitHub > Pull GitHub changes).
+- `sand2027_short.tex` is the 15-page cut copy (Ofek 2026-12-01), on Overleaf since f2365c3;
+  `sand2027_regular.tex` is the full SAND version. Changes to one are not carried to the other.
 
-**Why:** work was applied to the wrong file for three whole comments before the working
-file was identified, and the two copies had diverged in both directions.
+**Why:** the root was 130+ files and work once went to the wrong copy of the paper.
 
-**How to apply:** edit `main_paper_with_comments.tex`, copy over `main_paper.tex`, compile
-twice, commit. See [[paper-writing-principles]] and [[paper-notation-conventions]].
-
-**Claude setup lives in the paper repo (since 2026-09-24).** `paper_overleaf/.claude/CLAUDE.md`
-holds Ofek's five strict rules (precision/no contradictions, be critical of both of us,
-report every change, never touch Chen's or Ofek's comments or `\ready`/`\TODO`, readability
-with "where" clauses and "we tested"). `Thesis/CLAUDE.md` only imports it. The seven paper
-agents are copied to `paper_overleaf/.claude/agents/` (originals still in bvn_project).
-Skills load only from the session's start dir up to its git root, so for the repo's skills
-to load, sessions should start in `paper_overleaf/` (or `Thesis/`).
+**How to apply:** edit the paper in `paper/`, compile, commit in `paper/`, push with the tools
+script. See [[paper-writing-principles]] and [[paper-notation-conventions]].
