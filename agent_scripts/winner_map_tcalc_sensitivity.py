@@ -67,7 +67,9 @@ TC, R = np.meshgrid(tcfg, rgrid)
 
 # Fine sweep of the computation-time budget; only the PANELS are drawn, the rest
 # are printed so the shares quoted in the text can be checked.
-PANELS = (1.0, 0.125, 1/64.)
+# the two reduced budgets drawn next to the measured one; BVN_PANELS=64,256 for the shortened SAND
+# copy (Ofek 2026-12-01: "can you change the division to tparallel/64 and /256")
+PANELS = (1.0,) + tuple(1 / int(d) for d in _os.environ.get("BVN_PANELS", "8,64").split(","))
 SCALES = [
     (1.0,     r"$T_{\mathrm{parallel}}$ (full)"),
     (0.25,    r"$T_{\mathrm{parallel}}/4$"),
@@ -76,6 +78,7 @@ SCALES = [
     (1/32.,   r"$T_{\mathrm{parallel}}/32$"),
     (1/64.,   r"$T_{\mathrm{parallel}}/64$"),
     (1/128.,  r"$T_{\mathrm{parallel}}/128$"),
+    (1/256.,  r"$T_{\mathrm{parallel}}/256$"),
     (0.0,     r"$T_{\mathrm{parallel}}=0$ (prescheduled)"),
 ]
 bvn_i = labels.index("Hungarian unsplit")
@@ -112,8 +115,8 @@ TCf, Rf = np.meshgrid(np.logspace(LO, 0, FINE), np.logspace(np.log10(5), 3, FINE
 # cropping), setups named as the paper names them, titles all in the same weight.
 from winner_colors import PAPER_RC, paper_name, tex_time, COLORS
 plt.rcParams.update(PAPER_RC)
-SCALES = [(s, {1.0: r"measured $T_{\mathrm{parallel}}$", 0.125: r"$T_{\mathrm{parallel}}/8$",
-               1/64.: r"$T_{\mathrm{parallel}}/64$"}[s]) for s, _ in SCALES]
+SCALES = [(s, r"measured $T_{\mathrm{parallel}}$" if s == 1.0
+           else rf"$T_{{\mathrm{{parallel}}}}/{round(1 / s)}$") for s, _ in SCALES]
 from _venue import FULL_W, SAND
 # SAND (LIPIcs): the whole text width, each map a little taller (Ofek 2026-11-29)
 W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = (FULL_W, 0.62, 0.16, 1.4 if SAND else 1.2,
