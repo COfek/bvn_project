@@ -75,49 +75,64 @@ def name(s):
 
 front = [s for s in ALL if not dominated(s, ALL)]
 assert len(ALL) == 36, len(ALL)
+# Radix alone (Ofek 2026-12-01: "only show me radix and not mixed with euler"): the pool is the
+# unsplit decompositions and the Radix bases, 20 setups
+front_r = [s for s in R if not dominated(s, R)]
+assert len(R) == 20, len(R)
 
-fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
-OFF = {("C", "WWFA", "B4"): (6, -10), ("C", "GW Static", "B4"): (6, 4),
-       ("N", "WWFA", "B4"): (6, -10), ("N", "GW Static", "B4"): (6, 4),
-       ("C", "Hungarian", "d4"): (6, 6), ("C", "GW Dynamic", "d4"): (6, 0),
-       ("C", "GW Static", "d3"): (6, -5), ("C", "GW Static", "d4"): (6, -11),
-       ("N", "Hungarian", "B4"): (6, 6), ("N", "Hungarian", "d3"): (7, -5),
-       ("N", "Hungarian", "d4"): (-7, -6), ("N", "GW Dynamic", "d4"): (-6, -11),
-       ("N", "GW Static", "d3"): (-7, 7), ("N", "GW Static", "d4"): (-7, -6)}
-for ax, xk in zip(axes, ("C", "N")):
-    for s in front:
-        ax.plot(s[xk], s["T"], MKS[s["split"]], color=COL[s["eng"]], ms=8, markeredgecolor="k",
-                markeredgewidth=.4)
-        lab = s["lab"].replace("B", "$B$=").replace("d", "depth ")
-        dx, dy = OFF.get((xk, s["eng"], s["lab"]), (6, 2))
-        ax.annotate(f"{s['eng']}, {lab}", (s[xk], s["T"]), xytext=(dx, dy),
-                    textcoords="offset points", color=COL[s["eng"]], fontsize=7.5,
-                    ha="right" if dx < 0 else "left", va="center")
-    ax.set_yscale("log")
-    ax.yaxis.set_minor_locator(NullLocator())
-    ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    lo, hi = ax.get_ylim()
-    ax.yaxis.set_major_locator(FixedLocator([t for t in (10, 20, 50, 100, 200, 500, 1000)
-                                             if lo <= t <= hi]))
-    ax.set_ylabel(r"$T_{\mathrm{parallel}}$ [ms]")
-    ax.grid(True, ls=":", lw=.4, alpha=.7)
-axes[0].axvline(S, color="gray", ls=":", lw=1)
-axes[0].set_xlabel("cycle length $C$")
-axes[1].set_xscale("log")
-axes[1].xaxis.set_minor_locator(NullLocator())
-axes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-lo, hi = axes[1].get_xlim()
-axes[1].xaxis.set_major_locator(FixedLocator([t for t in (500, 700, 1000, 2000, 3000, 5000, 10000)
-                                              if lo <= t <= hi]))
-axes[1].set_xlabel("number of configurations $N$")
-hand = [Line2D([], [], marker="o", ls="", color=c, label=e, ms=7) for e, c in COL.items()]
-hand += [Line2D([], [], marker=m, ls="", color="0.5", label=k, ms=7) for k, m in MKS.items()]
-fig.legend(handles=hand, loc="upper center", ncol=7, frameon=False, fontsize=9)
-fig.suptitle(f"The {len(front)} setups no other setup beats on all of $T$, $C$ and $N$ "
-             f"({len(ALL) - len(front)} of {len(ALL)} dropped)", y=0.9, fontsize=10)
-fig.tight_layout(rect=(0, 0, 1, 0.86))
-fig.savefig(OUT / "non_dominated.png", dpi=160)
-plt.close(fig)
+
+def draw(front, pool, fname, what, off=None):
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    OFF = {("C", "WWFA", "B4"): (6, -10), ("C", "GW Static", "B4"): (6, 4),
+           ("N", "WWFA", "B4"): (6, -10), ("N", "GW Static", "B4"): (6, 4),
+           ("C", "Hungarian", "d4"): (6, 6), ("C", "GW Dynamic", "d4"): (6, 0),
+           ("C", "GW Static", "d3"): (6, -5), ("C", "GW Static", "d4"): (6, -11),
+           ("N", "Hungarian", "B4"): (6, 6), ("N", "Hungarian", "d3"): (7, -5),
+           ("N", "Hungarian", "d4"): (-7, -6), ("N", "GW Dynamic", "d4"): (-6, -11),
+           ("N", "GW Static", "d3"): (-7, 7), ("N", "GW Static", "d4"): (-7, -6)}
+    for ax, xk in zip(axes, ("C", "N")):
+        for s in front:
+            ax.plot(s[xk], s["T"], MKS[s["split"]], color=COL[s["eng"]], ms=8, markeredgecolor="k",
+                    markeredgewidth=.4)
+            lab = s["lab"].replace("B", "$B$=").replace("d", "depth ")
+            dx, dy = {**OFF, **(off or {})}.get((xk, s["eng"], s["lab"]), (6, 2))
+            ax.annotate(f"{s['eng']}, {lab}", (s[xk], s["T"]), xytext=(dx, dy),
+                        textcoords="offset points", color=COL[s["eng"]], fontsize=7.5,
+                        ha="right" if dx < 0 else "left", va="center")
+        ax.set_yscale("log")
+        ax.yaxis.set_minor_locator(NullLocator())
+        ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+        lo, hi = ax.get_ylim()
+        ax.yaxis.set_major_locator(FixedLocator([t for t in (10, 20, 50, 100, 200, 500, 1000)
+                                                 if lo <= t <= hi]))
+        ax.set_ylabel(r"$T_{\mathrm{parallel}}$ [ms]")
+        ax.grid(True, ls=":", lw=.4, alpha=.7)
+    axes[0].axvline(S, color="gray", ls=":", lw=1)
+    axes[0].set_xlabel("cycle length $C$")
+    axes[1].set_xscale("log")
+    axes[1].xaxis.set_minor_locator(NullLocator())
+    axes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    lo, hi = axes[1].get_xlim()
+    axes[1].xaxis.set_major_locator(FixedLocator([t for t in (500, 700, 1000, 2000, 3000, 5000, 10000)
+                                                  if lo <= t <= hi]))
+    axes[1].set_xlabel("number of configurations $N$")
+    hand = [Line2D([], [], marker="o", ls="", color=c, label=e, ms=7) for e, c in COL.items()]
+    hand += [Line2D([], [], marker=m, ls="", color="0.5", label=k, ms=7) for k, m in MKS.items()
+             if any(s["split"] == k for s in front)]
+    fig.legend(handles=hand, loc="upper center", ncol=7, frameon=False, fontsize=9)
+    fig.suptitle(f"{what}: the {len(front)} setups no other setup in it beats on all of $T$, $C$ and $N$ "
+                 f"({len(pool) - len(front)} of {len(pool)} dropped)", y=0.9, fontsize=10)
+    fig.tight_layout(rect=(0, 0, 1, 0.86))
+    fig.savefig(OUT / fname, dpi=160)
+    plt.close(fig)
+
+
+
+draw(front, ALL, "non_dominated.png", "All 36 setups")
+draw(front_r, R, "non_dominated_radix.png", "Radix and unsplit only",
+     off={("N", "Hungarian", "B4"): (5, -15), ("N", "GW Dynamic", "B4"): (6, -7),
+          ("N", "GW Static", "B16"): (6, 6), ("N", "GW Static", "unsplit"): (-7, 0),
+          ("C", "GW Dynamic", "B4"): (6, 5), ("C", "Hungarian", "B4"): (6, -5)})
 
 lines = [
     "# Non-dominated setups (preview, not in any paper)",
@@ -137,6 +152,17 @@ lines = [
 ]
 for s in sorted(front, key=lambda s: s["T"]):
     lines.append(f"| {name(s)} | {s['T']:g} | {s['C']:g} | {s['N']:g} |")
-lines += ["", "Figure: `non_dominated.png` (T against C, and T against N)."]
+lines += ["", "Figure: `non_dominated.png` (T against C, and T against N).", "",
+          "## Radix alone",
+          "",
+          "The same rule with the pool restricted to the unsplit decompositions and the Radix bases",
+          f"(20 setups, no Euler). **{len(front_r)} of them are not dominated:**",
+          "",
+          "| Setup | T_parallel (ms) | C | N |",
+          "|---|---:|---:|---:|"]
+for s in sorted(front_r, key=lambda s: s["T"]):
+    lines.append(f"| {name(s)} | {s['T']:g} | {s['C']:g} | {s['N']:g} |")
+lines += ["", "Figure: `non_dominated_radix.png`."]
 (OUT / "README.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 print(len(front), "non-dominated:", [name(s) for s in front])
+print(len(front_r), "non-dominated, Radix only:", [name(s) for s in front_r])
