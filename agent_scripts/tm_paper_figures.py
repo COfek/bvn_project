@@ -6,7 +6,7 @@ Reads   run/tm_workload/tm_summary.csv   (produced by tm_workload_experiment.py)
 Writes  paper/plots_pdf/tm_*.pdf|png     and paper/tm_tab_*.tex
 """
 from __future__ import annotations
-from _paths import PAPER, PLOTS, REPO  # repository-relative paths
+from _paths import PAPER, PLOTS, REPO, TABLES  # repository-relative paths
 import os
 import numpy as np
 import pandas as pd
@@ -351,7 +351,7 @@ def tab_framework(regime, order, fname, unit_col="Runtime (ms)"):
             L.append(f"  & {lbl} & {rt} & {cc} & {nn} " + r"\\")
         L.append(r"\midrule" if i < len(ENG)-1 else r"\bottomrule")
     L.append(r"\end{tabular}")
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print(f"wrote {fname}")
 
 
@@ -380,7 +380,7 @@ def tab_euler_vs_radix(regime, fname="tm_tab_euler_vs_radix.tex"):
         if i % 2 == 1 and i < len(rows)-1:
             L.append(r"\midrule")
     L += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print(f"wrote {fname}")
 
 
@@ -403,7 +403,7 @@ def tab_compare(a=PRIMARY, b=BASELINE, fname="tm_tab_comparison.tex"):
                      f"{rb.C/S_of(b):.3f} " + r"\\")
         L.append(r"\midrule" if i < len(ENG)-1 else r"\bottomrule")
     L.append(r"\end{tabular}")
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print(f"wrote {fname}")
 
 

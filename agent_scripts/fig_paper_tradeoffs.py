@@ -27,7 +27,12 @@ import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "serif"})
 ROOT = str(REPO)
 PLOTS = str(PLOTS)
-ENG = [("Hungarian", "#0072B2", "o"), ("GW Dynamic", "#D55E00", "s"),
+# panel height in inches, and a suffix for every file name: the shortened SAND copy draws
+# Figures 2 and 3 a quarter shorter with BVN_PANEL_H=1.55 BVN_OUT_SUFFIX=_short (Ofek 2026-12-01),
+# leaving the files of the full-length papers as they are
+PANEL_H = float(os.environ.get("BVN_PANEL_H", "2.05"))
+SUF = os.environ.get("BVN_OUT_SUFFIX", "")
+ENG =[("Hungarian", "#0072B2", "o"), ("GW Dynamic", "#D55E00", "s"),
        ("GW Static", "#009E73", "^"), ("WFA", "#CC79A7", "D")]
 # the workloads of a rerun live under BVN_RUN_ROOT (default run/), as their campaign scripts write them
 RUN = os.environ.get("BVN_RUN_ROOT", "run")
@@ -101,8 +106,12 @@ LABEL_OFFSET.update({
     (3, "Hungarian", "4"): (2, -10),
     (3, "WWFA", "2"): (3, 4), (3, "GW Static", "2"): (-4, 4, "r"), (3, "GW Dynamic", "2"): (-4, -5, "r"),
     (3, "Hungarian", "2"): (2, -10)})
+if PANEL_H < 2.0:   # the shorter panels of the shortened SAND copy: the four "unsplit" labels of
+    # (a) no longer fit one under another at the left, so WWFA's goes to the right of its point
+    LABEL_OFFSET.update({(0, "WWFA", "unsplit"): (5, 2), (0, "GW Dynamic", "unsplit"): (-4, 2, "r"),
+                         (0, "GW Static", "unsplit"): (-4, -3, "r")})
 plt.rcParams.update(rc)
-figs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(4)]
+figs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(4)]
 axes = [ax for _, ax in figs]
 BASE_LABELS = [[], [], [], []]   # (x, y, base, colour, offset) per panel, placed after the axes
 S_ALL = []
@@ -217,7 +226,7 @@ def legend_strip(handles, labels, name):
     fl.legend(handles, labels, loc="center", ncol=len(labels), frameon=False, handlelength=0.8,
               handletextpad=0.3, columnspacing=1.6, borderaxespad=0)
     for e in ("pdf", "png"):
-        fl.savefig(os.path.join(PLOTS, f"{name}.{e}"), dpi=200)
+        fl.savefig(os.path.join(PLOTS, f"{name}{SUF}.{e}"), dpi=200)
     plt.close(fl)
 
 
@@ -225,7 +234,7 @@ if SIDE_BY_SIDE:
     legend_strip(*axes[0].get_legend_handles_labels(), "tradeoff_legend")
     LEG_H = 0.0
 else:
-    figs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
+    figs[0][0].set_size_inches(PANEL_W, PANEL_H + LEG_H)
     figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
                       bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                       handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
@@ -235,12 +244,12 @@ ML, MR, MB, MT = 0.50, 0.06, 0.40, 0.06
 for (fig, _), tag in zip(figs, "abcd"):
     w, h = fig.get_size_inches()
     if SIDE_BY_SIDE and tag != "a":
-        fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
+        fig.set_size_inches(PANEL_W, PANEL_H + LEG_H)
         w, h = fig.get_size_inches()
     top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
     for e in ("pdf", "png"):
-        fig.savefig(os.path.join(PLOTS, f"scaled_tradeoff_{tag}.{e}"), dpi=200)
+        fig.savefig(os.path.join(PLOTS, f"scaled_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
 print("saved scaled_tradeoff_a/b/c (three panels, one column wide each)")
 
@@ -266,7 +275,7 @@ DEPTH_OFFSET = {(1, "GW Static", "unsplit"): (-4, 0, "r"),
                 (1, "WWFA", "unsplit"): (-5, 0, "r"),   # inside the right edge
                 (2, "WWFA", "unsplit"): (-5, 0, "r")}
 DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
-efigs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(3)]
+efigs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
 DEPTH_LABELS = [[], [], []]
 S_ref = None
@@ -335,18 +344,18 @@ for ax, labs in zip(eaxes, DEPTH_LABELS):
 # legend in one row above (a) and the same fixed margins as Figure 3, so the panels of both
 # figures line up (Chen K9)
 if not SIDE_BY_SIDE:   # SAND: the strip tradeoff_legend, drawn with Figure 3, serves this figure too
-    efigs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
+    efigs[0][0].set_size_inches(PANEL_W, PANEL_H + LEG_H)
     efigs[0][0].legend(*eaxes[0].get_legend_handles_labels(), loc="upper center",
                        bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                        handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
 for (fig, _), tag in zip(efigs, "abc"):
     w, h = fig.get_size_inches()
     if SIDE_BY_SIDE and tag != "a":
-        fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
+        fig.set_size_inches(PANEL_W, PANEL_H + LEG_H)
         w, h = fig.get_size_inches()
     top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
     for e in ("pdf", "png"):
-        fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}.{e}"), dpi=200)
+        fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
 print(f"saved euler_tradeoff_a/b/c (three panels, one column wide each)  C=S={S_ref:.0f}")

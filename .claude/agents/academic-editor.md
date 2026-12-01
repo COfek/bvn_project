@@ -40,9 +40,6 @@ Compile twice, confirm `errors=0` and `undefined=0`, and report the page count. 
 rendered PDF, not just the log: `pdftotext` the affected pages and confirm the text reads as
 intended and nothing is orphaned.
 
-After editing `main_paper_with_comments.tex`, copy it over `main_paper.tex` so the two stay
-identical.
-
 ## Output
 
 What you changed and why, in one line each; the build result; the page count; and anything you

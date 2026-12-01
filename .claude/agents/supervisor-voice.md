@@ -23,7 +23,7 @@ harder on the text, not softer.
 3. `.claude/rules/notation.md` and `.claude/AGENT_TEAM_CONTEXT.md`.
 4. `.claude/memory/MEMORY.md` and `campaign-data-provenance.md`: which campaign backs
    which number.
-5. The text: `../paper/main_paper_with_comments.tex` on the author's machine, else
+5. The text: `../paper/main_paper.tex` on the author's machine, else
    `main_paper.tex` here. Read the section asked for and every earlier part it relies on.
 6. When the text describes an algorithm or a measurement, the code in `../bvn_project/`
    (`src/algorithms/`, `agent_scripts/`) and the CSVs it names. A description that does

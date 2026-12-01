@@ -31,7 +31,7 @@ Two traps this script avoids, both of which have bitten:
 Usage:  .venv/Scripts/python.exe agent_scripts/make_paper_tables.py
 """
 from __future__ import annotations
-from _paths import PAPER, REPO  # repository-relative paths
+from _paths import PAPER, REPO, TABLES  # repository-relative paths
 
 import glob
 import os
@@ -45,7 +45,7 @@ from radix_extraction import add_to_radix_times, extraction_ms  # noqa: E402
 from variance_data import CAMPAIGN, CHARGE_EXTRACTION, campaign_csv  # noqa: E402
 
 ROOT = str(REPO)
-OUT = str(PAPER)
+OUT = str(TABLES)
 
 WARMUP = 5          # matrices discarded to exclude JIT compilation, as 6.1 states
 SWEEPS = (1, 2, 3)  # named, never globbed: sweep3_contaminated must stay out

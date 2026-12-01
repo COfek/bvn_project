@@ -8,7 +8,7 @@ Writes moe256_tab_summary.tex into the paper folder.
 Run with BVN_CAMPAIGN=2026_11 BVN_RUN_ROOT=run/rerun_2026_11e.
 """
 from __future__ import annotations
-from _paths import PAPER, REPO
+from _paths import PAPER, REPO, TABLES
 import os
 from datetime import datetime
 import pandas as pd
@@ -42,7 +42,7 @@ for i, e in enumerate(ENGINES):
                    f"{num(r[0].N)} & {num(r[1].N)} & {r[0].C_over_S:.3f} & {r[1].C_over_S:.3f} \\\\")
     out.append(r"\midrule" if i < len(ENGINES) - 1 else r"\bottomrule")
 out.append(r"\end{tabular}")
-path = os.path.join(str(PAPER), "moe256_tab_summary.tex")
+path = os.path.join(str(TABLES), "moe256_tab_summary.tex")
 open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("wrote", path)
 print("\n".join(out[10:18]))

@@ -287,6 +287,80 @@ with plt.rc_context({"text.usetex": True, "font.family": "serif", "font.size": 9
 print("saved figure_options/figure5 (N26 option)")
 
 
+# ===== Figure 4 of the shortened SAND copy (Ofek 2026-12-01): the N26 style, striped = Radix =====
+# The winner map in the style of the N26 option above, with one change Ofek asked for: the white
+# diagonal stripes mark Radix splitting and a plain region is Euler splitting (the N26 option
+# stripes Euler). Colour = engine, in the colours of Figures 2 and 3. Text width, map 1.7 in tall,
+# regions labelled d=depth or B=base, legend in one row below; the dashed line T_unit = 10 T_config
+# is explained in the caption, not the legend. Written to OUT as dct_winner_map_engine.pdf.
+from matplotlib.patches import Patch as _P
+from _venue import FULL_W as _FULL_W
+_ENGCOL = {"Hungarian": "#0072B2", "GW Dynamic": "#D55E00", "GW Static": "#009E73",
+           "WWFA": "#CC79A7"}
+
+
+def _split_name(lab):
+    for e in _ENGCOL:
+        if lab.startswith(e):
+            return e, lab[len(e):].strip()
+    return lab, ""
+
+
+_rc = dict(PAPER_RC)
+_rc.update({"hatch.linewidth": 0.8, "hatch.color": "white"})
+with plt.rc_context(_rc):
+    codes = np.vectorize(remap_r.get)(winr)
+    names = {remap_r[w]: labels[w] for w in winners_r}
+    engs = sorted({_split_name(n)[0] for n in names.values()}, key=list(_ENGCOL).index)
+    ecode = np.zeros(codes.shape)
+    radix = np.zeros(codes.shape)
+    for i, n in names.items():
+        ecode[codes == i] = engs.index(_split_name(n)[0])
+        radix[codes == i] = "Euler" not in n
+    W_IN, L_IN, R_IN, MAP_H, BOT_IN, TOP_IN, LEG_IN = _FULL_W, 0.62, 0.16, 1.7, 0.42, 0.06, 0.30
+    H_IN = TOP_IN + MAP_H + BOT_IN + LEG_IN
+    fig6 = plt.figure(figsize=(W_IN, H_IN))
+    ax6 = fig6.add_axes([L_IN / W_IN, (BOT_IN + LEG_IN) / H_IN, (W_IN - L_IN - R_IN) / W_IN,
+                         MAP_H / H_IN])
+    ax6.pcolormesh(TCr, R, ecode, cmap=ListedColormap([_ENGCOL[e] for e in engs]),
+                   norm=BoundaryNorm(np.arange(-0.5, len(engs) + 0.5), len(engs)),
+                   shading="auto", rasterized=True)
+    ax6.contourf(TCr, R, radix, levels=[0.5, 1.5], colors="none", hatches=["///"])
+    for i in names:
+        ax6.contour(TCr, R, (codes == i).astype(float), levels=[0.5], colors="k", linewidths=0.6)
+    lx, ly = np.log10(TCr), np.log10(R)
+    for i, n in names.items():
+        m = codes == i
+        if m.mean() < 0.015:
+            continue
+        fx = (lx[m] - lx.min()) / (lx.max() - lx.min())
+        fy = (ly[m] - ly.min()) / (ly.max() - ly.min())
+        k = np.argmin((fx - fx.mean()) ** 2 + (fy - fy.mean()) ** 2)
+        small = m.mean() < 0.03
+        rest = _split_name(n)[1]
+        lab = ("$d{=}" + rest[len("Euler d"):] + "$") if rest.startswith("Euler d") \
+            else ("$B{=}" + rest[1:] + "$")
+        ax6.text(fx.min() + 0.006 if small else fx[k], fy[k] if small else 0.62, lab,
+                 transform=ax6.transAxes, ha="left" if small else "center", va="center",
+                 bbox=dict(fc="white", ec="none", pad=1.2, alpha=0.9))
+    ax6.axhline(10, color="k", ls="--", lw=1.0)
+    ax6.set_xscale("log"); ax6.set_yscale("log")
+    ax6.set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
+    ax6.set_ylabel(r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", labelpad=1)
+    ax6.set_xlim(tcfgr.min(), tcfgr.max()); ax6.set_ylim(rgrid.min(), rgrid.max())
+    ax6.xaxis.set_major_formatter(FuncFormatter(tex_time))
+    ax6.tick_params(pad=1.5)
+    h = [_P(color=_ENGCOL[e], label=e) for e in engs]
+    h += [_P(facecolor="#888888", label="Euler splitting"),
+          _P(facecolor="#888888", hatch="///", edgecolor="white", label="Radix")]
+    fig6.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=len(h),
+                frameon=False, handlelength=1.4, columnspacing=1.0, handletextpad=0.4)
+    fig6.savefig(f"{OUT}/dct_winner_map_engine.pdf", dpi=600)
+    fig6.savefig(f"{OUT}/dct_winner_map_engine.png", dpi=200)
+    plt.close(fig6)
+print("saved dct_winner_map_engine (Radix striped)")
+
+
 # ================= FIGURE 2: 3-D surfaces =================
 # Axes MATCH the ratio winner map (dct_param_space_ratio.pdf):
 #   x = T_config (1 us .. 1 ms),  y = ratio r = T_unit/T_config (5 .. 1000),  z = log10 DCT.

@@ -1,5 +1,5 @@
 """LaTeX table for the Radix scaling result (per-matrix best scale, then averaged)."""
-from _paths import PAPER, REPO  # repository-relative paths
+from _paths import PAPER, REPO, TABLES  # repository-relative paths
 import os
 import pandas as pd
 
@@ -32,7 +32,7 @@ for wi, reg in enumerate(["TM dense", "Uniform"]):
                  f"{u.runtime_ms.mean():.0f} & {t.runtime_ms.mean():.0f} " + r"\\")
     L.append(r"\midrule" if wi == 0 else r"\bottomrule")
 L.append(r"\end{tabular}")
-open(os.path.join(PAPER, "scale_tab.tex"), "w", encoding="utf-8").write("\n".join(L))
+open(os.path.join(str(TABLES), "scale_tab.tex"), "w", encoding="utf-8").write("\n".join(L))
 print("wrote scale_tab.tex")
 
 # console echo

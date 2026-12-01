@@ -4,7 +4,7 @@ Reads  run/skew/skew_summary.csv   (from skew_campaign.py)
 Writes paper/plots_pdf/skew_*.pdf|png  and  paper/skew_tab_*.tex
 """
 from __future__ import annotations
-from _paths import PAPER, PLOTS, REPO  # repository-relative paths
+from _paths import PAPER, PLOTS, REPO, TABLES  # repository-relative paths
 import os
 import numpy as np
 import pandas as pd
@@ -148,7 +148,7 @@ def tab_framework(workload, nf, order, fname, unit_col="Runtime (ms)"):
             L.append(f"  & {lbl} & {rt} & {cc} & {nn} " + r"\\")
         L.append(r"\midrule" if i < len(ENG) - 1 else r"\bottomrule")
     L.append(r"\end{tabular}")
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print("wrote", fname)
 
 
@@ -163,7 +163,7 @@ def tab_workload_props(fname="skew_tab_props.tex"):
         L.append(f"{nf} & {_fmt(a['S'])} & {a['density']*100:.0f}\\% & {a['var_dist']:.3f} & "
                  f"{_fmt(b['S'])} & {b['density']*100:.0f}\\% & {b['var_dist']:.3f} " + r"\\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print("wrote", fname)
 
 
@@ -186,7 +186,7 @@ def tab_sweep(fname="skew_tab_sweep.tex"):
                      f"{_fmt(b.runtime_ms,1)} " + r"\\")
         L.append(r"\midrule" if i < len(NFS) - 1 else r"\bottomrule")
     L.append(r"\end{tabular}")
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print("wrote", fname)
 
 
@@ -203,7 +203,7 @@ def tab_wfa_skew(fname="skew_tab_wfa.tex"):
         r_o = pick(OLD, nf, "Hungarian").loc["B2", "C_over_S"]
         L.append(f"{nf} & {w_n:.3f} & {w_o:.3f} & {r_n:.3f} & {r_o:.3f} " + r"\\")
     L += [r"\bottomrule", r"\end{tabular}"]
-    open(os.path.join(PAPER, fname), "w", encoding="utf-8").write("\n".join(L))
+    open(os.path.join(str(TABLES), fname), "w", encoding="utf-8").write("\n".join(L))
     print("wrote", fname)
 
 
