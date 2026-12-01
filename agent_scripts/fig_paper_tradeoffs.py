@@ -168,8 +168,9 @@ for ax in (axes[1], axes[2]):   # labelled ticks on the N axis
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 # cycle-length ticks every 1000: a label at 11500 would stand past the right edge of (a)
 axes[0].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
-# room left of C = S for the unsplit labels, which sit to the left of their markers
-axes[0].set_xlim(left=7650)
+# room left of C = S for the unsplit labels, which sit to the left of their markers; the shorter
+# panels of the shortened SAND copy need more, or the labels run out of the frame (Ofek 2026-12-01)
+axes[0].set_xlim(left=7650 if PANEL_H >= 2.0 else 7200)
 for ax in (axes[0], axes[1]):   # headroom, so the labels of the top points stay inside the frame
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
 for ax in (axes[0], axes[1]):   # labelled time ticks in plain ms, not only the decades (Chen K3)
