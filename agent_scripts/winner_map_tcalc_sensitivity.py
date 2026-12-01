@@ -52,7 +52,16 @@ for name, re_, pre in ENG:
 labels = list(configs)
 NCT = np.array([configs[l] for l in labels])
 
-tcfg = np.logspace(-3, 0, 220)                 # 1 us .. 1 ms
+# Options for the shortened SAND copy (Ofek 2026-12-01: "can you also do that for figure 5, also
+# make sure to keep the new style of figure 4"), none of which changes the default output:
+#   BVN_TCFG_LO_EXP=-6   T_config from 1 ns (10^-6 ms) instead of 1 us, same grid density per decade
+#   BVN_ENGINE_STYLE=1   the style of the shortened copy's Figure 4: colour = engine, white stripes =
+#                        Radix, dots = unsplit, plain = Euler; regions labelled d=depth or B=base
+#   BVN_OUT_SUFFIX=...   added to the output file names
+LO = int(_os.environ.get("BVN_TCFG_LO_EXP", "-3"))
+ENGINE_STYLE = _os.environ.get("BVN_ENGINE_STYLE") == "1"
+SUF = _os.environ.get("BVN_OUT_SUFFIX", "")
+tcfg = np.logspace(LO, 0, round(220 * -LO / 3))  # 1 us .. 1 ms by default
 rgrid = np.logspace(np.log10(5), 3, 220)       # ratio 5 .. 1000
 TC, R = np.meshgrid(tcfg, rgrid)
 
@@ -97,7 +106,7 @@ norm = BoundaryNorm(np.arange(-0.5, len(winners_all)+0.5), cmap.N)
 # without antialiasing between cells: at 220 cells the boundaries showed as steps and the cell
 # seams as faint white lines when zoomed in (Ofek, Chen K15).
 FINE = 1200
-TCf, Rf = np.meshgrid(np.logspace(-3, 0, FINE), np.logspace(np.log10(5), 3, FINE))
+TCf, Rf = np.meshgrid(np.logspace(LO, 0, FINE), np.logspace(np.log10(5), 3, FINE))
 # In the style of Figures 3-7 and 8 (2026-11-28, Ofek: every figure in the same format): LaTeX
 # text in the paper's font at 9 pt, printed at its own size (3.33 in wide, fixed margins, no bbox
 # cropping), setups named as the paper names them, titles all in the same weight.
@@ -109,7 +118,52 @@ from _venue import FULL_W, SAND
 # SAND (LIPIcs): the whole text width, each map a little taller (Ofek 2026-11-29)
 W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = (FULL_W, 0.62, 0.16, 1.4 if SAND else 1.2,
                                                    0.33, 0.28, 0.42)
+LEG_IN = 0.3 if ENGINE_STYLE else 0.0   # the engine-style legend, one row below the maps
+BOT_IN += LEG_IN
 H_IN = TOP_IN + 3 * MAP_H + 2 * GAP_IN + BOT_IN
+ENGCOL = {"Hungarian": "#0072B2", "GW Dynamic": "#D55E00", "GW Static": "#009E73",
+          "WWFA": "#CC79A7"}
+
+
+def split_name(lab):
+    for e in ENGCOL:
+        if lab.startswith(e):
+            return e, lab[len(e):].strip()
+    return lab, ""
+
+
+def draw_engine_style(ax, wf, w):
+    """The shortened copy's Figure 4 style on one map: wf is the fine grid (drawing), w the share
+    grid (labels)."""
+    engs = sorted({split_name(labels[x])[0] for x in winners_all}, key=list(ENGCOL).index)
+    ecode = np.vectorize(lambda x: engs.index(split_name(labels[x])[0]))(wf)
+    ax.pcolormesh(TCf, Rf, ecode, cmap=ListedColormap([ENGCOL[e] for e in engs]),
+                  norm=BoundaryNorm(np.arange(-0.5, len(engs) + 0.5), len(engs)),
+                  shading="auto", rasterized=True, antialiased=False, linewidth=0)
+    kind = np.vectorize(lambda x: 0 if "Euler" in labels[x] else (2 if "unsplit" in labels[x] else 1))(wf)
+    with plt.rc_context({"hatch.linewidth": 0.8, "hatch.color": "white"}):
+        ax.contourf(TCf, Rf, (kind == 1).astype(float), levels=[0.5, 1.5], colors="none", hatches=["///"])
+        ax.contourf(TCf, Rf, (kind == 2).astype(float), levels=[0.5, 1.5], colors="none", hatches=[".."])
+    for x in sorted(set(wf.ravel().tolist())):
+        ax.contour(TCf, Rf, (wf == x).astype(float), levels=[0.5], colors="k", linewidths=0.6)
+    lx, ly = np.log10(TC), np.log10(R)
+    for x in sorted(set(w.ravel().tolist())):
+        m = w == x
+        if m.mean() < 0.015:
+            continue
+        fx = (lx[m] - lx.min()) / (lx.max() - lx.min())
+        fy = (ly[m] - ly.min()) / (ly.max() - ly.min())
+        k = np.argmin((fx - fx.mean()) ** 2 + (fy - fy.mean()) ** 2)
+        rest = split_name(labels[x])[1]
+        lab = ("$d{=}" + rest[len("Euler d"):] + "$") if rest.startswith("Euler d") else (
+            "unsplit" if rest == "unsplit" else "$B{=}" + rest[1:] + "$")
+        small = m.mean() < 0.03
+        # at the usual height when the region reaches it there, else at the region's centre
+        reaches = np.any((np.abs(fx - fx[k]) < 0.02) & (np.abs(fy - 0.62) < 0.02))
+        ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
+                transform=ax.transAxes, ha="left" if small else "center", va="center",
+                fontsize=7, bbox=dict(fc="white", ec="none", pad=1.0, alpha=0.9))
+    return engs
 fig = plt.figure(figsize=(W_IN, H_IN))
 axes = []
 for j in range(3):
@@ -122,11 +176,14 @@ for ax, w, (s, ttl) in zip(axes, wins, SCALES):
     assert set(wf.ravel().tolist()) <= set(winners_all), "the fine grid finds another winner"
     print("fine grid (drawing only)", ttl, {labels[x]: f"{(wf == x).mean()*100:.1f}%"
                                             for x in sorted(set(wf.ravel().tolist()))})
-    ax.pcolormesh(TCf, Rf, np.vectorize(remap.get)(wf), cmap=cmap, norm=norm, shading="auto",
-                  rasterized=True, antialiased=False, linewidth=0)
-    label_regions(ax, np.vectorize(remap.get)(w), TC, R,
-                  {remap[x]: labels[x] for x in winners_all}, fontsize=6.5, min_share=0.015,
-                  short=paper_name)
+    if ENGINE_STYLE:
+        engs_used = draw_engine_style(ax, wf, w)
+    else:
+        ax.pcolormesh(TCf, Rf, np.vectorize(remap.get)(wf), cmap=cmap, norm=norm, shading="auto",
+                      rasterized=True, antialiased=False, linewidth=0)
+        label_regions(ax, np.vectorize(remap.get)(w), TC, R,
+                      {remap[x]: labels[x] for x in winners_all}, fontsize=6.5, min_share=0.015,
+                      short=paper_name)
     ax.axhline(10, color="k", ls="--", lw=1.0)
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.xaxis.set_major_formatter(FuncFormatter(tex_time))
@@ -143,6 +200,16 @@ fig.text(0.08 / W_IN, (BOT_IN + 1.5 * MAP_H + GAP_IN) / H_IN,
 # [point 27] title moved to caption: "the plain Hungarian BvN region emerges gradually as $T_{compute}$ shrinks\n"
 # [point 27] title moved to caption: "Dense, n=256, k=256, $W_{max}$=64; BvN cycle-consistent with Euler (same run, $C=S$)",
 # [point 27] title moved to caption: fontsize=13, y=1.005)
-fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity.pdf", dpi=600)
-fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity.png", dpi=140)
+if ENGINE_STYLE:   # the legend of the shortened copy's Figure 4, one row below the maps
+    engs = sorted({split_name(labels[x])[0] for x in winners_all}, key=list(ENGCOL).index)
+    with plt.rc_context({"hatch.linewidth": 0.8, "hatch.color": "white"}):
+        h = [Patch(color=ENGCOL[e], label=e) for e in engs]
+        h += [Patch(facecolor="#888888", label="Euler splitting"),
+              Patch(facecolor="#888888", hatch="///", edgecolor="white", label="Radix"),
+              Patch(facecolor="#888888", hatch="..", edgecolor="white", label="unsplit")]
+        fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=len(h),
+                   frameon=False, handlelength=1.2, columnspacing=0.8, handletextpad=0.3,
+                   fontsize=8)
+fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity{SUF}.pdf", dpi=600)
+fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity{SUF}.png", dpi=140)
 print("saved winner_map_tcalc_sensitivity")

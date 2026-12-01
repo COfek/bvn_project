@@ -35,6 +35,8 @@ TFMT = FuncFormatter(_tfmt)
 
 ROOT = str(REPO)
 OUT = str(PLOTS)
+LO = int(_os.environ.get("BVN_TCFG_LO_EXP", "-3"))
+SUF = _os.environ.get("BVN_OUT_SUFFIX", "")
 ENG = [("Hungarian", "max", "maximum"), ("WFA", "wfa", "wfa"),
        ("GW Dynamic", "heavy", "heavy"), ("GW Static", "heavy_static", "heavy_static")]
 if CAMPAIGN != "variance_2026":   # the November rerun: WWFA is the weak engine, in place of WFA
@@ -121,15 +123,18 @@ axr.legend(handles=[
 # [point 27] title moved to caption: fig.suptitle("DCT Parameter Space — Dense (n=256, k=256, $W_{max}$=64)   |   "
 # [point 27] title moved to caption: "DCT = $T_{compute}+N\\,T_{config}+C\\,T_{unit}$", fontsize=13, y=1.02)
 fig.tight_layout()
-fig.savefig(f"{OUT}/dct_param_space_2d.pdf", bbox_inches="tight")
-fig.savefig(f"{OUT}/dct_param_space_2d.png", dpi=140, bbox_inches="tight")
+fig.savefig(f"{OUT}/dct_param_space_2d{SUF}.pdf", bbox_inches="tight")
+fig.savefig(f"{OUT}/dct_param_space_2d{SUF}.png", dpi=140, bbox_inches="tight")
 print("saved dct_param_space_2d")
 
 # ===== FIGURE 1b: y-axis re-parameterised as ratio r = T_unit / T_config =====
 # At (T_config, r) the actual T_unit = r * T_config, so
 #   DCT = T_compute + N*T_config + C*(r*T_config) = T_compute + T_config*(N + C*r)
 rgrid = np.logspace(np.log10(5), 3, 240)   # ratio 5 .. 1000 (config-dominated r<5 excluded)
-tcfgr = np.logspace(-3, 0, 240)            # realistic T_config: 1 us .. 1 ms
+# T_config from 10^LO ms to 1 ms: LO = -3 (1 us, the default) or, with BVN_TCFG_LO_EXP=-6, from 1 ns
+# (the shortened SAND copy, Ofek 2026-12-01: "extend the x axis of figure 4 down to 1ns"); 80 grid
+# points per decade either way. BVN_OUT_SUFFIX is added to every output file name.
+tcfgr = np.logspace(LO, 0, 80 * -LO)       # realistic T_config: 1 us .. 1 ms by default
 TCr, R = np.meshgrid(tcfgr, rgrid)
 def dct_r(idx):
     N, C, Tcalc = NCT[idx]
@@ -167,8 +172,8 @@ axrw.legend(handles=[Patch(color=color_of(labels[w]), label=labels[w]) for w in 
 # [point 27] title moved to caption: figR.suptitle("DCT Parameter Space — y-axis as ratio $r=T_{unit}/T_{config}$ (up to 1000)   |   "
 # [point 27] title moved to caption: "Dense (n=256, k=256, $W_{max}$=64)", fontsize=13, y=1.02)
 figR.tight_layout()
-figR.savefig(f"{OUT}/dct_param_space_ratio.pdf", bbox_inches="tight")
-figR.savefig(f"{OUT}/dct_param_space_ratio.png", dpi=140, bbox_inches="tight")
+figR.savefig(f"{OUT}/dct_param_space_ratio{SUF}.pdf", bbox_inches="tight")
+figR.savefig(f"{OUT}/dct_param_space_ratio{SUF}.png", dpi=140, bbox_inches="tight")
 print("saved dct_param_space_ratio")
 
 # ===== FIGURE 1c: the winner map alone, sized for a single column =====
@@ -178,7 +183,7 @@ print("saved dct_param_space_ratio")
 # boundaries showed as steps and the cell seams as faint white lines when zoomed in (Ofek, Chen
 # K15). The fine grid is drawn as one raster image, without antialiasing between cells.
 FINE = 1200
-TCf, Rf = np.meshgrid(np.logspace(-3, 0, FINE), np.logspace(np.log10(5), 3, FINE))
+TCf, Rf = np.meshgrid(np.logspace(LO, 0, FINE), np.logspace(np.log10(5), 3, FINE))
 winf = np.stack([NCT[i, 2] + TCf * (NCT[i, 0] + NCT[i, 1] * Rf)
                  for i in range(len(labels))]).argmin(axis=0)
 assert set(winf.ravel().tolist()) <= set(winners_r), "the fine grid finds a winner the 240 grid misses"
@@ -208,8 +213,8 @@ with plt.rc_context(PAPER_RC):
     axW.xaxis.set_major_formatter(FuncFormatter(tex_time))
     axW.tick_params(pad=1.5)
     # no legend: every region carries its setup's name, and the caption says what the dashed line is
-    figW.savefig(f"{OUT}/dct_winner_map.pdf", dpi=600)
-    figW.savefig(f"{OUT}/dct_winner_map.png", dpi=200)
+    figW.savefig(f"{OUT}/dct_winner_map{SUF}.pdf", dpi=600)
+    figW.savefig(f"{OUT}/dct_winner_map{SUF}.png", dpi=200)
 print("saved dct_winner_map (single column)")
 
 # ===== Figure 5 option for Chen (note N26, meeting of 2026-11-12), not in the paper =====
@@ -280,8 +285,8 @@ with plt.rc_context({"text.usetex": True, "font.family": "serif", "font.size": 9
     ax5.legend(handles=h, loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=2,
                frameon=False, handlelength=1.6, columnspacing=1.2)
     fig5.tight_layout(pad=0.2)
-    fig5.savefig(OPT / "winner_map_engine_colour_euler_strokes.pdf", bbox_inches="tight")
-    fig5.savefig(OPT / "winner_map_engine_colour_euler_strokes.png", dpi=200,
+    fig5.savefig(OPT / f"winner_map_engine_colour_euler_strokes{SUF}.pdf", bbox_inches="tight")
+    fig5.savefig(OPT / f"winner_map_engine_colour_euler_strokes{SUF}.png", dpi=200,
                  bbox_inches="tight")
     plt.close(fig5)
 print("saved figure_options/figure5 (N26 option)")
@@ -355,8 +360,8 @@ with plt.rc_context(_rc):
           _P(facecolor="#888888", hatch="///", edgecolor="white", label="Radix")]
     fig6.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=len(h),
                 frameon=False, handlelength=1.4, columnspacing=1.0, handletextpad=0.4)
-    fig6.savefig(f"{OUT}/dct_winner_map_engine.pdf", dpi=600)
-    fig6.savefig(f"{OUT}/dct_winner_map_engine.png", dpi=200)
+    fig6.savefig(f"{OUT}/dct_winner_map_engine{SUF}.pdf", dpi=600)
+    fig6.savefig(f"{OUT}/dct_winner_map_engine{SUF}.png", dpi=200)
     plt.close(fig6)
 print("saved dct_winner_map_engine (Radix striped)")
 
@@ -394,8 +399,8 @@ ax2.legend(handles=[Patch(color=color_of(labels[w]), label=labels[w]) for w in w
 # [point 27] title moved to caption: "($T_{config}$: 1$\\mu$s--1ms, $r=T_{unit}/T_{config}$: 5--1000)   |   "
 # [point 27] title moved to caption: "Dense (n=256, k=256, $W_{max}$=64)", fontsize=12, y=0.98)
 fig.tight_layout()
-fig.savefig(f"{OUT}/dct_3d_surfaces.pdf", bbox_inches="tight")
-fig.savefig(f"{OUT}/dct_3d_surfaces.png", dpi=140, bbox_inches="tight")
+fig.savefig(f"{OUT}/dct_3d_surfaces{SUF}.pdf", bbox_inches="tight")
+fig.savefig(f"{OUT}/dct_3d_surfaces{SUF}.png", dpi=140, bbox_inches="tight")
 print("saved dct_3d_surfaces")
 
 # ===== FIGURE 3: extended-T_config winner map — WHERE does plain Hungarian BvN win? =====
@@ -464,6 +469,6 @@ axE.legend(handles=[Patch(color=color_of(labels[w]), label=labels[w]) for w in w
 # [point 27] panel title moved to caption: axE.set_title("Winner map, extended $T_{config}$ — where plain Hungarian BvN takes over\n"
 # [point 27] panel title moved to caption: "(few-permutation regime; realistic hardware stays left of the 1 ms line)", fontsize=11)
 figE.tight_layout()
-figE.savefig(f"{OUT}/winner_map_bvn_regime.pdf", bbox_inches="tight")
-figE.savefig(f"{OUT}/winner_map_bvn_regime.png", dpi=140, bbox_inches="tight")
+figE.savefig(f"{OUT}/winner_map_bvn_regime{SUF}.pdf", bbox_inches="tight")
+figE.savefig(f"{OUT}/winner_map_bvn_regime{SUF}.png", dpi=140, bbox_inches="tight")
 print("saved winner_map_bvn_regime")
