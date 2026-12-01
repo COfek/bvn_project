@@ -180,10 +180,29 @@ for ax, labs in zip(axes, BASE_LABELS):
 # legend in one row above (a) (Chen K2); panel (c) is no longer in the paper (Chen K8, Ofek
 # 2026-11-25: dropped rather than added to Figure 4 as well), but is still written
 LEG_H = _LEG_H                                 # inches added on top of (a) for the legend
-figs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
-figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
-                  bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
-                  handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
+
+
+def legend_strip(handles, labels, name):
+    """SAND: the engine legend as a strip of its own, one row across the whole text width, set
+    above both panels in LaTeX, so neither panel carries it and the two plots line up (Ofek
+    2026-12-01: "the legend of figure 3 should be a long line")."""
+    from _venue import FULL_W
+    fl = plt.figure(figsize=(FULL_W, 0.22))
+    fl.legend(handles, labels, loc="center", ncol=len(labels), frameon=False, handlelength=0.8,
+              handletextpad=0.3, columnspacing=1.6, borderaxespad=0)
+    for e in ("pdf", "png"):
+        fl.savefig(os.path.join(PLOTS, f"{name}.{e}"), dpi=200)
+    plt.close(fl)
+
+
+if SIDE_BY_SIDE:
+    legend_strip(*axes[0].get_legend_handles_labels(), "tradeoff_legend")
+    LEG_H = 0.0
+else:
+    figs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
+    figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
+                      bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
+                      handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
 # the same margins in inches for every panel, so the plotting areas of (a) and (b) line up
 # when stacked (tight_layout fitted each panel to its own tick labels, and they did not)
 ML, MR, MB, MT = 0.50, 0.06, 0.40, 0.06
@@ -270,10 +289,11 @@ for ax, labs in zip(eaxes, DEPTH_LABELS):
     place_labels(ax, labs)
 # legend in one row above (a) and the same fixed margins as Figure 3, so the panels of both
 # figures line up (Chen K9)
-efigs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
-efigs[0][0].legend(*eaxes[0].get_legend_handles_labels(), loc="upper center",
-                   bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
-                   handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
+if not SIDE_BY_SIDE:   # SAND: the strip tradeoff_legend, drawn with Figure 3, serves this figure too
+    efigs[0][0].set_size_inches(PANEL_W, 2.05 + LEG_H)
+    efigs[0][0].legend(*eaxes[0].get_legend_handles_labels(), loc="upper center",
+                       bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
+                       handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
 for (fig, _), tag in zip(efigs, "ab"):
     w, h = fig.get_size_inches()
     if SIDE_BY_SIDE and tag != "a":
