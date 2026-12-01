@@ -91,10 +91,20 @@ LABEL_OFFSET = {(0, "Hungarian", "unsplit"): (-4, 0, "r"), (0, "GW Static", "uns
                 (1, "GW Static", "4"): (4, -9), (1, "GW Static", "2"): (5, -3),
                 (2, "Hungarian", "unsplit"): (-6, 6), (2, "Hungarian", "2"): (6, -4),
                 (2, "GW Dynamic", "8"): (5, -12), (2, "GW Dynamic", "16"): (3, -11)}
+# panel (d), N against the cycle: the engines meet at B = 2, 4 and 8, so their labels are spread
+# around the shared points (Ofek 2026-12-01)
+LABEL_OFFSET.update({
+    (3, "GW Static", "unsplit"): (-4, 0, "r"), (3, "WWFA", "unsplit"): (4, 2),
+    (3, "GW Static", "16"): (3, -9), (3, "WWFA", "16"): (3, 4),
+    (3, "GW Static", "8"): (-4, 2, "r"), (3, "WWFA", "8"): (3, 4), (3, "GW Dynamic", "8"): (2, -10),
+    (3, "GW Static", "4"): (-4, 3, "r"), (3, "WWFA", "4"): (3, 4), (3, "GW Dynamic", "4"): (2, -10),
+    (3, "Hungarian", "4"): (2, -10),
+    (3, "WWFA", "2"): (3, 4), (3, "GW Static", "2"): (-4, 4, "r"), (3, "GW Dynamic", "2"): (-4, -5, "r"),
+    (3, "Hungarian", "2"): (2, -10)})
 plt.rcParams.update(rc)
-figs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(3)]
+figs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(4)]
 axes = [ax for _, ax in figs]
-BASE_LABELS = [[], [], []]   # (x, y, base, colour, offset) per panel, placed after the axes
+BASE_LABELS = [[], [], [], []]   # (x, y, base, colour, offset) per panel, placed after the axes
 S_ALL = []
 for name, col, mk in ENG:
     key, pre = RADIX_KEYS[name]
@@ -108,8 +118,11 @@ for name, col, mk in ENG:
     if name != "WWFA":                       # the strong engines' baseline cycle is S
         S_ALL.append(Cs[0])
     print(name, [f"{x:.1f}" for x in Ts], [f"{x:.0f}" for x in Cs], [f"{x:.0f}" for x in Ns])
-    # (a) time against cycle, (b) time against N, (c) cycle against N
-    for k, (ax, xs, ys) in enumerate(((axes[0], Cs, Ts), (axes[1], Ns, Ts), (axes[2], Ns, Cs))):
+    # (a) time against cycle, (b) time against N, (c) cycle against N, (d) N against cycle: Radix's
+    # price is the cycle, so the SAND figure puts C on the x axis of both its panels, (a) and (d)
+    # (Chen, relayed by Ofek 2026-12-01)
+    for k, (ax, xs, ys) in enumerate(((axes[0], Cs, Ts), (axes[1], Ns, Ts), (axes[2], Ns, Cs),
+                                      (axes[3], Cs, Ns))):
         if k < 2:
             up, lo = [y + s for y, s in zip(Ts, Tsd)], [y - s for y, s in zip(Ts, Tsd)]
             ax.fill(list(xs) + list(xs)[::-1], up + lo[::-1], color=col, alpha=.15, lw=0)
@@ -162,6 +175,19 @@ axes[0].annotate("$S$", (S0, 0), xycoords=("data", "axes fraction"), xytext=(3, 
 axes[2].axhline(S0, color="gray", ls=":", lw=1.0)
 axes[2].annotate("$S$", (0.62, S0), xycoords=("axes fraction", "data"), xytext=(0, 2),
                  textcoords="offset points", color="gray", ha="center")
+# (d) N against the cycle: the same cycle axis as (a), N on a log axis with labelled ticks
+_style9(axes[3], "cycle length $C$", NC)
+axes[3].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
+_lo, _hi = axes[0].get_xlim()
+axes[3].set_xlim(_lo, _hi + 0.05 * (_hi - _lo))   # room for the B = 2 labels at the right edge
+axes[3].set_ylim(top=axes[3].get_ylim()[1] * 1.5)
+lo, hi = axes[3].get_ylim()
+axes[3].yaxis.set_major_locator(FixedLocator([v for v in N_TICKS + [10000] if lo <= v <= hi]))
+axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+axes[3].yaxis.set_minor_locator(NullLocator())
+axes[3].axvline(S0, color="gray", ls=":", lw=1.0)
+axes[3].annotate("$S$", (S0, 1), xycoords=("data", "axes fraction"), xytext=(3, -12),
+                 textcoords="offset points", color="gray")
 def place_labels(ax, labs):
     """Label each point (x, y, text, colour, offset) in its engine's colour. (Until 2026-11-26,
     the same text of several engines close together became one dark-grey label; Ofek: those
@@ -206,7 +232,7 @@ else:
 # the same margins in inches for every panel, so the plotting areas of (a) and (b) line up
 # when stacked (tight_layout fitted each panel to its own tick labels, and they did not)
 ML, MR, MB, MT = 0.50, 0.06, 0.40, 0.06
-for (fig, _), tag in zip(figs, "abc"):
+for (fig, _), tag in zip(figs, "abcd"):
     w, h = fig.get_size_inches()
     if SIDE_BY_SIDE and tag != "a":
         fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
@@ -237,11 +263,12 @@ DLABELS = ["unsplit"] + [str(d) for d in DEPTHS]
 # (panel, engine, depth) -> offset in points, where the default (3, 3) hits a point or a line
 # GW Static's points in (b) stand just left of WWFA's, so its labels go on the left
 DEPTH_OFFSET = {(1, "GW Static", "unsplit"): (-4, 0, "r"),
-                (1, "WWFA", "unsplit"): (-5, 0, "r")}   # inside the right edge
+                (1, "WWFA", "unsplit"): (-5, 0, "r"),   # inside the right edge
+                (2, "WWFA", "unsplit"): (-5, 0, "r")}
 DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
-efigs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(2)]
+efigs = [plt.subplots(figsize=(PANEL_W, 2.05)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
-DEPTH_LABELS = [[], []]
+DEPTH_LABELS = [[], [], []]
 S_ref = None
 for name, re_, pre in KEYS:
     de = euler_frame(pre)
@@ -267,6 +294,16 @@ for name, re_, pre in KEYS:
         if k == 1 or name == "WWFA":
             for x, y, t in zip(xs, T, DLABELS):
                 DEPTH_LABELS[k].append((x, y, t, COL[name], DEPTH_OFFSET.get((k, name, t), (3, 3))))
+    # (c) the cycle against N: Euler's price is configurations, so the SAND figure puts N on the x
+    # axis of both its panels, (b) and (c) (Chen, relayed by Ofek 2026-12-01). The strong engines
+    # lie on C = S; their depths are read from (b), at the same N, so only WWFA is labelled here.
+    eaxes[2].plot(N, C, "-", color=COL[name], lw=1.3, alpha=.95)
+    eaxes[2].plot(N, C, MK[name], color=COL[name], ms=5, markeredgecolor="white",
+                  markeredgewidth=.5, label=name)
+    if name == "WWFA":
+        for x, y, t in zip(N, C, DLABELS):
+            DEPTH_LABELS[2].append((x, y, t, COL[name], DEPTH_OFFSET.get((2, name, t), (4, -3))))
+_style9(eaxes[2], NC, "cycle length $C$", logx=True, logy=False)
 _style9(eaxes[0], "cycle length $C$", r"$T_{\mathrm{parallel}}$ [ms]")
 _style9(eaxes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
 # room on the right of (a), so its last tick label (10000) is not cut by the panel edge (Ofek 2026-11-30)
@@ -276,7 +313,15 @@ lo, hi = eaxes[1].get_xlim()
 eaxes[1].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
 eaxes[1].xaxis.set_minor_locator(NullLocator())
 eaxes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-for ax in eaxes:
+eaxes[2].set_xlim(eaxes[1].get_xlim())   # the same N axis as (b), so the depths line up
+eaxes[2].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
+eaxes[2].xaxis.set_minor_locator(NullLocator())
+eaxes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+eaxes[2].axhline(S_ref, color="gray", ls=":", lw=1.0)
+eaxes[2].annotate("$S$", (0.5, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
+                  textcoords="offset points", color="gray", ha="center")
+eaxes[2].set_ylim(S_ref - 0.08 * (eaxes[2].get_ylim()[1] - S_ref), eaxes[2].get_ylim()[1])
+for ax in eaxes[:2]:
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
     lo, hi = ax.get_ylim()   # the same plain-ms time ticks as Figure 3 (Chen K3)
     ax.yaxis.set_major_locator(FixedLocator([v for v in T_TICKS if lo <= v <= hi]))
@@ -294,7 +339,7 @@ if not SIDE_BY_SIDE:   # SAND: the strip tradeoff_legend, drawn with Figure 3, s
     efigs[0][0].legend(*eaxes[0].get_legend_handles_labels(), loc="upper center",
                        bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
                        handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
-for (fig, _), tag in zip(efigs, "ab"):
+for (fig, _), tag in zip(efigs, "abc"):
     w, h = fig.get_size_inches()
     if SIDE_BY_SIDE and tag != "a":
         fig.set_size_inches(PANEL_W, 2.05 + LEG_H)
@@ -304,4 +349,4 @@ for (fig, _), tag in zip(efigs, "ab"):
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}.{e}"), dpi=200)
     plt.close(fig)
-print(f"saved euler_tradeoff_a/b (two panels, one column wide each)  C=S={S_ref:.0f}")
+print(f"saved euler_tradeoff_a/b/c (three panels, one column wide each)  C=S={S_ref:.0f}")
