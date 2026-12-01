@@ -203,16 +203,64 @@ def place_labels(ax, labs):
     the same text of several engines close together became one dark-grey label; Ofek: those
     could not be told apart, so every point now has its own.)"""
     for x, y, t, col, off in labs:
-        mode = off[2] if len(off) == 3 else ""   # "r": left of the marker; "c": centred below it
+        # "r": left of the marker; "c": centred below it; "a": centred above it
+        mode = off[2] if len(off) == 3 else ""
         ax.annotate(
             t, (x, y), xytext=off[:2], textcoords="offset points", fontsize=FS, color=col,
-            ha={"r": "right", "c": "center"}.get(mode, "left"), va="center" if mode == "r" else ("top" if mode == "c" else "baseline"),
+            ha={"r": "right", "c": "center", "a": "center"}.get(mode, "left"),
+            va={"r": "center", "c": "top", "a": "bottom"}.get(mode, "baseline"),
             path_effects=[patheffects.withStroke(linewidth=2, foreground="white")])
+
+
+LINEAR = os.environ.get("BVN_LINEAR") == "1"
+
+
+def linearise(ax, x=False, y=False, xmax=None):
+    """BVN_LINEAR=1 (the shortened SAND copy, Ofek 2026-12-01: "we wanted linear graphs"): the
+    time and configuration axes on a linear scale from 0 to just above the highest point, with
+    evenly spaced ticks. The log axes of the full papers are not touched."""
+    from matplotlib.ticker import MaxNLocator
+    for on, axis, setscale, setlim, data in (
+            (x, ax.xaxis, ax.set_xscale, ax.set_xlim, lambda l: l.get_xdata()),
+            (y, ax.yaxis, ax.set_yscale, ax.set_ylim, lambda l: l.get_ydata())):
+        if not on:
+            continue
+        setscale("linear")
+        top = max(float(np.nanmax(data(l))) for l in ax.lines if len(data(l)))
+        setlim(0, xmax if (xmax and axis is ax.xaxis) else top * (1.18 if axis is ax.yaxis else 1.06))
+        axis.set_major_locator(MaxNLocator(nbins=5, steps=[1, 2, 2.5, 5, 10]))
+        axis.set_minor_locator(NullLocator())
+        axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+
+def declutter(fig, ax):
+    """BVN_LINEAR=1: on linear axes the points of small bases and deep splits crowd together, and
+    their labels pile up (Ofek 2026-11-30: "remove numbers which are too clustered"). Keep a label
+    only if it overlaps no label kept before it and lies inside the frame; "S" and the "unsplit"
+    labels are kept first, then the others in the order they were placed."""
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    frame = ax.get_window_extent(r)
+    texts = sorted(ax.texts, key=lambda t: (t.get_text() not in ("$S$", "unsplit")))
+    kept = []
+    for t in texts:
+        bb = t.get_window_extent(r).expanded(1.05, 1.1)
+        inside = (bb.x0 >= frame.x0 - 1 and bb.x1 <= frame.x1 + 1 and
+                  bb.y0 >= frame.y0 - 1 and bb.y1 <= frame.y1 + 1)
+        if t.get_text() == "$S$" or (inside and not any(bb.overlaps(k) for k in kept)):
+            kept.append(bb)
+        else:
+            t.set_visible(False)
 
 
 # the base of every point
 for ax, labs in zip(axes, BASE_LABELS):
     place_labels(ax, labs)
+if LINEAR:   # (a) time against the cycle, (d) configurations against the cycle
+    linearise(axes[0], y=True)
+    linearise(axes[3], y=True)
+    # four-digit tick labels would run into the axis title: 2k, 4k, ...
+    axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1000:g}k" if v else "0"))
 # legend in one row above (a) (Chen K2); panel (c) is no longer in the paper (Chen K8, Ofek
 # 2026-11-25: dropped rather than added to Figure 4 as well), but is still written
 LEG_H = _LEG_H                                 # inches added on top of (a) for the legend
@@ -249,6 +297,8 @@ for (fig, _), tag in zip(figs, "abcd"):
         w, h = fig.get_size_inches()
     top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
+    if LINEAR:
+        declutter(fig, fig.axes[0])
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"scaled_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
@@ -274,7 +324,8 @@ DLABELS = ["unsplit"] + [str(d) for d in DEPTHS]
 # GW Static's points in (b) stand just left of WWFA's, so its labels go on the left
 DEPTH_OFFSET = {(1, "GW Static", "unsplit"): (-4, 0, "r"),
                 (1, "WWFA", "unsplit"): (-5, 0, "r"),   # inside the right edge
-                (2, "WWFA", "unsplit"): (-5, 0, "r")}
+                (2, "WWFA", "unsplit"): (-5, 0, "r"),
+                (2, "WWFA", "4"): (-5, -2, "r")}   # inside the right edge of (b)
 DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
 efigs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
@@ -313,6 +364,19 @@ for name, re_, pre in KEYS:
     if name == "WWFA":
         for x, y, t in zip(N, C, DLABELS):
             DEPTH_LABELS[2].append((x, y, t, COL[name], DEPTH_OFFSET.get((2, name, t), (4, -3))))
+    # the strong engines' depths on C = S as well (Ofek 2026-12-01: "the depth is missing"),
+    # placed above the line so that the axes stay as they are: Hungarian's points are close
+    # together, so its digits alternate between two heights; GW Static's depths 1-4 nearly
+    # coincide (N within 2%), so they share one label, left of the group
+    elif name == "Hungarian":
+        for d, x, y in zip(DEPTHS, N[1:], C[1:]):
+            DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3 if d % 2 else 10, "a")))
+    elif name == "GW Dynamic":
+        for d, x, y in zip(DEPTHS, N[1:], C[1:]):
+            DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3, "a")))
+    elif name == "GW Static":
+        DEPTH_LABELS[2].append((min(N[1:]), C[1], "1--4", COL[name],
+                                (-5, 0, "r") if os.environ.get("BVN_LINEAR") == "1" else (-4, 5, "r")))
 _style9(eaxes[2], NC, "cycle length $C$", logx=True, logy=False)
 _style9(eaxes[0], "cycle length $C$", r"$T_{\mathrm{parallel}}$ [ms]")
 _style9(eaxes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
@@ -328,7 +392,7 @@ eaxes[2].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if l
 eaxes[2].xaxis.set_minor_locator(NullLocator())
 eaxes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 eaxes[2].axhline(S_ref, color="gray", ls=":", lw=1.0)
-eaxes[2].annotate("$S$", (0.5, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
+eaxes[2].annotate("$S$", (0.5 if os.environ.get("BVN_LINEAR") == "1" else 0.69, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
                   textcoords="offset points", color="gray", ha="center")
 eaxes[2].set_ylim(S_ref - 0.08 * (eaxes[2].get_ylim()[1] - S_ref), eaxes[2].get_ylim()[1])
 for ax in eaxes[:2]:
@@ -342,6 +406,9 @@ eaxes[0].annotate("$S$", (S_ref, 1), xycoords=("data", "axes fraction"), xytext=
                   textcoords="offset points", color="gray")
 for ax, labs in zip(eaxes, DEPTH_LABELS):
     place_labels(ax, labs)
+if LINEAR:   # (b) time against N, (c) the cycle against N, on the same N axis
+    linearise(eaxes[1], x=True, y=True)
+    linearise(eaxes[2], x=True, xmax=eaxes[1].get_xlim()[1])
 # legend in one row above (a) and the same fixed margins as Figure 3, so the panels of both
 # figures line up (Chen K9)
 if not SIDE_BY_SIDE:   # SAND: the strip tradeoff_legend, drawn with Figure 3, serves this figure too
@@ -355,7 +422,13 @@ for (fig, _), tag in zip(efigs, "abc"):
         fig.set_size_inches(PANEL_W, PANEL_H + LEG_H)
         w, h = fig.get_size_inches()
     top = MT + (LEG_H if tag == "a" or SIDE_BY_SIDE else 0)
-    fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
+    # the shortened SAND copy: the N axis of (b) and (c) ends on its 10000 tick, whose label was
+    # cut by the panel edge (Ofek 2026-12-01), so these two panels get more room on the right;
+    # the axis range is unchanged
+    mr = 0.2 if PANEL_H < 2.0 and tag in "bc" else MR
+    fig.subplots_adjust(left=ML / w, right=1 - mr / w, bottom=MB / h, top=1 - top / h)
+    if LINEAR:
+        declutter(fig, fig.axes[0])
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
