@@ -194,7 +194,11 @@ for ax, w, (s, ttl) in zip(axes, wins, SCALES):
     if ax is not axes[-1]:
         ax.tick_params(labelbottom=False)
     bvn_pct = (w == bvn_i).mean() * 100
-    ax.set_title(f"{ttl}: unsplit Hungarian wins {bvn_pct:.0f}\\%", pad=3)
+    # BVN_PLAIN_TITLE=1: the budget alone, no share of the map (Ofek 2026-12-02, shortened SAND copy)
+    if _os.environ.get("BVN_PLAIN_TITLE") == "1":
+        ax.set_title(ttl, pad=3)
+    else:
+        ax.set_title(f"{ttl}: unsplit Hungarian wins {bvn_pct:.0f}\\%", pad=3)
 axes[-1].set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
 fig.text(0.08 / W_IN, (BOT_IN + 1.5 * MAP_H + GAP_IN) / H_IN,
          r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", rotation=90, ha="left", va="center")
