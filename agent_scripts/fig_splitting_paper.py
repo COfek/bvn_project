@@ -55,16 +55,26 @@ def planes_of(M, base):
     return out[::-1]
 
 
-def draw(ax, M, fs=6.4):
-    """One matrix, cells square, value in each cell, a dot for zero."""
+def draw(ax, M, fs=6.4, cell_pt=None):
+    """One matrix, cells square, value in each cell, a dot for zero.
+
+    With cell_pt (the side of a cell in points) each digit is placed on a baseline that centres
+    its height in the cell: va="center" centres the box including the descent, which puts digits
+    high and, at large sizes, over the top border."""
     n = M.shape[0]
     vmax = max(1, int(M.max()))
     ax.imshow(M, cmap="YlOrRd", vmin=0, vmax=vmax, aspect="equal")
     for i in range(n):
         for j in range(n):
             v = int(M[i, j])
-            ax.text(j, i, str(v) if v else "\u00b7", ha="center", va="center",
-                    fontsize=fs, color="black" if v < 0.65 * vmax else "white")
+            col = "black" if v < 0.65 * vmax else "white"
+            if v and cell_pt:
+                # DejaVu Sans digits are 0.729 em tall; the row index grows downwards
+                ax.text(j, i + 0.729 * fs / 2 / cell_pt, str(v), ha="center", va="baseline",
+                        fontsize=fs, color=col)
+            else:
+                ax.text(j, i, str(v) if v else "\u00b7", ha="center", va="center",
+                        fontsize=fs, color=col)
     ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_linewidth(0.5)
@@ -136,7 +146,7 @@ if os.environ.get("BVN_HORIZONTAL") == "1":
                              va="center", fontsize=7)
                     x += CF
                 ax = fig.add_axes([x / FULL_W, y0 / H, MS / FULL_W, MS / H])
-                draw(ax, M, fs=6.2)
+                draw(ax, M, fs=6.0, cell_pt=MS * 72 / M.shape[0])
                 x += MS
             title1 = title.replace("\n", "")
             fig.text((gx + w / 2) / FULL_W, (y0 + MS + 0.06) / H, title1, ha="center",
