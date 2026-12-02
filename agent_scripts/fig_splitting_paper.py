@@ -55,7 +55,7 @@ def planes_of(M, base):
     return out[::-1]
 
 
-def draw(ax, M):
+def draw(ax, M, fs=6.4):
     """One matrix, cells square, value in each cell, a dot for zero."""
     n = M.shape[0]
     vmax = max(1, int(M.max()))
@@ -64,7 +64,7 @@ def draw(ax, M):
         for j in range(n):
             v = int(M[i, j])
             ax.text(j, i, str(v) if v else "\u00b7", ha="center", va="center",
-                    fontsize=6.4, color="black" if v < 0.65 * vmax else "white")
+                    fontsize=fs, color="black" if v < 0.65 * vmax else "white")
     ax.set_xticks([]); ax.set_yticks([])
     for sp in ax.spines.values():
         sp.set_linewidth(0.5)
@@ -91,6 +91,62 @@ cols = [
     ("sparse-euler-split\n$(D,1)$", [("", red_h), ("", blue_h)]),
 ]
 nrow = 1 + max(len(parts) for _, parts in cols)
+
+if os.environ.get("BVN_HORIZONTAL") == "1":
+    # Horizontal layout for the shortened SAND copy (Chen, relayed by Ofek 2026-12-02: "chen
+    # suggested changing it to be horizontal to save space"): each splitting is one equation read
+    # left to right, D = w_1 M_1 + w_2 M_2 + ..., two splittings to a row, at the text width.
+    # Written to splitting_overview_h.{pdf,png}; the vertical figure is not touched.
+    from _venue import FULL_W
+    MS, OP, CF, GAP = 0.40, 0.13, 0.20, 0.28      # matrix side, operator, weight label, group gap
+    TITLE, LETTER, VGAP = 0.24, 0.20, 0.10        # inches above, below, between the rows
+    rows = [[0, 1], [2, 3]]
+
+    def group_width(parts):
+        return MS + OP + sum((CF if lab else 0) + MS for lab, _ in parts) + OP * (len(parts) - 1)
+
+    H = 2 * (TITLE + MS + LETTER) + VGAP
+    fig = plt.figure(figsize=(FULL_W, H))
+    for r, row in enumerate(rows):
+        y0 = H - (r + 1) * (TITLE + MS + LETTER) - r * VGAP + LETTER   # bottom of the matrices
+        widths = [group_width(cols[c][1]) for c in row]
+        for j, (c, w) in enumerate(zip(row, widths)):
+            # a 2x2 grid (Ofek 2026-12-02: "make a square with a line dividing the matrices"):
+            # each splitting is centred in its own half of the width
+            x = (j + 0.5) * FULL_W / 2 - w / 2
+            title, parts = cols[c]
+            gx = x
+            seq = [("", D)] + parts
+            for k, (lab, M) in enumerate(seq):
+                if k == 1:
+                    fig.text((x + OP / 2) / FULL_W, (y0 + MS / 2) / H, "=", ha="center",
+                             va="center", fontsize=8)
+                    x += OP
+                elif k > 1:
+                    fig.text((x + OP / 2) / FULL_W, (y0 + MS / 2) / H, "+", ha="center",
+                             va="center", fontsize=8)
+                    x += OP
+                if lab:
+                    fig.text((x + CF - 0.02) / FULL_W, (y0 + MS / 2) / H, lab, ha="right",
+                             va="center", fontsize=7)
+                    x += CF
+                ax = fig.add_axes([x / FULL_W, y0 / H, MS / FULL_W, MS / H])
+                draw(ax, M, fs=5.4)
+                x += MS
+            title1 = title.replace("\n", "")
+            fig.text((gx + w / 2) / FULL_W, (y0 + MS + 0.06) / H, title1, ha="center",
+                     va="bottom", fontsize=6.6)
+            fig.text((gx + w / 2) / FULL_W, (y0 - 0.05) / H, f"({'abcd'[c]})", ha="center",
+                     va="top", fontsize=7)
+    # the dividing lines: one between the two columns, one between the two rows
+    rule = dict(color="0.6", lw=0.5, transform=fig.transFigure)
+    fig.add_artist(plt.Line2D([0.5, 0.5], [0.02, 0.98], **rule))
+    ymid = (TITLE + MS + LETTER + VGAP / 2) / H
+    fig.add_artist(plt.Line2D([0.02, 0.98], [ymid, ymid], **rule))
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(PLOTS, f"splitting_overview_h.{ext}"), dpi=240)
+    print(f"saved splitting_overview_h  ({FULL_W:.2f} x {H:.2f} in)")
+    sys.exit(0)
 
 fig, axes = plt.subplots(nrow, len(cols), figsize=(3.4, 0.86 * nrow + 0.35))
 fig.subplots_adjust(left=0.07, right=0.995, top=0.90, bottom=0.04,
