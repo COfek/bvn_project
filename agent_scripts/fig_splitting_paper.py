@@ -98,14 +98,19 @@ if os.environ.get("BVN_HORIZONTAL") == "1":
     # left to right, D = w_1 M_1 + w_2 M_2 + ..., two splittings to a row, at the text width.
     # Written to splitting_overview_h.{pdf,png}; the vertical figure is not touched.
     from _venue import FULL_W
-    MS, OP, CF, GAP = 0.40, 0.13, 0.20, 0.28      # matrix side, operator, weight label, group gap
-    TITLE, LETTER, VGAP = 0.24, 0.20, 0.10        # inches above, below, between the rows
+    MS, OP, CF, GAP = 0.46, 0.12, 0.19, 0.28      # matrix side, operator, weight label, group gap
+    TITLE, LETTER, VGAP = 0.20, 0.18, 0.10        # inches above, below, between the rows
     rows = [[0, 1], [2, 3]]
 
     def group_width(parts):
         return MS + OP + sum((CF if lab else 0) + MS for lab, _ in parts) + OP * (len(parts) - 1)
 
     H = 2 * (TITLE + MS + LETTER) + VGAP
+    # the columns share the spare width equally, so the wider left column ((a) has three planes)
+    # gets more room and the dividing line sits right of the centre
+    wmax = [max(group_width(cols[row[j]][1]) for row in rows) for j in (0, 1)]
+    left = wmax[0] + (FULL_W - sum(wmax)) / 2
+    colx = [(0, left), (left, FULL_W)]
     fig = plt.figure(figsize=(FULL_W, H))
     for r, row in enumerate(rows):
         y0 = H - (r + 1) * (TITLE + MS + LETTER) - r * VGAP + LETTER   # bottom of the matrices
@@ -113,7 +118,7 @@ if os.environ.get("BVN_HORIZONTAL") == "1":
         for j, (c, w) in enumerate(zip(row, widths)):
             # a 2x2 grid (Ofek 2026-12-02: "make a square with a line dividing the matrices"):
             # each splitting is centred in its own half of the width
-            x = (j + 0.5) * FULL_W / 2 - w / 2
+            x = (colx[j][0] + colx[j][1]) / 2 - w / 2
             title, parts = cols[c]
             gx = x
             seq = [("", D)] + parts
@@ -131,7 +136,7 @@ if os.environ.get("BVN_HORIZONTAL") == "1":
                              va="center", fontsize=7)
                     x += CF
                 ax = fig.add_axes([x / FULL_W, y0 / H, MS / FULL_W, MS / H])
-                draw(ax, M, fs=5.4)
+                draw(ax, M, fs=6.2)
                 x += MS
             title1 = title.replace("\n", "")
             fig.text((gx + w / 2) / FULL_W, (y0 + MS + 0.06) / H, title1, ha="center",
@@ -140,7 +145,7 @@ if os.environ.get("BVN_HORIZONTAL") == "1":
                      va="top", fontsize=7)
     # the dividing lines: one between the two columns, one between the two rows
     rule = dict(color="0.6", lw=0.5, transform=fig.transFigure)
-    fig.add_artist(plt.Line2D([0.5, 0.5], [0.02, 0.98], **rule))
+    fig.add_artist(plt.Line2D([left / FULL_W] * 2, [0.02, 0.98], **rule))
     ymid = (TITLE + MS + LETTER + VGAP / 2) / H
     fig.add_artist(plt.Line2D([0.02, 0.98], [ymid, ymid], **rule))
     for ext in ("pdf", "png"):
