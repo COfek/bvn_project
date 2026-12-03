@@ -96,6 +96,12 @@ for w, (s, ttl) in zip(wins, SCALES):
     share = {labels[x]: (w == x).mean()*100 for x in sorted(set(w.ravel().tolist()))}
     print(ttl, {k: f"{v:.0f}%" for k, v in share.items()})
 
+# BVN_HALF=1 (Ofek 2026-12-03: "take the second and third figures of this figure put them in one
+# column, take figure 7 put it in another column"): only the reduced budgets, half the text width,
+# the legend on two rows, so the figure stands next to the multigraph figure
+HALF = _os.environ.get("BVN_HALF") == "1"
+if HALF:
+    PANELS = tuple(p for p in PANELS if p != 1.0)
 keep = [i for i, (s, _) in enumerate(SCALES) if s in PANELS]
 wins = [wins[i] for i in keep]
 SCALES = [SCALES[i] for i in keep]
@@ -122,8 +128,12 @@ from _venue import FULL_W, SAND
 W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = (FULL_W, 0.62, 0.16, 1.4 if SAND else 1.2,
                                                    0.33, 0.28, 0.42)
 LEG_IN = 0.3 if ENGINE_STYLE else 0.0   # the engine-style legend, one row below the maps
+NPAN = len(SCALES)
+if HALF:
+    W_IN, L_IN, R_IN, MAP_H = 0.49 * FULL_W, 0.50, 0.10, 1.25
+    LEG_IN = 0.42 if ENGINE_STYLE else 0.0
 BOT_IN += LEG_IN
-H_IN = TOP_IN + 3 * MAP_H + 2 * GAP_IN + BOT_IN
+H_IN = TOP_IN + NPAN * MAP_H + (NPAN - 1) * GAP_IN + BOT_IN
 ENGCOL = {"Hungarian": "#0072B2", "GW Dynamic": "#D55E00", "GW Static": "#009E73",
           "WWFA": "#CC79A7"}
 
@@ -165,12 +175,13 @@ def draw_engine_style(ax, wf, w):
         reaches = np.any((np.abs(fx - fx[k]) < 0.02) & (np.abs(fy - 0.62) < 0.02))
         ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
                 transform=ax.transAxes, ha="left" if small else "center", va="center",
-                fontsize=7, bbox=dict(fc="white", ec="none", pad=1.0, alpha=0.9))
+                fontsize=5.5 if HALF else 7,
+                bbox=dict(fc="white", ec="none", pad=0.5 if HALF else 1.0, alpha=0.9))
     return engs
 fig = plt.figure(figsize=(W_IN, H_IN))
 axes = []
-for j in range(3):
-    b = BOT_IN + (2 - j) * (MAP_H + GAP_IN)
+for j in range(NPAN):
+    b = BOT_IN + (NPAN - 1 - j) * (MAP_H + GAP_IN)
     axes.append(fig.add_axes([L_IN / W_IN, b / H_IN, (W_IN - L_IN - R_IN) / W_IN, MAP_H / H_IN],
                              sharex=axes[0] if axes else None, sharey=axes[0] if axes else None))
 for ax, w, (s, ttl) in zip(axes, wins, SCALES):
@@ -200,7 +211,7 @@ for ax, w, (s, ttl) in zip(axes, wins, SCALES):
     else:
         ax.set_title(f"{ttl}: unsplit Hungarian wins {bvn_pct:.0f}\\%", pad=3)
 axes[-1].set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
-fig.text(0.08 / W_IN, (BOT_IN + 1.5 * MAP_H + GAP_IN) / H_IN,
+fig.text(0.08 / W_IN, (BOT_IN + (NPAN * MAP_H + (NPAN - 1) * GAP_IN) / 2) / H_IN,
          r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", rotation=90, ha="left", va="center")
 # no legend: every region carries its setup's name, and the caption says what the dashed line is
 # [point 27] title moved to caption: fig.suptitle("Winner map vs the computation-time budget ($T_{config}$: 1$\\mu$s--1ms, $r\\geq5$) --- "
@@ -214,7 +225,8 @@ if ENGINE_STYLE:   # the legend of the shortened copy's Figure 4, one row below 
         h += [Patch(facecolor="#888888", label="Euler splitting"),
               Patch(facecolor="#888888", hatch="///", edgecolor="white", label="Radix"),
               Patch(facecolor="#888888", hatch="..", edgecolor="white", label="unsplit")]
-        fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=len(h),
+        fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0),
+                   ncol=3 if HALF else len(h),
                    frameon=False, handlelength=1.2, columnspacing=0.8, handletextpad=0.3,
                    fontsize=8)
 fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity{SUF}.pdf", dpi=600)

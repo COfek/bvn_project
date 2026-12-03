@@ -41,6 +41,15 @@ plt.rcParams.update({
     "legend.fontsize": FS, "text.usetex": True, "font.family": "serif",
     "text.latex.preamble": FONT_PREAMBLE})
 ML, MR, MB, MT, LEG_H = 0.50, 0.06, 0.40, 0.06, _LEG_H   # inches, as Figures 3 and 4
+# Shortened SAND copy (Ofek 2026-12-03, Note 18: "lets try squeeizing figure 6 and 8"): Figures 6
+# and 7 merge into one 2x2 figure under the shared legend file of Figures 2 and 3, so the panels
+# carry no legend (BVN_TM_NOLEG=1), are lower (BVN_PANEL_H, default 2.05 in) and are written with
+# BVN_OUT_SUFFIX. Defaults leave the existing figures unchanged.
+PANEL_H = float(os.environ.get("BVN_PANEL_H", "2.05"))
+NOLEG = os.environ.get("BVN_TM_NOLEG") == "1"
+if NOLEG:
+    LEG_H = 0.0
+SUF = os.environ.get("BVN_OUT_SUFFIX", "")
 
 res = pd.read_csv(os.path.join(str(REPO), RUN, "tm_workload", "tm_results.csv"))
 res = res[res.regime == REGIME]
@@ -82,7 +91,7 @@ def place_labels(ax, labs):
 
 def figure(branch, tag, offsets, label_a, n_ticks):
     """Two panels, tm_<tag>_a (T against C) and tm_<tag>_b (T against N)."""
-    figs = [plt.subplots(figsize=(PANEL_W, 2.05 + (LEG_H if i == 0 or SIDE_BY_SIDE else 0))) for i in range(2)]
+    figs = [plt.subplots(figsize=(PANEL_W, PANEL_H + (LEG_H if i == 0 or SIDE_BY_SIDE else 0))) for i in range(2)]
     axes = [ax for _, ax in figs]
     labels = [[], []]
     cfgs = ["BvN"] + branch
@@ -118,15 +127,16 @@ def figure(branch, tag, offsets, label_a, n_ticks):
     axes[0].set_xlim(left=S - 0.2 * (hi - S))        # room for the unsplit labels
     for ax, labs in zip(axes, labels):
         place_labels(ax, labs)
-    figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
-                      bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
-                      handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
+    if not NOLEG:
+        figs[0][0].legend(*axes[0].get_legend_handles_labels(), loc="upper center",
+                          bbox_to_anchor=(0.5, 1.0), ncol=LEG_NCOL, frameon=False, handlelength=0.8,
+                          handletextpad=0.25, columnspacing=0.7, borderaxespad=0.1)
     for (fig, _), p in zip(figs, "ab"):
         w, h = fig.get_size_inches()
         top = MT + (LEG_H if p == "a" or SIDE_BY_SIDE else 0)
         fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
         for e in ("pdf", "png"):
-            fig.savefig(os.path.join(str(PLOTS), f"tm_{tag}_{p}.{e}"), dpi=200)
+            fig.savefig(os.path.join(str(PLOTS), f"tm_{tag}_{p}{SUF}.{e}"), dpi=200)
         plt.close(fig)
 
 

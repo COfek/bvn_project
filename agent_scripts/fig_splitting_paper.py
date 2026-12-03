@@ -102,6 +102,73 @@ cols = [
 ]
 nrow = 1 + max(len(parts) for _, parts in cols)
 
+if os.environ.get("BVN_HORIZONTAL") == "2":
+    # Version 2 of the 2x2 layout (Ofek 2026-12-03: "in figure 1 put the title near the a b c d this
+    # saves us some space and then we can make the matrices bigger. also allign the matrix to the
+    # left, also keep the spacing the same"): one label per panel under its equation, "(a) title",
+    # no title row; larger matrices; every equation starts at the left of its half, with the same
+    # gaps everywhere. Written to splitting_overview_h2.{pdf,png}.
+    from _venue import FULL_W
+    MS, OP, CF = 0.50, 0.16, 0.19                 # matrix side, operator, weight label
+    TOP, LABEL, VGAP = 0.04, 0.20, 0.10           # inches above, below (label), between the rows
+    rows = [[0, 1], [2, 3]]
+
+    def group_width(parts):
+        return MS + OP + sum((CF if lab else 0) + MS for lab, _ in parts) + OP * (len(parts) - 1)
+
+    wmax = [max(group_width(cols[row[j]][1]) for row in rows) for j in (0, 1)]
+    PAD = (FULL_W - sum(wmax)) / 4                # the same margin on each side of every column
+    left = wmax[0] + 2 * PAD                      # the dividing line
+    starts = [PAD, left + PAD]
+    H = 2 * (TOP + MS + LABEL) + VGAP
+    fig = plt.figure(figsize=(FULL_W, H))
+    fs = 6.0 * MS / 0.46                          # digits grow with the cells
+    # Matrix slots per column (Ofek 2026-12-03: "allign each matrix horizontaly meaning there is a
+    # matrix under each matrix"): the k-th matrix of the lower equation sits under the k-th matrix
+    # of the upper one. The slots come from the upper (Radix) equation, whose weights take room;
+    # in the lower (Euler) equation the "=" and "+" are centred in the same, wider gaps.
+    slots = []
+    for j in (0, 1):
+        x, xs = starts[j], []
+        for k, (lab, _) in enumerate([("", D)] + cols[rows[0][j]][1]):
+            if k >= 1:
+                x += OP + (CF if lab else 0)
+            xs.append(x)
+            x += MS
+        slots.append(xs)
+    for r, row in enumerate(rows):
+        y0 = H - (r + 1) * (TOP + MS + LABEL) - r * VGAP + LABEL       # bottom of the matrices
+        for j, c in enumerate(row):
+            title, parts = cols[c]
+            seq = [("", D)] + parts
+            for k, (lab, M) in enumerate(seq):
+                x = slots[j][k]
+                if k >= 1:
+                    prev_end = slots[j][k - 1] + MS
+                    if lab:   # the operator right after the previous matrix, the weight before this one
+                        xo = prev_end + OP / 2
+                        fig.text((x - 0.02) / FULL_W, (y0 + MS / 2) / H, lab, ha="right",
+                                 va="center", fontsize=7)
+                    else:     # the operator centred in the gap
+                        xo = (prev_end + x) / 2
+                    fig.text(xo / FULL_W, (y0 + MS / 2) / H, "=" if k == 1 else "+",
+                             ha="center", va="center", fontsize=8)
+                ax = fig.add_axes([x / FULL_W, y0 / H, MS / FULL_W, MS / H])
+                draw(ax, M, fs=fs, cell_pt=MS * 72 / M.shape[0])
+            # the labels of a column share one centre, that of the upper (longer) equation, so (c)
+            # sits under (a) and (d) under (b) (Ofek 2026-12-03: "(a) and (c) are not alligned")
+            mid = (slots[j][0] + slots[j][-1] + MS) / 2
+            fig.text(mid / FULL_W, (y0 - 0.05) / H,
+                     f"({'abcd'[c]}) " + title.replace("\n", ""), ha="center", va="top", fontsize=7)
+    rule = dict(color="0.6", lw=0.5, transform=fig.transFigure)
+    fig.add_artist(plt.Line2D([left / FULL_W] * 2, [0.02, 0.98], **rule))
+    ymid = (TOP + MS + LABEL + VGAP / 2) / H
+    fig.add_artist(plt.Line2D([0.02, 0.98], [ymid, ymid], **rule))
+    for ext in ("pdf", "png"):
+        fig.savefig(os.path.join(PLOTS, f"splitting_overview_h2.{ext}"), dpi=240)
+    print(f"saved splitting_overview_h2  ({FULL_W:.2f} x {H:.2f} in, matrices {MS} in, digits {fs:.1f} pt)")
+    sys.exit(0)
+
 if os.environ.get("BVN_HORIZONTAL") == "1":
     # Horizontal layout for the shortened SAND copy (Chen, relayed by Ofek 2026-12-02: "chen
     # suggested changing it to be horizontal to save space"): each splitting is one equation read
