@@ -132,8 +132,24 @@ NPAN = len(SCALES)
 if HALF:
     W_IN, L_IN, R_IN, MAP_H = 0.49 * FULL_W, 0.50, 0.10, 1.25
     LEG_IN = 0.42 if ENGINE_STYLE else 0.0
+# BVN_SIDE=1 (Ofek 2026-12-04: "take the figure which has the tparallel divided by 256 side by side
+# to the figure in the dct analysis"): the panels in one row across the text width, sharing the
+# y axis and the legend; with BVN_PANELS=256 the measured map next to the map at T_parallel/256
+SIDE = _os.environ.get("BVN_SIDE") == "1"
+GAPX_IN = 0.38
+YLABEL = r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$"
+if SIDE:   # narrower margins than the stacked maps, so each map is as wide as the text allows
+    # each map is as tall as its y-axis label is long, and the titles (a), (b) go below the maps,
+    # as in the other figures (Chen 2026-12-04, R2: "the height should be the same as the length
+    # of the T axes. Also (a) and (b) should be below the subfigures")
+    _f = plt.figure()
+    _t = _f.text(0, 0, YLABEL, rotation=90)
+    YLABEL_IN = _t.get_window_extent(_f.canvas.get_renderer()).height / _f.dpi
+    plt.close(_f)
+    MAP_H = float(_os.environ.get("BVN_MAP_H", YLABEL_IN))
+    L_IN, R_IN, BOT_IN, TOP_IN = 0.50, 0.12, BOT_IN - 0.06 + 0.17, 0.06
 BOT_IN += LEG_IN
-H_IN = TOP_IN + NPAN * MAP_H + (NPAN - 1) * GAP_IN + BOT_IN
+H_IN = (TOP_IN + MAP_H + BOT_IN) if SIDE else TOP_IN + NPAN * MAP_H + (NPAN - 1) * GAP_IN + BOT_IN
 ENGCOL = {"Hungarian": "#0072B2", "GW Dynamic": "#D55E00", "GW Static": "#009E73",
           "WWFA": "#CC79A7"}
 
@@ -173,16 +189,24 @@ def draw_engine_style(ax, wf, w):
         small = m.mean() < 0.03
         # at the usual height when the region reaches it there, else at the region's centre
         reaches = np.any((np.abs(fx - fx[k]) < 0.02) & (np.abs(fy - 0.62) < 0.02))
+        narrow = SIDE and (fx.max() - fx.min()) < 0.09   # half-width maps: on its side, centred
+        if narrow:
+            ax.text((fx.min() + fx.max()) / 2, 0.62, lab, transform=ax.transAxes, ha="center",
+                    va="center", fontsize=6, rotation=90,
+                    bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.9))
+            continue
         ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
                 transform=ax.transAxes, ha="left" if small else "center", va="center",
-                fontsize=5.5 if HALF else 7,
+                fontsize=5.5 if HALF else 6 if SIDE else 7,
                 bbox=dict(fc="white", ec="none", pad=0.5 if HALF else 1.0, alpha=0.9))
     return engs
 fig = plt.figure(figsize=(W_IN, H_IN))
 axes = []
+MAP_W = (W_IN - L_IN - R_IN - (NPAN - 1) * GAPX_IN) / NPAN if SIDE else W_IN - L_IN - R_IN
 for j in range(NPAN):
-    b = BOT_IN + (NPAN - 1 - j) * (MAP_H + GAP_IN)
-    axes.append(fig.add_axes([L_IN / W_IN, b / H_IN, (W_IN - L_IN - R_IN) / W_IN, MAP_H / H_IN],
+    b = BOT_IN if SIDE else BOT_IN + (NPAN - 1 - j) * (MAP_H + GAP_IN)
+    l = L_IN + j * (MAP_W + GAPX_IN) if SIDE else L_IN
+    axes.append(fig.add_axes([l / W_IN, b / H_IN, MAP_W / W_IN, MAP_H / H_IN],
                              sharex=axes[0] if axes else None, sharey=axes[0] if axes else None))
 for ax, w, (s, ttl) in zip(axes, wins, SCALES):
     wf = np.stack([NCT[i, 2]*s + TCf*(NCT[i, 0] + NCT[i, 1]*Rf)
@@ -202,17 +226,24 @@ for ax, w, (s, ttl) in zip(axes, wins, SCALES):
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.xaxis.set_major_formatter(FuncFormatter(tex_time))
     ax.tick_params(pad=1.5)
-    if ax is not axes[-1]:
+    if SIDE:
+        if ax is not axes[0]:
+            ax.tick_params(labelleft=False)
+        ax.set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
+    elif ax is not axes[-1]:
         ax.tick_params(labelbottom=False)
     bvn_pct = (w == bvn_i).mean() * 100
     # BVN_PLAIN_TITLE=1: the budget alone, no share of the map (Ofek 2026-12-02, shortened SAND copy)
-    if _os.environ.get("BVN_PLAIN_TITLE") == "1":
+    if SIDE:   # below the map, under the T_config label
+        ax.annotate(f"({'ab'[axes.index(ax)]}) " + ttl, (0.5, 0), xycoords="axes fraction",
+                    xytext=(0, -23), textcoords="offset points", ha="center", va="top")
+    elif _os.environ.get("BVN_PLAIN_TITLE") == "1":
         ax.set_title(ttl, pad=3)
     else:
         ax.set_title(f"{ttl}: unsplit Hungarian wins {bvn_pct:.0f}\\%", pad=3)
 axes[-1].set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
-fig.text(0.08 / W_IN, (BOT_IN + (NPAN * MAP_H + (NPAN - 1) * GAP_IN) / 2) / H_IN,
-         r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", rotation=90, ha="left", va="center")
+fig.text(0.08 / W_IN, (BOT_IN + (MAP_H if SIDE else NPAN * MAP_H + (NPAN - 1) * GAP_IN) / 2) / H_IN,
+         YLABEL, rotation=90, ha="left", va="center")
 # no legend: every region carries its setup's name, and the caption says what the dashed line is
 # [point 27] title moved to caption: fig.suptitle("Winner map vs the computation-time budget ($T_{config}$: 1$\\mu$s--1ms, $r\\geq5$) --- "
 # [point 27] title moved to caption: "the plain Hungarian BvN region emerges gradually as $T_{compute}$ shrinks\n"
