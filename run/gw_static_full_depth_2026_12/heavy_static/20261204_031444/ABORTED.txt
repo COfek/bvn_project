@@ -1,0 +1,1 @@
+Stopped at 30/105 matrices on 2026-12-04 03:42: other work ran on the computer during its timing. Not to be used; the clean run is the later timestamped folder.
