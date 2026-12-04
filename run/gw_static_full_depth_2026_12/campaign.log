@@ -1,0 +1,5 @@
+[2026-12-03 23:54:31] waiting for the machine to be free  cpu_load=11% processes=337
+[2026-12-04 03:14:41] machine quiet for five minutes, starting  cpu_load=5% processes=351
+[2026-12-04 03:42:50] waiting for the machine to be free  cpu_load=0% processes=337
+[2026-12-04 03:47:56] machine quiet for five minutes, starting  cpu_load=1% processes=332
+[2026-12-04 05:29:27] euler heavy_static depths 1-14  done in 101.5 min  exit 0  cpu_load=1% processes=323

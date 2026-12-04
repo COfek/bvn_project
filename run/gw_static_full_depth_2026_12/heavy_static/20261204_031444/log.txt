@@ -1,0 +1,9 @@
+[2026-12-04 03:14:44] [INFO] [__main__] Run directory: run\gw_static_full_depth_2026_12\heavy_static\20261204_031444 |  Engine: euler_bvn | Bases: []
+[2026-12-04 03:14:44] [INFO] [bvn.timer] [bold green]Starting:[/bold green] Running Decomposition Experiment
+[2026-12-04 03:14:44] [INFO] [src.runner] Starting Experiment | n=256, matrices=105, parallel=False
+[2026-12-04 03:18:16] [INFO] [src.runner] Progress: 5/105 matrices processed (5%)
+[2026-12-04 03:21:58] [INFO] [src.runner] Progress: 10/105 matrices processed (10%)
+[2026-12-04 03:25:41] [INFO] [src.runner] Progress: 15/105 matrices processed (14%)
+[2026-12-04 03:29:45] [INFO] [src.runner] Progress: 20/105 matrices processed (19%)
+[2026-12-04 03:33:55] [INFO] [src.runner] Progress: 25/105 matrices processed (24%)
+[2026-12-04 03:38:17] [INFO] [src.runner] Progress: 30/105 matrices processed (29%)
