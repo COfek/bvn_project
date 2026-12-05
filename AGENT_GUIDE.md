@@ -152,19 +152,12 @@ Every number in the paper traces back to a CSV. Find it before you dispute it.
 16 impossible `C < S` matrices from a bug fixed in `rerun_2026`), and the many
 bare-timestamp directories under `run/` and `runs/`.
 
-Figure and table generators live in `agent_scripts/`. The ones that produce
-current paper artefacts:
+The paper's table and figure generators are part of the project since 2026-12-06: `src/tables/`,
+`src/plotting/paper/` and `src/analyses/`, with the campaign launchers in `experiments/`.
+`python -m src.reproduce` redraws them all; the README section "Reproducing the paper" maps each
+output to its module and each campaign to its folder in `run/`.
 
-| output | script |
-|---|---|
-| `scaled_tradeoff.pdf`, `euler_tradeoff_paper.pdf` | `agent_scripts/fig_paper_tradeoffs.py` |
-| `euler_bipartite_paper.pdf` | `agent_scripts/fig_euler_bipartite_paper.py` |
-| `euler_split_heatmaps.pdf` | `agent_scripts/fig_euler_heatmap_paper.py` |
-| DCT winner maps / surfaces | `agent_scripts/dct_parameter_space.py`, `winner_map_tcalc_sensitivity.py` |
-| scale table | `agent_scripts/make_scale_table.py` |
-| TM workload figures | `agent_scripts/tm_paper_figures.py` |
-
-`agent_scripts/` also holds many one-off diagnostics (`diagnose_*`, `prove_*`,
+`agent_scripts/` holds side analyses and history (index in its `README.md`), including many one-off diagnostics (`diagnose_*`, `prove_*`,
 `verify_*`, `task*_*`). They were written to answer a single question and are not
 maintained. Read them for evidence of what was already checked; do not assume they
 still run.
@@ -192,8 +185,8 @@ comparison:**
 - runtimes are reported in **milliseconds**; the CSVs store seconds in some columns
   and ms in others. Check the column name before you multiply.
 
-Long campaigns are launched detached via the `agent_scripts/run_*_detached.ps1`
-scripts, which drop a `*_DONE.marker` file in `euler_exp/` when finished.
+Long campaigns are launched detached: the paper's via `experiments/run_*.ps1`, earlier ones via
+`agent_scripts/run_*_detached.ps1`; each drops a `DONE.marker` file when finished.
 
 ---
 

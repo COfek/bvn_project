@@ -44,9 +44,13 @@ Layout:
 
 - `src/algorithms/`: `bvn.py`, `radix_decomposition.py`, `euler_splitting.py`, `wfa.py`,
   `sorted_array_matching.py` (GW Dynamic / GW Static).
-- `agent_scripts/`: every campaign runner and every script that draws a paper figure or table
-  (for example `fig_splitting_paper.py` for Figure 3, `make_paper_tables.py` for the tables).
-  No path is absolute: scripts take their folders from `agent_scripts/_paths.py` (`REPO`, and
+- Everything that produces the paper's results is part of the project (since 2026-12-06, Ofek:
+  "if a script is actually meant to run in order to get the full paper results I expect it to be
+  a part of the simulation"): `experiments/` (campaign launchers), `src/workloads/`, `src/tables/`,
+  `src/plotting/paper/` (one module per figure), `src/analyses/` (numbers quoted in the text).
+  `python -m src.reproduce` redraws every table and figure. New paper scripts go there, not in
+  `agent_scripts/`, which holds only side analyses and history (index: `agent_scripts/README.md`).
+  No path is absolute: scripts take their folders from `src/utils/paths.py` (`REPO`, and
   `PAPER`/`PLOTS` = a `paper/` folder next to this repository, or `BVN_PAPER_DIR` if set), and
   the PowerShell launchers from `$PSScriptRoot`. Keep it that way.
 - `run/<campaign>/`, `euler_exp/`: the campaign results the paper quotes (named folders only;
