@@ -116,7 +116,9 @@ if HALF or HORIZ:
     from _venue import FULL_W
 fig, axes = plt.subplots(1, 2, figsize=(0.49 * FULL_W, 3.95) if HALF else
                          (FULL_W, (0.087 + 0.096 * GAP) * FULL_W) if HORIZ else (7.2, 4.6))
-ca = draw(axes[0], r_e, b_e, "(a) alternating colouring")
+# The horizontal figure is in the shortened SAND copy, which is in US English (Chen 2026-12-05, R3:
+# "alternating coloring"); the other versions keep the British spelling of their papers.
+ca = draw(axes[0], r_e, b_e, "(a) alternating coloring" if HORIZ else "(a) alternating colouring")
 cb = draw(axes[1], r_h, b_h, "(b) sparse Euler splitting")
 
 # legend of the two colours. The horizontal (SAND) figure has none (Chen 2026-12-04, R1: "remove
