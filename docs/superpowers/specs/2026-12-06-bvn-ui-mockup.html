@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BvN Lab: UI mockup v5</title>
+<style>
+  :root { --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --line:#2a2f40; --text:#e6e8ef; --mute:#8a90a6;
+          --accent:#6c8cff; --ok:#3ecf8e; --warn:#f5b041; --bad:#ef5b5b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); font-size:14px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; padding:10px 24px; border-bottom:1px solid var(--line); background:var(--panel); position:sticky; top:0; z-index:5; }
+  .brand { font-weight:700; letter-spacing:.3px; white-space:nowrap; font-size:15px; }
+  nav { display:flex; gap:20px; white-space:nowrap; }
+  nav a { color:var(--mute); text-decoration:none; padding:6px 0; border-bottom:2px solid transparent; cursor:pointer; }
+  .help { width:30px; height:30px; border-radius:50%; padding:0; font-weight:700; }
+  .respill { display:flex; gap:12px; align-items:center; white-space:nowrap; background:var(--panel2); border:1px solid var(--line); border-radius:20px; padding:5px 12px; font-size:12px; color:var(--mute); }
+  .respill b { color:var(--text); margin-left:3px; }
+  .respill .sep { width:1px; height:14px; background:var(--line); }
+  @media (max-width: 1000px) { .res { order:3; width:100%; margin-left:0 !important; } }
+  nav a.on { color:var(--text); border-color:var(--accent); }
+  .res { margin-left:auto; display:flex; gap:10px; align-items:center; font-size:12px; color:var(--mute); }
+  .pill { background:var(--panel2); border:1px solid var(--line); border-radius:20px; padding:4px 10px; }
+  .pill b { color:var(--text); }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--warn); margin-right:6px; }
+  .btn { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  main { padding:24px; max-width:1280px; margin:0 auto; }
+  .screen-title { color:var(--text); font-size:20px; font-weight:600; margin:4px 0 10px; }
+  .screen-title:first-child { margin-top:0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .grid2 { display:grid; grid-template-columns: 1.4fr 1fr; gap:16px; }
+  .grid3 { display:grid; grid-template-columns: repeat(3,1fr); gap:16px; }
+  h3 { margin:0 0 10px; font-size:15px; }
+  .mute { color:var(--mute); }
+  .small { font-size:12px; }
+  .bar { height:10px; background:var(--panel2); border-radius:6px; overflow:hidden; margin:8px 0; }
+  .bar > div { height:100%; background:linear-gradient(90deg,var(--accent),#9b7bff); }
+  .banner { background:rgba(245,176,65,.12); border:1px solid rgba(245,176,65,.5); color:#f8d48a; border-radius:10px; padding:10px 14px; margin-bottom:16px; }
+  .log { font-family: "Cascadia Code", Consolas, monospace; font-size:12px; background:#0b0d12; border-radius:8px; padding:10px; color:#b9c0d4; height:120px; overflow:hidden; }
+  .chips span { display:inline-block; border:1px solid var(--line); border-radius:16px; padding:5px 11px; margin:0 6px 6px 0; background:var(--panel2); }
+  .chips span.on { border-color:var(--accent); background:rgba(108,140,255,.15); }
+  .chips small { color:var(--mute); margin-left:6px; font-family:Consolas,monospace; }
+  label { display:block; color:var(--mute); font-size:12px; margin:12px 0 6px; }
+  input, select { background:var(--panel2); color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 10px; width:100%; font-size:13px; }
+  .cmd { font-family:Consolas,monospace; font-size:12px; background:#0b0d12; border-radius:8px; padding:10px; color:#9fe0b8; white-space:pre-wrap; }
+  .ph { background:repeating-linear-gradient(45deg,#1b1f2b,#1b1f2b 10px,#1e2230 10px,#1e2230 20px); border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--mute); font-size:12px; }
+  .tag { font-size:11px; border-radius:10px; padding:2px 8px; background:var(--panel2); border:1px solid var(--line); color:var(--mute); }
+  .spark { width:100%; height:52px; margin-bottom:10px; border-left:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .ax { font-size:8px; fill:#8a90a6; }
+  .gr { display:flex; justify-content:space-between; font-size:12px; }
+  .gv { font-weight:600; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--mute); font-weight:500; }
+  code { font-family:Consolas,monospace; color:#c7b8ff; }
+  .note { border-left:3px solid var(--accent); padding:4px 10px; color:var(--mute); font-size:12px; margin-top:10px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">BvN Lab</div>
+  <nav>
+    <a class="on" data-go="runs">Runs</a><a data-go="new">New campaign</a><a data-go="residual">Residual viewer</a><a data-go="figures">Paper figures</a><a data-go="gallery">Gallery</a>
+  </nav>
+  <div class="res">
+    <div class="respill" title="Others: CPU used by everything except the run (limit 3% mean, 15% spike)">
+      <span>CPU<b>97%</b></span><span class="sep"></span><span>RAM<b>41%</b></span><span class="sep"></span><span><span class="dot"></span>Others<b>4%</b></span>
+    </div>
+    <button class="btn help" data-go="help" title="Help: all flags">?</button>
+  </div>
+</header>
+
+<main>
+<p class="mute small">Mockup only. Every number on this page is a placeholder, not a result.</p>
+
+<section data-tab="runs">
+<!-- ================= RUNS ================= -->
+<div class="screen-title">Runs</div><p class="mute small" style="margin-top:-4px">opens here; finds the runs in progress, even ones started before the UI was opened</p>
+<div class="banner">⚠ Other programs are using 4% CPU on average (limit 3%). Timings of the current block may be affected. Top: <b>chrome.exe</b> 3.1%, <b>OneDrive.exe</b> 0.6%</div>
+<div class="grid2">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <div><h3 style="font-size:18px;margin-bottom:2px">Euler depth 3 · GW Dynamic <span class="tag">timed</span></h3>
+      <div class="small mute">campaign euler_1000 · sweep 2 · block 149 of 240</div></div>
+      <div><button class="btn">Pause after block</button> <button class="btn">Stop</button></div>
+    </div>
+    <div class="small mute" style="margin-top:14px">This setup: matrices 401–500</div>
+    <div class="bar"><div style="width:37%"></div></div>
+    <div class="small">37 / 100 matrices</div>
+    <div class="small mute" style="margin-top:12px">Whole campaign</div>
+    <div class="bar"><div style="width:62%"></div></div>
+    <div class="small">149 / 240 blocks · started Fri 22:14 · ETA Sun 06:40</div>
+    <h3 style="margin-top:16px">Log</h3>
+    <div class="log">22:41:03 block 149 start  engine=heavy  euler-depths=3  leaf=heavy<br>22:41:09 matrix 401 done  N=…  T_compute=…<br>22:41:15 matrix 402 done  N=…  T_compute=…<br>22:41:21 matrix 403 done  N=…  T_compute=…<br>…</div>
+  </div>
+  <div class="card">
+    <h3>Resources</h3>
+    <div class="small mute" style="margin-bottom:8px">Last 10 minutes</div>
+    <div class="gr"><div class="gl"><span style="color:#6c8cff">■</span> CPU total</div><div class="gv">97%</div></div>
+    <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none">
+      <text x="2" y="9" class="ax">100%</text><text x="2" y="58" class="ax">0</text>
+      <polyline fill="none" stroke="#6c8cff" stroke-width="2" points="30,6 50,5 70,6 90,5 110,7 130,6 150,5 170,6 190,5 210,6 230,5 250,6 270,5 300,6"/>
+    </svg>
+    <div class="gr"><div class="gl"><span style="color:#f5b041">■</span> Other programs <span class="mute">(the warning watches this)</span></div><div class="gv" style="color:#f5b041">4%</div></div>
+    <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none">
+      <text x="2" y="9" class="ax">20%</text><text x="2" y="58" class="ax">0</text>
+      <line x1="30" x2="300" y1="51" y2="51" stroke="#ef5b5b" stroke-dasharray="4 3" stroke-width="1"/><text x="272" y="48" class="ax" fill="#ef5b5b">3%</text>
+      <polyline fill="none" stroke="#f5b041" stroke-width="2" points="30,55 50,54 70,55 90,53 110,52 130,45 150,42 170,48 190,54 210,55 230,54 250,50 270,49 300,48"/>
+    </svg>
+    <div class="gr"><div class="gl"><span style="color:#3ecf8e">■</span> Memory</div><div class="gv">26 / 64 GB</div></div>
+    <svg class="spark" viewBox="0 0 300 60" preserveAspectRatio="none">
+      <text x="2" y="9" class="ax">64</text><text x="2" y="58" class="ax">0</text>
+      <polyline fill="none" stroke="#3ecf8e" stroke-width="2" points="30,36 80,35 130,36 180,34 230,35 300,35"/>
+    </svg>
+    <h3 style="margin-top:12px">Results so far</h3>
+    <div class="ph" style="height:150px">trade-off figure from the matrices finished so far (refreshes each block)</div>
+  </div>
+</div>
+<div class="card" style="margin-top:16px">
+  <h3>Earlier runs</h3>
+  <table><tr><th>Setups</th><th>Campaign</th><th>Status</th><th>Matrices</th><th>Finished</th><th></th></tr>
+  <tr><td><b>Unsplit, Radix 16 · 8 · 4 · 2</b> · Hungarian</td><td class="mute">rerun_2026_11c</td><td style="color:var(--ok)">done</td><td>…</td><td>…</td><td><button class="btn">Figures</button></td></tr>
+  <tr><td><b>Euler depths 0–14</b> · GW Static</td><td class="mute">gw_static_full_depth</td><td style="color:var(--ok)">done</td><td>…</td><td>…</td><td><button class="btn">Figures</button></td></tr>
+  <tr><td><b>Unsplit, Radix 16 · 8 · 4 · 2</b> · GW Dynamic, GW Static, WFA</td><td class="mute">rerun_2026_11d</td><td style="color:var(--bad)">disturbed</td><td>…</td><td>…</td><td><button class="btn">Figures</button></td></tr></table>
+</div>
+
+</section>
+<section data-tab="new" hidden>
+<!-- ================= NEW CAMPAIGN ================= -->
+<div class="screen-title">New campaign</div><p class="mute small" style="margin-top:-4px">paper names on screen, code names shown small</p>
+<div class="grid2">
+  <div class="card">
+    <label>Start from</label>
+    <select><option>Paper: Euler 1000 campaign</option><option>Paper: GW and WFA rerun</option><option>Empty</option></select>
+    <label>Matching engines</label>
+    <div class="chips">
+      <span class="on">Hungarian<small>max</small></span><span class="on">GW Dynamic<small>heavy</small></span><span>GW Static<small>heavy_static</small></span><span class="on">WFA<small>wfa</small></span><span>WWFA<small>wwfa</small></span>
+    </div>
+    <label>Splitting</label>
+    <div class="chips">
+      <span class="on">Unsplit</span><span>Radix 16</span><span>Radix 8</span><span>Radix 4</span><span>Radix 2</span>
+      <span class="on">Euler depth 1</span><span class="on">Euler depth 2</span><span>Euler depth 3</span><span>Euler depth 4</span>
+    </div>
+    <div class="grid3">
+      <div><label>n (ports)</label><input value="256"></div>
+      <div><label>k (row sum)</label><input value="256"></div>
+      <div><label>Matrices</label><input value="1000"></div>
+      <div><label>Seed</label><input value="42"></div>
+      <div><label>Sweeps</label><input value="3"></div>
+      <div><label>Timed (idle check)</label><select><option>Yes</option><option>No</option></select></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>What will run</h3>
+    <div class="small mute">The exact commands, so the same campaign can be run again without the UI.</div>
+    <div class="cmd">python main.py --engine euler_bvn --euler-depths 1,2 --euler-split-method heuristic_ruined --euler-leaf-engine heavy -n 256 -k 256 --num-matrices 1000 --random-seed 42 ...</div>
+    <div class="note">Each option has an ⓘ that opens its entry in Help.</div>
+    <div style="margin-top:14px;display:flex;gap:8px"><button class="btn primary">Start in background</button><button class="btn">Save as preset</button></div>
+  </div>
+</div>
+
+</section>
+<section data-tab="residual" hidden>
+<!-- ================= RESIDUAL VIEWER ================= -->
+<div class="screen-title">Residual viewer</div><p class="mute small" style="margin-top:-4px">reruns one matrix outside any timing, then steps through it</p>
+<div class="card">
+  <div style="display:flex;gap:16px">
+    <div style="width:260px">
+      <label>Campaign</label><select><option>rerun_2026_11e</option></select>
+      <label>Setup</label><select><option>GW Dynamic · Radix 16</option></select>
+      <label>Matrix</label><input value="37">
+      <label>Colour scale</label><select><option>Fixed (max of the input)</option><option>Rescale each step</option></select>
+      <div class="note">Illustration with random data at n = 256: the input is a sum of random weighted permutations, removed one by one. The white dots mark the permutation just taken out.</div>
+    </div>
+    <div style="flex:1">
+      <div style="display:flex;gap:16px;align-items:flex-start">
+        <canvas id="hm" width="512" height="512" style="border-radius:6px;image-rendering:pixelated;background:#000"></canvas>
+        <div>
+          <div class="small mute">Step</div><div id="step" style="font-size:22px;font-weight:600">0</div>
+          <div class="small mute" style="margin-top:10px">Remaining weight</div><div id="rem" style="font-size:22px;font-weight:600">100%</div>
+          <div class="small mute" style="margin-top:10px">Non-zero cells</div><div id="nnz" style="font-size:22px;font-weight:600"></div>
+          <div class="small mute" style="margin-top:10px">Hover cell</div><div id="hov" class="small">–</div>
+          <canvas id="scale" width="24" height="200" style="margin-top:14px;border-radius:4px"></canvas>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:12px">
+        <button class="btn" id="play">▶ Play</button>
+        <input type="range" id="slider" min="0" value="0" style="flex:1">
+      </div>
+    </div>
+  </div>
+</div>
+
+</section>
+<section data-tab="figures" hidden>
+<!-- ================= PAPER FIGURES ================= -->
+<div class="screen-title">Paper figures</div><p class="mute small" style="margin-top:-4px">draw any figure or table of the paper, from the paper's campaigns or from any finished campaign</p>
+<div class="card">
+  <div style="display:flex;gap:10px;margin-bottom:14px;align-items:center">
+    <span class="small mute">Data from</span><select style="width:240px"><option>The paper's campaigns</option><option>euler_1000 (this run)</option></select>
+    <span class="small mute">Version</span><select style="width:160px"><option>Main paper</option><option>SAND 2027</option></select>
+    <button class="btn primary" style="margin-left:auto">Redraw all</button>
+  </div>
+  <div class="grid3">
+    <div><div class="ph" style="height:120px">Fig. 1 · splitting</div><div class="small" style="margin-top:6px">Figure 1 <span class="tag">PDF</span> <span class="tag">PNG</span></div></div>
+    <div><div class="ph" style="height:120px">Fig. 3 · trade-offs</div><div class="small" style="margin-top:6px">Figure 3 <span class="tag">PDF</span> <span class="tag">PNG</span></div></div>
+    <div><div class="ph" style="height:120px">Table 2 · results</div><div class="small" style="margin-top:6px">Table 2 <span class="tag">.tex</span></div></div>
+  </div>
+</div>
+
+</section>
+<section data-tab="gallery" hidden>
+<!-- ================= GALLERY ================= -->
+<div class="screen-title">Gallery</div><p class="mute small" style="margin-top:-4px">items added in code: a file plus one line in a list</p>
+<div class="grid3">
+  <div class="card"><div class="ph" style="height:110px">interactive</div><h3 style="margin-top:10px">WWFA on Figure 1's matrix</h3><div class="small mute">How the wrapped wave front picks one permutation.</div><span class="tag">HTML</span> <span class="tag">not tied to a run</span></div>
+  <div class="card"><div class="ph" style="height:110px">interactive</div><h3 style="margin-top:10px">WWFA wrapped diagonals</h3><div class="small mute">How the diagonals sweep the matrix.</div><span class="tag">HTML</span> <span class="tag">not tied to a run</span></div>
+  <div class="card"><div class="ph" style="height:110px">static</div><h3 style="margin-top:10px">GW Static, Euler depths 0 to 14</h3><div class="small mute">Example for Chen, not in the paper.</div><span class="tag">PNG</span> <span class="tag">gw_static_full_depth</span></div>
+</div>
+
+</section>
+<section data-tab="help" hidden>
+<!-- ================= HELP ================= -->
+<div class="screen-title">Help</div><p class="mute small" style="margin-top:-4px">the button at the top right; searchable</p>
+<div class="card">
+  <input placeholder="Search flags, e.g. depth" style="margin-bottom:10px">
+  <table>
+    <tr><th>Flag</th><th>In the paper</th><th>Values</th><th>What it does</th></tr>
+    <tr><td><code>--engine</code></td><td>matching engine</td><td><code>max</code> Hungarian, <code>heavy</code> GW Dynamic, <code>heavy_static</code> GW Static, <code>wfa</code>, <code>wwfa</code>, <code>&lt;engine&gt;_bvn</code>, <code>euler_bvn</code></td><td>…</td></tr>
+    <tr><td><code>--euler-depths</code></td><td>Euler depth</td><td>1–4 (comma list)</td><td>…</td></tr>
+    <tr><td><code>--euler-split-method</code></td><td>sparse Euler splitting</td><td><code>heuristic_ruined</code>, <code>euler</code></td><td>…</td></tr>
+    <tr><td><code>--euler-leaf-engine</code></td><td>engine at the leaves</td><td><code>maximum</code> Hungarian, <code>heavy</code>, …</td><td>…</td></tr>
+  </table>
+</div>
+</section>
+<div style="height:60px"></div>
+</main>
+
+<script>
+document.querySelectorAll('[data-go]').forEach(el => el.addEventListener('click', () => {
+  const k = el.dataset.go;
+  document.querySelectorAll('section[data-tab]').forEach(sec => sec.hidden = sec.dataset.tab !== k);
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('on', a.dataset.go === k));
+  window.scrollTo(0, 0);
+}));
+
+// Residual viewer illustration: random data only.
+const n = 256, K = 60;
+function rng(seed){ return function(){ seed = (seed*1664525+1013904223)>>>0; return seed/4294967296; }; }
+const r = rng(42);
+const perms = [], w = [];
+for (let t=0;t<K;t++){ const p=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]];} perms.push(p); w.push(1+Math.floor(r()*8)); }
+const order = [...Array(K).keys()].sort((a,b)=>w[b]-w[a]);   // heaviest first, like the greedy engines
+const D = new Float32Array(n*n); for(let t=0;t<K;t++) for(let i=0;i<n;i++) D[i*n+perms[t][i]] += w[t];
+let total=0, max0=0; for (const v of D){ total+=v; if(v>max0) max0=v; }
+function residual(step){ const R=D.slice(); for(let s=0;s<step;s++){const t=order[s]; for(let i=0;i<n;i++) R[i*n+perms[t][i]]-=w[t];} return R; }
+function color(x){ // dark blue -> violet -> amber
+  const stops=[[15,17,40],[90,70,200],[200,90,180],[250,190,70]]; if(x<=0) return [11,13,18];
+  const f=Math.min(1,x)*(stops.length-1), i=Math.min(stops.length-2,Math.floor(f)), u=f-i;
+  return stops[i].map((c,k)=>Math.round(c+(stops[i+1][k]-c)*u)); }
+const cv=document.getElementById('hm'), ctx=cv.getContext('2d'), img=ctx.createImageData(n,n);
+const off=document.createElement('canvas'); off.width=n; off.height=n; const octx=off.getContext('2d');
+const slider=document.getElementById('slider'); slider.max=K;
+let cur=null;
+function draw(step){
+  cur=residual(step); let rem=0, nnz=0;
+  for(let i=0;i<n*n;i++){ const v=cur[i]; rem+=v; if(v>0) nnz++; const c=color(v/max0); img.data.set([c[0],c[1],c[2],255],i*4); }
+  octx.putImageData(img,0,0); ctx.imageSmoothingEnabled=false; ctx.drawImage(off,0,0,512,512);
+  if(step>0){ const t=order[step-1]; ctx.fillStyle='rgba(255,255,255,.9)'; for(let i=0;i<n;i++) ctx.fillRect(perms[t][i]*2,i*2,2,2); }
+  document.getElementById('step').textContent=step+' / '+K;
+  document.getElementById('rem').textContent=Math.round(100*rem/total)+'%';
+  document.getElementById('nnz').textContent=nnz.toLocaleString();
+}
+cv.addEventListener('mousemove',e=>{ const b=cv.getBoundingClientRect(); const j=Math.floor((e.clientX-b.left)/2), i=Math.floor((e.clientY-b.top)/2); if(cur&&i>=0&&i<n&&j>=0&&j<n) document.getElementById('hov').textContent=`row ${i}, col ${j}: ${cur[i*n+j]}`; });
+slider.addEventListener('input',()=>draw(+slider.value));
+let timer=null; document.getElementById('play').onclick=function(){ if(timer){clearInterval(timer);timer=null;this.textContent='▶ Play';return;} this.textContent='❚❚ Pause'; if(+slider.value>=K) slider.value=0; timer=setInterval(()=>{ if(+slider.value>=K){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ Play';return;} slider.value=+slider.value+1; draw(+slider.value); },120); };
+const sc=document.getElementById('scale').getContext('2d'); for(let y=0;y<200;y++){const c=color(1-y/200); sc.fillStyle=`rgb(${c})`; sc.fillRect(0,y,24,1);}
+draw(0);
+</script>
+</body>
+</html>
