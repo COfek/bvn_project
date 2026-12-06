@@ -285,7 +285,13 @@ def legend_strip(handles, labels, name):
 
 
 if SIDE_BY_SIDE:
-    legend_strip(*axes[0].get_legend_handles_labels(), "tradeoff_legend")
+    # the dashed standard-deviation lines get a legend entry of their own (Chen, meeting of
+    # 2026-12-06: "add it to the legend, dashed line STD"); the strip serves Figures 3 and 4
+    from matplotlib.lines import Line2D
+    _h, _l = axes[0].get_legend_handles_labels()
+    _h.append(Line2D([], [], ls="--", dashes=(3, 2), color="0.35", lw=.7))
+    _l.append("std")
+    legend_strip(_h, _l, "tradeoff_legend")
     LEG_H = 0.0
 else:
     figs[0][0].set_size_inches(PANEL_W, PANEL_H + LEG_H)
