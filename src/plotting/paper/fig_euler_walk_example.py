@@ -110,8 +110,9 @@ def name(v):
 H = float(os.environ.get("BVN_R7_H", 1.07))       # about 77 pt, Chen's target
 # BVN_R7_VSTYLE, how the vertices are marked (Ofek 2026-12-06: "the only thing I dont like is marking
 # r1 and c1"): rc = r1..c3 in the vertices; num = 1..3 in both rows; hollow = 1..3, the column-vertices
-# white with a dark outline; none = plain dots without labels
-VSTYLE = os.environ.get("BVN_R7_VSTYLE", "rc")
+# white with a dark outline (the paper's, chosen by Chen and Ofek 2026-12-06); none = plain dots
+# without labels
+VSTYLE = os.environ.get("BVN_R7_VSTYLE", "hollow")
 DX = 0.53                                         # distance between neighbouring vertices
 Y_ROW, Y_COL = 0.29, 0.93                          # rows along the bottom, columns along the top
 RV = 0.072                                         # vertex radius

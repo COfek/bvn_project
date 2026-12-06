@@ -211,6 +211,10 @@ def place_labels(ax, labs):
 
 
 LINEAR = os.environ.get("BVN_LINEAR") == "1"
+# BVN_LOG_Y=1, with BVN_LINEAR=1: the vertical axes of Figure 3 (a) and (b) and of Figure 4 (a), the
+# time and the configurations, stay logarithmic, so the small values can be told apart (Ofek
+# 2026-12-06); the configuration axis of Figure 4 stays linear, shared by its two panels
+LOG_Y = LINEAR and os.environ.get("BVN_LOG_Y") == "1"
 
 
 def linearise(ax, x=False, y=False, xmax=None):
@@ -255,10 +259,13 @@ def declutter(fig, ax):
 for ax, labs in zip(axes, BASE_LABELS):
     place_labels(ax, labs)
 if LINEAR:   # (a) time against the cycle, (d) configurations against the cycle
-    linearise(axes[0], y=True)
-    linearise(axes[3], y=True)
-    # four-digit tick labels would run into the axis title: 2k, 4k, ...
-    axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1000:g}k" if v else "0"))
+    if LOG_Y:   # Figure 4(a) gets the same time range as Figure 3(a) (Ofek 2026-12-06)
+        TIME_YLIM = axes[0].get_ylim()
+    if not LOG_Y:
+        linearise(axes[0], y=True)
+        linearise(axes[3], y=True)
+        # four-digit tick labels would run into the axis title: 2k, 4k, ...
+        axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v / 1000:g}k" if v else "0"))
 # legend in one row above (a) (Chen K2); panel (c) is no longer in the paper (Chen K8, Ofek
 # 2026-11-25: dropped rather than added to Figure 4 as well), but is still written
 LEG_H = _LEG_H                                 # inches added on top of (a) for the legend
@@ -405,7 +412,11 @@ eaxes[0].annotate("$S$", (S_ref, 1), xycoords=("data", "axes fraction"), xytext=
 for ax, labs in zip(eaxes, DEPTH_LABELS):
     place_labels(ax, labs)
 if LINEAR:   # (b) time against N, (c) the cycle against N, on the same N axis
-    linearise(eaxes[1], x=True, y=True)
+    linearise(eaxes[1], x=True, y=not LOG_Y)
+    if LOG_Y:
+        eaxes[1].set_ylim(TIME_YLIM)
+        lo, hi = TIME_YLIM
+        eaxes[1].yaxis.set_major_locator(FixedLocator([v for v in T_TICKS if lo <= v <= hi]))
     linearise(eaxes[2], x=True, xmax=eaxes[1].get_xlim()[1])
 # legend in one row above (a) and the same fixed margins as Figure 3, so the panels of both
 # figures line up (Chen K9)
