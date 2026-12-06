@@ -341,7 +341,7 @@ python main.py --size 256 --k 256 --engine all --samples 100
 | :--- | :--- | :--- | :--- |
 | `--euler-depths` | `int*` | Split depths to test (depth $d$ → $2^d$ leaves; depth 0 = plain BvN). | `[1]` |
 | `--euler-colors` | `int*` | Number of leaves instead of depths (powers of 2; overrides `--euler-depths`). | — |
-| `--euler-split-method` | `str` | `heuristic` (same-direction, three tiers: the paper's sparse Euler splitting), `heuristic_ruined` / `heuristic_ruined_last` (four-tier variants), `heuristic_scan` (reference implementation), `euler` (plain 2-colouring), `euler_grouped` (O(nnz) bulk), `greedy`. | `heuristic` |
+| `--euler-split-method` | `str` | `heuristic_ruined` (same-direction, four tiers: the paper's sparse Euler splitting), `heuristic` (three tiers), `heuristic_ruined_last` (four-tier variant), `heuristic_scan` (reference implementation), `euler` (plain 2-colouring), `euler_grouped` (O(nnz) bulk), `greedy`. | `heuristic_ruined` |
 | `--euler-leaf-engine` | `str` | Matching engine for the leaves **and** the BvN baseline/Radix planes in this run: `heavy`, `heavy_static`, `wfa`, `maximum`, `minimum`. | `heavy_static` |
 
 ### Execution Examples

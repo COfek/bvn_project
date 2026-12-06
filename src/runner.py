@@ -172,7 +172,7 @@ def _compute_for_index(index: int, config: ExperimentConfig) -> DecompositionSta
         # SPARSER leaves than the plain/grouped alternating split, which is
         # what makes the per-leaf BvN cheaper. Other strategies remain
         # selectable via --euler-split-method for comparison runs.
-        split_method = getattr(config, 'euler_split_method', 'heuristic')
+        split_method = getattr(config, 'euler_split_method', 'heuristic_ruined')
         if getattr(config, "free_between_runs", False):
             radix_components = None    # the last Radix result, if Radix ran
             gc.collect()
