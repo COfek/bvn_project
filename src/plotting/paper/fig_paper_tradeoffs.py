@@ -255,6 +255,16 @@ def declutter(fig, ax):
             t.set_visible(False)
 
 
+# BVN_SHARED_B2=1 (the shortened SAND copy; Chen, relayed by Ofek 2026-12-07): at B = 2 every engine
+# sits at the same cycle length, so in (a) and in (d), Figure 3(a) and (b), the engines' own "2"
+# labels give way to one grey "2" above the topmost B = 2 point, which names the whole column
+if os.environ.get("BVN_SHARED_B2") == "1":
+    for k in (0, 3):
+        b2 = [lab for lab in BASE_LABELS[k] if lab[2] == "2"]
+        BASE_LABELS[k] = [lab for lab in BASE_LABELS[k] if lab[2] != "2"]
+        x_top, y_top = max(((lab[0], lab[1]) for lab in b2), key=lambda p: p[1])
+        BASE_LABELS[k].append((x_top, y_top, "2", "0.3", (0, 4, "a")))
+
 # the base of every point
 for ax, labs in zip(axes, BASE_LABELS):
     place_labels(ax, labs)

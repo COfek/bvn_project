@@ -384,11 +384,14 @@ def tab_euler_vs_radix(regime, fname="tm_tab_euler_vs_radix.tex"):
 
 
 def tab_compare(a=PRIMARY, b=BASELINE, fname="tm_tab_comparison.tex"):
-    L = [r"\begin{tabular}{ll rr rr rr}", r"\toprule",
+    # the second workload's column head: "Unif." (uniform workload) unless the paper defines \WLabbr;
+    # the shortened SAND copy sets it to "WS" (weighted-sum workload; Chen, via Ofek 2026-12-08)
+    L = [r"\providecommand{\WLabbr}{Unif.}",
+         r"\begin{tabular}{ll rr rr rr}", r"\toprule",
          r"& & \multicolumn{2}{c}{$\TPc$ (ms)} & \multicolumn{2}{c}{$N$}"
          r" & \multicolumn{2}{c}{$C/S$} \\",
          r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
-         r"\textbf{Engine} & \textbf{Splitting} & TM & Unif. & TM & Unif. & TM & Unif. \\",
+         r"\textbf{Engine} & \textbf{Splitting} & TM & \WLabbr & TM & \WLabbr & TM & \WLabbr \\",
          r"\midrule"]
     key = ["BvN", "B2", "Euler d4"]
     for i, (name, _, _) in enumerate(ENG):
