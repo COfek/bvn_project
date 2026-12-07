@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Euler walk with a stack: how the walk backtracks</title>
+<style>
+:root{--text-primary:#1f1f1f;--text-secondary:#666;--bg-neutral:#f1efe8;--border:#d3d1c7;--border-accent:#378ADD;--bg-accent:#E6F1FB;--text-accent:#0C447C;--text-warning:#854F0B;--bg-warning:#FAEEDA;--border-warning:#BA7517;--b:#b4b2a9;--p:#2c2c2a;--bg2:#ffffff;--page:#ffffff}
+@media (prefers-color-scheme: dark){:root{--text-primary:#ededed;--text-secondary:#a0a0a0;--bg-neutral:#2a2a28;--border:#444441;--bg-accent:#0C447C;--text-accent:#B5D4F4;--text-warning:#FAC775;--bg-warning:#633806;--edge-idle:#5F5E5A;--b:#5F5E5A;--p:#ededed;--bg2:#1f1f1f;--page:#1a1a1a}}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--text-primary);max-width:720px;margin:2rem auto;padding:0 1rem}
+h1{font-size:20px;font-weight:500;margin:0 0 4px}
+p.lead{font-size:14px;color:var(--text-secondary);margin:0 0 1rem;line-height:1.6}
+button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:0.5px solid var(--text-secondary);background:transparent;color:var(--text-primary);cursor:pointer}
+button:hover{background:var(--bg-neutral)}
+.lbl{font-size:13px;color:var(--text-secondary)}
+.ts{font-size:11px}.th{font-size:14px;font-weight:500;fill:var(--text-primary)}
+</style>
+</head>
+<body>
+<h1>Euler walk with a stack: how the walk backtracks</h1>
+<p class="lead">The 3&times;3 matrix of Figure 2 (rows (2,2,0), (0,2,2), (2,0,2), S&nbsp;=&nbsp;4) as a bipartite multigraph.
+The edge choices are those of Figure 2(a), not the same-direction heuristic: at each vertex the walk
+goes back along the pair it came in on, or else takes the lowest-numbered pair, so it gets stuck
+several times. A vertex is popped only when it is on top of the stack and has no unused edge, which
+returns the walk to the vertex below it without walking or recoloring any edge. Every push is popped
+exactly once, so a split with E edges makes E&nbsp;+&nbsp;1 pops in total
+(<code>src/algorithms/euler_splitting.py</code>; Algorithm 1 in Appendix E of the paper).</p>
+<div id="root">
+<svg width="100%" viewBox="0 0 680 280" role="img"><title>Bipartite multigraph walk</title><desc>Row vertices along the bottom, column vertices along the top, two parallel edges per pair, colored red or blue as the walk traverses them.</desc><g id="edges"></g><g id="verts"></g></svg>
+<div style="display:flex;gap:8px;align-items:center;margin:4px 0 10px">
+<button id="bReset" aria-label="Reset">&#8634;</button>
+<button id="bBack">&larr; Back</button>
+<button id="bNext">Next &rarr;</button>
+<span id="cnt" class="lbl" style="margin-left:8px"></span>
+<span class="lbl" style="margin-left:auto;font-size:12px"><span style="color:#E24B4A">red</span> row to column, <span style="color:#378ADD">blue</span> column to row</span>
+</div>
+<div class="lbl">Timeline (click any event): s = start, e = edge walked and its far end pushed, p = pop</div>
+<div id="tl" style="display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 12px"></div>
+<div id="msg" style="font-size:14px;line-height:1.6;min-height:48px;padding:10px 12px;border-radius:8px;background:var(--bg-neutral);color:var(--text-primary)"></div>
+<div id="counts" style="display:flex;gap:10px;margin-top:12px"></div>
+<div class="lbl" style="margin-top:14px">Stack (<code>walk</code>), top on the right; the small label is the edge that pushed the entry</div>
+<div id="stack" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:36px"></div>
+<div class="lbl" style="margin-top:12px">Popped so far: pushed by &rarr; pop number (read backwards, this is the Euler circuit)</div>
+<div id="popped" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;min-height:36px"></div>
+</div>
+<p class="lbl" style="margin-top:1.5rem">Keys: Right arrow = next, Left arrow = back.</p>
+<script>
+const R=['r1','r2','r3'],C=['c1','c2','c3'];
+const pos={c1:[200,40],c2:[340,40],c3:[480,40],r1:[200,235],r2:[340,235],r3:[480,235]};
+const pairs=[['r1','c1'],['r1','c2'],['r2','c2'],['r2','c3'],['r3','c1'],['r3','c3']];
+const E=pairs.length*2;
+const key=(a,b)=>R.includes(a)?a+b:b+a;
+function simulate(){
+ const cnt={},deg={},col={};pairs.forEach(([r,c])=>{cnt[r+c]=2;col[r+c]=[]});
+ [...R,...C].forEach(v=>deg[v]=pairs.filter(p=>p.includes(v)).length*2);
+ const st=[{v:'r1',by:'s'}],popped=[],fr=[];let step=0,pushes=1,pops=0;
+ const snap=(m,hl,kind,ev)=>fr.push({st:st.map(x=>({...x})),popped:popped.map(x=>({...x})),col:JSON.parse(JSON.stringify(col)),m,hl,kind,ev,step,pushes,pops});
+ snap('Start: push r1. The top of the stack is the vertex the walk stands on.','r1','start','s');
+ while(st.length){
+  const top=st[st.length-1],v=top.v;
+  if(deg[v]===0){
+   st.pop();pops++;const drain=step===E;popped.push({v,by:top.by,k:pops,drain});
+   const t=st[st.length-1];
+   let m;
+   if(drain){m=`Final drain: all ${E} edges are used, so every vertex on the stack has 0 edges. Pop ${pops}: ${v}, pushed at ${top.by}.`+(t?` Next on top: ${t.v}, also 0 edges.`:` The stack is empty: ${pushes} pushes, ${pops} pops.`);}
+   else{m=`${v} has no unused edges, so the walk is stuck. Pop ${pops}: ${v}, pushed at ${top.by}. The new top is ${t.v}, the vertex visited just before it, with ${deg[t.v]} unused edges, so the walk continues from ${t.v}.`;}
+   snap(m,t?t.v:null,drain?'drain':'pop','p'+pops);
+   continue;}
+  const prev=st.length>1?st[st.length-2].v:null;let u=null;
+  if(prev&&cnt[key(v,prev)]>0)u=prev;
+  else{const nb=(R.includes(v)?C:R).filter(w=>cnt[key(v,w)]>0);u=nb[0];}
+  const k=key(v,u);step++;const red=R.includes(v);
+  col[k].push({n:step,red});cnt[k]--;deg[v]--;deg[u]--;st.push({v:u,by:'e'+step});pushes++;
+  snap(`Edge ${step}: walk ${v} to ${u}, colored ${red?'red':'blue'}. Push ${u}.`+(deg[u]===0?` ${u} has no unused edges left.`:''),u,'walk','e'+step);
+ }
+ return fr;}
+const F=simulate();let i=0;
+const ns='http://www.w3.org/2000/svg';
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e;}
+function chip(main,sub,style){const s={top:['var(--border-accent)','var(--bg-accent)','var(--text-accent)'],norm:['var(--border)','transparent','var(--text-primary)'],walk:['var(--border)','transparent','var(--text-secondary)'],drain:['var(--border-warning)','var(--bg-warning)','var(--text-warning)']}[style];
+ return `<span style="display:inline-flex;align-items:baseline;gap:4px;font-size:13px;padding:4px 9px;border-radius:8px;border:0.5px solid ${s[0]};background:${s[1]};color:${s[2]}">${main}${sub?`<span style="font-size:11px;opacity:1;color:${style==='top'?'var(--text-accent)':'var(--text-secondary)'}">${sub}</span>`:''}</span>`;}
+function metric(label,val){return `<div style="background:var(--bg-neutral);border-radius:8px;padding:6px 12px;min-width:90px"><div class="lbl" style="font-size:12px">${label}</div><div style="font-size:18px;font-weight:500">${val}</div></div>`;}
+function draw(){
+ const f=F[i],Eg=document.getElementById('edges'),V=document.getElementById('verts');Eg.innerHTML='';V.innerHTML='';
+ pairs.forEach(([r,c])=>{const[x1,y1]=pos[r],[x2,y2]=pos[c];const mx=(x1+x2)/2,my=(y1+y2)/2;const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy),px=-dy/L,py=dx/L;
+  [0,1].forEach(j=>{const s=j?14:-14,cx=mx+px*s,cy=my+py*s;const e=f.col[r+c][j];
+   Eg.appendChild(el('path',{d:`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`,fill:'none',stroke:e?(e.red?'#E24B4A':'#378ADD'):'var(--b)','stroke-width':e?2:1,'stroke-dasharray':e?'':'4 4'}));
+   if(e){const lx=0.25*x1+0.5*cx+0.25*x2,ly=0.25*y1+0.5*cy+0.25*y2;Eg.appendChild(el('circle',{cx:lx,cy:ly,r:9,fill:e.red?'#FCEBEB':'#E6F1FB',stroke:e.red?'#E24B4A':'#378ADD','stroke-width':0.5}));const t=el('text',{x:lx,y:ly,'text-anchor':'middle','dominant-baseline':'central',class:'ts',style:`fill:${e.red?'#791F1F':'#0C447C'};font-size:11px`});t.textContent=e.n;Eg.appendChild(t);}});});
+ [...C,...R].forEach(v=>{const[x,y]=pos[v],isR=R.includes(v),hl=f.hl===v;
+  if(hl)V.appendChild(el('circle',{cx:x,cy:y,r:17,fill:'none',stroke:'#EF9F27','stroke-width':2}));
+  V.appendChild(el('circle',{cx:x,cy:y,r:10,fill:isR?'var(--p)':'var(--bg2)',stroke:'var(--p)','stroke-width':1.2}));
+  const t=el('text',{x:x+(x===480?24:-24),y,'text-anchor':x===480?'start':'end','dominant-baseline':'central',class:'th'});t.textContent=v;V.appendChild(t);});
+ document.getElementById('tl').innerHTML=F.map((g,j)=>{const isPop=g.kind==='pop'||g.kind==='drain',cur=j===i;
+  const bg=cur?'var(--bg-accent)':(isPop?'var(--bg-warning)':'transparent'),bd=cur?'var(--border-accent)':(isPop?'var(--border-warning)':'var(--border)'),fg=cur?'var(--text-accent)':(isPop?'var(--text-warning)':'var(--text-secondary)');
+  return `<span data-j="${j}" style="cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px;border:0.5px solid ${bd};background:${bg};color:${fg}${j>0&&F[j-1].kind==='walk'&&isPop&&g.kind==='drain'?';margin-left:8px':''}">${g.ev}</span>`;}).join('');
+ document.querySelectorAll('#tl span').forEach(s=>s.onclick=()=>{i=+s.dataset.j;draw();});
+ document.getElementById('msg').innerHTML=((f.kind==='pop'||f.kind==='drain')?'<span style="color:var(--text-warning)">&#8630;</span> ':'')+f.m;
+ document.getElementById('counts').innerHTML=metric('Edges walked',`${f.step} of ${E}`)+metric('Pushes',f.pushes)+metric('Pops',f.pops)+metric('On stack',f.st.length);
+ document.getElementById('stack').innerHTML=f.st.map((x,j)=>chip(x.v,x.by,j===f.st.length-1?'top':'norm')).join('')||'<span class="lbl">empty</span>';
+ const done=i===F.length-1;
+ document.getElementById('popped').innerHTML=f.popped.map(x=>chip(x.v,`${x.by}&rarr;p${x.k}`,x.drain?'drain':'walk')).join('')+(done?`<div class="lbl" style="flex-basis:100%;margin-top:6px">Reversed: ${[...f.popped].reverse().map(x=>x.v).join(' ')}. Pops 1&ndash;4 came during the walk, pops 5&ndash;13 (amber) in the final drain.</div>`:'');
+ document.getElementById('cnt').textContent=`Event ${i} of ${F.length-1}`;}
+document.getElementById('bNext').onclick=()=>{if(i<F.length-1){i++;draw();}};
+document.getElementById('bBack').onclick=()=>{if(i>0){i--;draw();}};
+document.getElementById('bReset').onclick=()=>{i=0;draw();};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')document.getElementById('bNext').click();if(e.key==='ArrowLeft')document.getElementById('bBack').click();});
+draw();
+</script>
+</body>
+</html>
