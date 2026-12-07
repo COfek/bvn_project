@@ -20,6 +20,13 @@ the k-sweep goes into the paper. Show him `run/k_sweep_2026_11_rerun/analysis/k1
 figure, in the appendix, or kept out of the paper. The full request is in the paper repository's
 `.claude/CLAUDE.md`, section "Waiting for Chen".
 
+Also show him (added 2026-12-07) every section of that file whose title starts with "For Chen",
+newest first. They are: how often a configuration repeats (his question O25; data in
+`run/repeated_configurations_2026_12/`), the marked copy of the shortened paper
+(`for_chen/sand2027_short_chen_marks.pdf` in the paper repository: §5 changes made on his feedback
+in yellow, the changes they led to in blue, open points in orange), §5 after the meeting of 12-06,
+and Ofek's answers to R8.
+
 The live branch of this repository is `euler_splitting`; `master` is far behind it.
 
 ## Start here (new Claude session)
