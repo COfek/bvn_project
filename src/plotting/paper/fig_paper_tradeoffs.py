@@ -65,6 +65,7 @@ RADIX_KEYS = {"Hungarian": ("max", "maximum"), "WWFA": ("wwfa", "wwfa"), "WFA": 
 from src.plotting.venue import PANEL_W, FONT_PREAMBLE, SIDE_BY_SIDE, PANEL_FS, LEG_NCOL, thin_ticks
 from src.plotting.venue import LEG_H as _LEG_H
 from matplotlib import patheffects
+import matplotlib.text
 from matplotlib.ticker import FixedLocator, NullLocator, FuncFormatter, NullFormatter
 FS = PANEL_FS
 # Text is set by LaTeX with the fonts acmart uses (Linux Libertine, newtxmath), so it is the
@@ -201,12 +202,15 @@ def place_labels(ax, labs):
     the same text of several engines close together became one dark-grey label; Ofek: those
     could not be told apart, so every point now has its own.)"""
     for x, y, t, col, off in labs:
-        # "r": left of the marker; "c": centred below it; "a": centred above it
+        # "r": left of the marker; "c": centred below it; "a": centred above it; "b": below it,
+        # starting at it; "l": high above it, with a thin arrow in its colour pointing to it
         mode = off[2] if len(off) == 3 else ""
         ax.annotate(
             t, (x, y), xytext=off[:2], textcoords="offset points", fontsize=FS, color=col,
             ha={"r": "right", "c": "center", "a": "center"}.get(mode, "left"),
-            va={"r": "center", "c": "top", "a": "bottom"}.get(mode, "baseline"),
+            va={"r": "center", "c": "top", "a": "bottom", "b": "top", "l": "bottom"}.get(mode, "baseline"),
+            arrowprops=(dict(arrowstyle="-|>", mutation_scale=5, color=col, lw=0.6, shrinkA=0, shrinkB=3,
+                             relpos=(0.1, 0)) if mode == "l" else None),
             path_effects=[patheffects.withStroke(linewidth=2, foreground="white")])
 
 
@@ -246,7 +250,8 @@ def declutter(fig, ax):
     texts = sorted(ax.texts, key=lambda t: (t.get_text() not in ("$S$", "unsplit")))
     kept = []
     for t in texts:
-        bb = t.get_window_extent(r).expanded(1.05, 1.1)
+        # the text alone, not a leader line drawn from it (matplotlib.text.Text's own extent)
+        bb = matplotlib.text.Text.get_window_extent(t, r).expanded(1.05, 1.1)
         inside = (bb.x0 >= frame.x0 - 1 and bb.x1 <= frame.x1 + 1 and
                   bb.y0 >= frame.y0 - 1 and bb.y1 <= frame.y1 + 1)
         if t.get_text() == "$S$" or (inside and not any(bb.overlaps(k) for k in kept)):
@@ -348,6 +353,16 @@ DEPTH_OFFSET = {(1, "GW Static", "unsplit"): (-4, 0, "r"),
                 (2, "WWFA", "unsplit"): (-5, 0, "r"),
                 (2, "WWFA", "4"): (-5, -2, "r")}   # inside the right edge of (b)
 DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
+# BVN_FULL_DEPTH_LABELS=1 (the shortened SAND copy; Chen, via Ofek 2026-12-08: every point labelled,
+# so the caption need not say "where the labels do not overlap"): in (a) the depth-3 labels of
+# Hungarian and GW Static, which the declutter dropped, move to the free side of their markers, and
+# in (b) Hungarian's nearly coinciding depths 1-4 share one label, as GW Static's do. The unsplit
+# points of the strong engines get a label in (b) as well: Hungarian's and GW Dynamic's stand too
+# close together for two labels on the line, so theirs sit higher, each joined to its point by a
+# thin line, and Hungarian's "1-4" goes below the line, out of the way of those lines
+FULL_DEPTH_LABELS = os.environ.get("BVN_FULL_DEPTH_LABELS") == "1"
+if FULL_DEPTH_LABELS:
+    DEPTH_OFFSET.update({(1, "Hungarian", "3"): (-4, 0, "r"), (1, "GW Static", "3"): (4, -2)})
 efigs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
 DEPTH_LABELS = [[], [], []]
@@ -389,15 +404,22 @@ for name, re_, pre in KEYS:
     # placed above the line so that the axes stay as they are: Hungarian's points are close
     # together, so its digits alternate between two heights; GW Static's depths 1-4 nearly
     # coincide (N within 2%), so they share one label, left of the group
+    elif name == "Hungarian" and FULL_DEPTH_LABELS:
+        DEPTH_LABELS[2].append(((min(N[1:]) + max(N[1:])) / 2, C[1], "1--4", COL[name], (0, -3, "c")))
+        DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-2, 30, "l")))
     elif name == "Hungarian":
         for d, x, y in zip(DEPTHS, N[1:], C[1:]):
             DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3 if d % 2 else 10, "a")))
     elif name == "GW Dynamic":
         for d, x, y in zip(DEPTHS, N[1:], C[1:]):
             DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3, "a")))
+        if FULL_DEPTH_LABELS:
+            DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-2, 15, "l")))
     elif name == "GW Static":
         DEPTH_LABELS[2].append((min(N[1:]), C[1], "1--4", COL[name],
                                 (-5, 0, "r") if os.environ.get("BVN_LINEAR") == "1" else (-4, 5, "r")))
+        if FULL_DEPTH_LABELS:
+            DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-3, -3, "b")))
 _style9(eaxes[2], NC, "cycle length $C$", logx=True, logy=False)
 _style9(eaxes[0], "cycle length $C$", r"$T_{\mathrm{parallel}}$ [ms]")
 _style9(eaxes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
@@ -415,7 +437,9 @@ eaxes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 eaxes[2].axhline(S_ref, color="gray", ls=":", lw=1.0)
 eaxes[2].annotate("$S$", (0.5 if os.environ.get("BVN_LINEAR") == "1" else 0.69, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
                   textcoords="offset points", color="gray", ha="center")
-eaxes[2].set_ylim(S_ref - 0.08 * (eaxes[2].get_ylim()[1] - S_ref), eaxes[2].get_ylim()[1])
+# room below the line C = S; with BVN_FULL_DEPTH_LABELS a row of labels stands there
+eaxes[2].set_ylim(S_ref - (0.15 if FULL_DEPTH_LABELS else 0.08) * (eaxes[2].get_ylim()[1] - S_ref),
+                  eaxes[2].get_ylim()[1])
 for ax in eaxes[:2]:
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
     lo, hi = ax.get_ylim()   # the same plain-ms time ticks as Figure 3 (Chen K3)
