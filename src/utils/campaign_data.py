@@ -47,6 +47,13 @@ WARMUP = 5
 # Which campaign the scripts read. "2026_11" (the default since 2026-12-06) is the November rerun
 # that the paper quotes, assembled from the runs below; "variance_2026" is the August campaign.
 CAMPAIGN = os.environ.get("BVN_CAMPAIGN", "2026_11")
+# "2026_12": GW Static, GW Dynamic and WWFA from the run with the fast engines of 2026-12-08 (one sweep,
+# run/fast_engines_2026_12); Hungarian, whose engine did not change, from the November campaigns.
+FAST_ENGINES = ("heavy", "heavy_static", "wwfa")
+
+
+def sweeps_for(engine: str) -> tuple:
+    return (1,) if CAMPAIGN == "2026_12" and engine in FAST_ENGINES else SWEEPS
 
 
 def campaign_dir(sweep: int, kind: str, engine: str) -> str:
@@ -61,7 +68,10 @@ def campaign_dir(sweep: int, kind: str, engine: str) -> str:
     """
     if CAMPAIGN == "variance_2026":
         root = "run/variance_2026"
-    elif CAMPAIGN == "2026_11":
+    elif CAMPAIGN == "2026_12" and engine in FAST_ENGINES:
+        # the fast engines of 2026-12-08 (experiments/run_fast_engines_2026_12.ps1), one sweep
+        root = "run/fast_engines_2026_12"
+    elif CAMPAIGN in ("2026_11", "2026_12"):
         if kind == "euler":
             # all 1000 matrices, run block-wise (run_euler_1000.ps1, finished 2026-11-24) and
             # merged by merge_euler_blocks.py into <engine>/merged/; replaces rerun_2026_11b
@@ -102,7 +112,7 @@ def _one(sweep: int, kind: str, engine: str) -> pd.DataFrame:
 
 def _mean_over_sweeps(kind: str, engine: str) -> pd.DataFrame:
     """Element-wise mean across the three sweeps, row by row and column by column."""
-    frames = [_one(s, kind, engine) for s in SWEEPS]
+    frames = [_one(s, kind, engine) for s in sweeps_for(engine)]
     n = min(len(f) for f in frames)
     frames = [f.iloc[:n] for f in frames]
     out = frames[0].copy()

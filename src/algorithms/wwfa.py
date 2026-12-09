@@ -91,7 +91,7 @@ def decompose_counts(matrix, order, step):
 
 
 @jit(nopython=True, nogil=True, cache=True)
-def _jit_decompose_wwfa(matrix, n, tol, strategy_int=0):
+def _jit_decompose_wwfa_dense(matrix, n, tol, strategy_int=0):
     """The WWFA engine: rotating start, the same interface as wfa._jit_decompose_wfa.
 
     `matrix` is modified in place. The start diagonal is 0 for the first matching and
@@ -126,3 +126,95 @@ def _jit_decompose_wwfa(matrix, n, tol, strategy_int=0):
         all_matches.append(matches)
         t += 1
     return weights, all_matches
+
+
+# ------------------------------------------------------------------
+# Fast engine (2026-12-08). _jit_decompose_wwfa_dense above, the engine the campaigns up to 2026-11
+# timed, visits all n^2 cells at every extraction. This one lists the non-zero cells of each wrapped
+# diagonal once (rows ascending, the sweep's order), sweeps the diagonals in the same rotating order
+# reading only those lists, and drops cells that reach 0 as it meets them: O(m + n) per extraction.
+# It accepts the same cells in the same order, so its configurations are identical
+# (agent_scripts/fast_engines.py checks it).
+# ------------------------------------------------------------------
+
+
+@jit(nopython=True, nogil=True, cache=True)
+def _jit_decompose_wwfa(matrix, n, tol, strategy_int=0):
+    """Same output as wwfa._jit_decompose_wwfa, reading each wrapped diagonal's live cells only."""
+    weights = [0.0][:0]
+    all_matches = [[(np.int64(0), np.int64(0))]][:0]
+    # once: the non-zero cells of each wrapped diagonal d = (j - i) mod n, rows ascending (the sweep's order)
+    diag_len = np.zeros(n, dtype=np.int64)
+    for i in range(n):
+        for j in range(n):
+            if matrix[i, j] > tol:
+                diag_len[(j - i) % n] += 1
+    diag_start = np.zeros(n, dtype=np.int64)
+    acc = 0
+    for d in range(n):
+        diag_start[d] = acc
+        acc += diag_len[d]
+    diag_rows = np.empty(acc, dtype=np.int64)
+    fill = diag_start.copy()
+    for d in range(n):
+        for i in range(n):
+            if matrix[i, (i + d) % n] > tol:
+                diag_rows[fill[d]] = i
+                fill[d] += 1
+    row_free = np.ones(n, dtype=np.int8)
+    col_free = np.ones(n, dtype=np.int8)
+    rows = np.empty(n, dtype=np.int64)
+    cols = np.empty(n, dtype=np.int64)
+    t = 0
+    while True:
+        for r in range(n):
+            row_free[r] = 1
+            col_free[r] = 1
+        m = 0
+        start = t % n
+        for step in range(n):                       # the diagonals in the same rotating order
+            d = (start + step) % n
+            s0 = diag_start[d]
+            e0 = s0 + diag_len[d]
+            w = s0
+            for p in range(s0, e0):
+                i = diag_rows[p]
+                j = (i + d) % n
+                if matrix[i, j] > tol:              # live: keep it (order kept), then try it
+                    diag_rows[w] = i
+                    w += 1
+                    if row_free[i] == 1 and col_free[j] == 1:
+                        rows[m] = i
+                        cols[m] = j
+                        m += 1
+                        row_free[i] = 0
+                        col_free[j] = 0
+            diag_len[d] = w - s0
+        if m == 0:
+            break
+        lam = np.inf if strategy_int == 0 else 0.0
+        if strategy_int == 1:
+            lam = np.sort(_matrix_values(matrix, rows, cols, m))[m // 2]
+        else:
+            for k in range(m):
+                v = matrix[rows[k], cols[k]]
+                if (strategy_int == 0 and v < lam) or (strategy_int == 2 and v > lam):
+                    lam = v
+        if lam <= tol:
+            break
+        matches = [(np.int64(0), np.int64(0))][:0]
+        for k in range(m):
+            v = matrix[rows[k], cols[k]] - lam
+            matrix[rows[k], cols[k]] = v if v > 0.0 else 0.0
+            matches.append((rows[k], cols[k]))
+        weights.append(lam)
+        all_matches.append(matches)
+        t += 1
+    return weights, all_matches
+
+@jit(nopython=True, nogil=True, cache=True)
+def _matrix_values(matrix, rows, cols, m):
+    out = np.empty(m, dtype=np.float64)
+    for k in range(m):
+        out[k] = matrix[rows[k], cols[k]]
+    return out

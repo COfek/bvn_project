@@ -43,11 +43,18 @@ for old, new in [
          LEG)]:
     assert src.count(old) == 1, old
     src = src.replace(old, new)
+# BVN_LINEAR=1: the same map on linear axes (Ofek 2026-11-30), saved as ..._linear
+LINEAR = os.environ.get("BVN_LINEAR") == "1"
+if LINEAR:
+    old = '    axW.set_xscale("log"); axW.set_yscale("log")\n'
+    assert src.count(old) == 1
+    src = src.replace(old, "")
 try:
     exec(compile(src, str(p), "exec"), {"__file__": str(p), "__name__": "__main__"})
 except Exception as e:   # the later figures of that script assume Euler; the map is saved first
     print("stopped after the winner map:", type(e).__name__, e)
 OUT.mkdir(exist_ok=True)
 for ext in ("pdf", "png"):
-    shutil.copyfile(tmp / "plots_pdf" / f"dct_winner_map.{ext}", OUT / f"dct_winner_map_radix_only.{ext}")
-print("saved", OUT / "dct_winner_map_radix_only.pdf")
+    shutil.copyfile(tmp / "plots_pdf" / f"dct_winner_map.{ext}",
+                    OUT / f"dct_winner_map_radix_only{'_linear' if LINEAR else ''}.{ext}")
+print("saved", OUT / f"dct_winner_map_radix_only{'_linear' if LINEAR else ''}.pdf")
