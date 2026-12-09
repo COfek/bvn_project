@@ -47,13 +47,14 @@ WARMUP = 5
 # Which campaign the scripts read. "2026_11" (the default since 2026-12-06) is the November rerun
 # that the paper quotes, assembled from the runs below; "variance_2026" is the August campaign.
 CAMPAIGN = os.environ.get("BVN_CAMPAIGN", "2026_11")
-# "2026_12": GW Static, GW Dynamic and WWFA from the run with the fast engines of 2026-12-08 (one sweep,
-# run/fast_engines_2026_12); Hungarian, whose engine did not change, from the November campaigns.
+# "2026_12": one sweep of every engine (Ofek 2026-12-09: the paper reports a single run): GW Static,
+# GW Dynamic and WWFA from the run with the fast engines of 2026-12-08 (run/fast_engines_2026_12);
+# Hungarian, whose engine did not change, from the first sweep of the November campaigns.
 FAST_ENGINES = ("heavy", "heavy_static", "wwfa")
 
 
 def sweeps_for(engine: str) -> tuple:
-    return (1,) if CAMPAIGN == "2026_12" and engine in FAST_ENGINES else SWEEPS
+    return (1,) if CAMPAIGN == "2026_12" else SWEEPS
 
 
 def campaign_dir(sweep: int, kind: str, engine: str) -> str:

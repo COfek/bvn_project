@@ -43,6 +43,10 @@ BASES = (2, 4, 8, 16)
 DEPTHS = (1, 2, 3, 4)
 RADIX_ENGINES = ("maximum", "heavy", "heavy_static", "wfa", "wwfa")
 EULER_ENGINES = ("maximum", "heavy", "heavy_static", "wwfa")
+# BVN_COUNT_NO_WFA=1: the paper's four engines only (2026-12-09 recount with the fast engines;
+# an environment variable, since the worker processes re-import this module)
+if os.environ.get("BVN_COUNT_NO_WFA") == "1":
+    RADIX_ENGINES = EULER_ENGINES
 SPLIT = "heuristic_ruined"
 
 

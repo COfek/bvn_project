@@ -156,6 +156,13 @@ EULER_OFFSET = {(0, "WWFA", "unsplit"): (-4, 0, "r"), (0, "WWFA", "4"): (0, -6, 
                 (1, "GW Static", "unsplit"): (-4, 0, "r"), (1, "WWFA", "unsplit"): (-4, 0, "r"),
                 (1, "GW Static", "1"): (-4, 0, "r"), (1, "GW Static", "2"): (-4, 0, "r"),
                 (1, "GW Static", "3"): (-4, 4, "r"), (1, "GW Static", "4"): (-4, -4, "r")}
+if os.environ.get("BVN_CAMPAIGN", "2026_11") == "2026_12":
+    # the fast engines of 2026-12: Hungarian, GW Static and WWFA unsplit lie within a factor 1.2 in
+    # time, so their three "unsplit" labels are spread out: GW Static above, Hungarian beside, WWFA
+    # centred over its marker
+    RADIX_OFFSET.update({(0, "GW Static", "unsplit"): (-4, 8, "r"), (0, "Hungarian", "unsplit"): (-4, 0, "r"),
+                         (0, "WWFA", "unsplit"): (0, 5, "c+")})
+    EULER_OFFSET.update({(1, "GW Static", "unsplit"): (-2, 5, "c+")})   # above its marker, clear of WWFA's
 figure(RADIX, "radix", RADIX_OFFSET, lambda name: True, N_TICKS)
 figure(EULER, "euler", EULER_OFFSET, lambda name: name == "WWFA", N_TICKS + [10000])
 

@@ -85,6 +85,19 @@ OFFSET.update({   # the N panels, (b) throughput and (d) MMLU
     ("d", "Hungarian", "16"): (-4, 4, "r"), ("d", "GW Dynamic", "16"): (4, -8),
     ("d", "Hungarian", "8"): R_, ("d", "Hungarian", "4"): (4, -6), ("d", "GW Dynamic", "4"): R_,
     ("d", "Hungarian", "2"): (4, -4), ("d", "GW Dynamic", "2"): R_, ("d", "GW Static", "2"): R_})
+Y_LO = 15
+if os.environ.get("BVN_CAMPAIGN") == "2026_12":
+    # the fast engines (2026-12-09): WWFA at B = 2 drops to 10-12 ms, so the axis starts lower,
+    # and GW Dynamic's points move next to GW Static's (unsplit MMLU: the same point)
+    Y_LO = 7
+    T_TICKS = [10] + T_TICKS
+    OFFSET.update({
+        ("b", "GW Dynamic", "2"): (4, 2), ("b", "WWFA", "2"): R_,
+        ("c", "GW Dynamic", "unsplit"): (0, 5, "c+"), ("c", "GW Static", "unsplit"): (-4, -6, "r"),
+        ("c", "GW Dynamic", "8"): (0, -5, "c"),
+        ("d", "GW Dynamic", "unsplit"): (0, 5, "c+"), ("d", "GW Static", "unsplit"): (4, -3),
+        ("d", "WWFA", "unsplit"): (4, -3), ("d", "GW Dynamic", "2"): (-4, 6, "r"),
+        ("d", "GW Static", "2"): (-4, -3, "r"), ("d", "WWFA", "2"): R_})
 
 
 def place_labels(ax, labs):
@@ -136,7 +149,7 @@ for fam, tag, xkind in PANELS:
     ax.set_ylabel(r"$T_{\mathrm{parallel}}$ [ms]", labelpad=1)
     ax.tick_params(pad=1.5)
     ax.grid(True, which="both", ls=":", lw=.35, alpha=.6)
-    ax.set_ylim(15, 25000)            # taller panels than Figure 3: the times span three decades
+    ax.set_ylim(Y_LO, 25000)            # taller panels than Figure 3: the times span three decades
     lo_, hi_ = ax.get_ylim()
     ax.yaxis.set_major_locator(FixedLocator([v for v in T_TICKS if lo_ <= v <= hi_]))
     ax.yaxis.set_minor_locator(NullLocator())

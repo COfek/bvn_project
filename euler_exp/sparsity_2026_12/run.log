@@ -1,0 +1,29 @@
+50 matrices done (31 s)
+100 matrices done (53 s)
+150 matrices done (76 s)
+200 matrices done (99 s)
+250 matrices done (121 s)
+300 matrices done (146 s)
+350 matrices done (169 s)
+400 matrices done (193 s)
+450 matrices done (218 s)
+500 matrices done (241 s)
+550 matrices done (265 s)
+600 matrices done (288 s)
+650 matrices done (312 s)
+700 matrices done (335 s)
+750 matrices done (356 s)
+800 matrices done (377 s)
+850 matrices done (397 s)
+900 matrices done (418 s)
+950 matrices done (439 s)
+
+995 matrices, mean nnz(D) = 41090; every component regular: True
+largest component's non-zeros as a share of nnz(D) (mean over matrices), and the total:
+       max_frac               mean_frac               total_frac               
+method    plain random sparse     plain random sparse      plain  random sparse
+depth                                                                          
+1          99.4   99.1   50.8      99.4   99.1   50.8      198.8   198.1  101.6
+2          98.4   97.3   26.3      98.3   97.2   26.2      393.3   388.8  104.8
+3          96.2   93.4   14.0      96.1   93.3   13.9      769.1   746.2  111.3
+4          91.8   85.2    7.9      91.6   84.9    7.8     1465.1  1358.9  124.3

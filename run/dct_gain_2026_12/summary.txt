@@ -1,0 +1,29 @@
+baseline WWFA B=2: N=657, C=11348, T_parallel=6.48 ms
+
+(a) measured $T_{\mathrm{parallel}}$
+  ratio DCT(WWFA B2) / best: min 1.001, median 1.295, max 1.38
+  share of the map where WWFA B2 is within 5% of the best: 37.6%, where the best is at least 2x better: 0.0%
+  on the line T_unit = 10 T_config: from 1.00x to 1.38x
+  where Hungarian Euler d2 wins (  4.8% of the map): gain 1.37x to 1.38x, median 1.38x
+  where Hungarian Euler d3 wins (  9.3% of the map): gain 1.36x to 1.38x, median 1.38x
+  where Hungarian Euler d4 wins ( 13.0% of the map): gain 1.29x to 1.38x, median 1.38x
+  where WWFA B4            wins (  4.3% of the map): gain 1.00x to 1.05x, median 1.03x
+  where GW Dynamic Euler d2 wins (  6.1% of the map): gain 1.23x to 1.38x, median 1.37x
+  where GW Dynamic Euler d3 wins ( 10.4% of the map): gain 1.05x to 1.38x, median 1.36x
+  where GW Dynamic Euler d4 wins ( 19.0% of the map): gain 1.04x to 1.38x, median 1.29x
+  where GW Static B2       wins ( 33.1% of the map): gain 1.00x to 1.00x, median 1.00x
+
+(b) $T_{\mathrm{parallel}}/256$
+  ratio DCT(WWFA B2) / best: min 1.001, median 1.381, max 1.38
+  share of the map where WWFA B2 is within 5% of the best: 3.8%, where the best is at least 2x better: 0.0%
+  on the line T_unit = 10 T_config: from 1.00x to 1.38x
+  where Hungarian unsplit  wins ( 22.5% of the map): gain 1.38x to 1.38x, median 1.38x
+  where Hungarian Euler d1 wins ( 10.5% of the map): gain 1.38x to 1.38x, median 1.38x
+  where Hungarian Euler d2 wins ( 11.8% of the map): gain 1.37x to 1.38x, median 1.38x
+  where Hungarian Euler d3 wins (  9.3% of the map): gain 1.36x to 1.38x, median 1.38x
+  where Hungarian Euler d4 wins ( 13.0% of the map): gain 1.29x to 1.38x, median 1.38x
+  where WWFA B4            wins (  1.8% of the map): gain 1.00x to 1.05x, median 1.03x
+  where GW Dynamic Euler d2 wins (  6.1% of the map): gain 1.23x to 1.38x, median 1.37x
+  where GW Dynamic Euler d3 wins ( 10.6% of the map): gain 1.05x to 1.38x, median 1.36x
+  where GW Dynamic Euler d4 wins ( 12.4% of the map): gain 1.04x to 1.38x, median 1.33x
+  where GW Static B2       wins (  2.0% of the map): gain 1.00x to 1.00x, median 1.00x

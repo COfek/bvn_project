@@ -39,7 +39,9 @@ def rows(fr, version):
                             C=dr[f"{rad}_{B}_cycle"].mean()))
         for d in (1, 2, 3, 4):
             p = f"euler_heuristic_ruined_depth{d}_"
-            res.append(dict(engine=name, setup=f"Euler d={d}", version=version, T_ms=1000 * de[p + "time"].mean(),
+            # T_parallel under Euler is the split plus the slowest component matrix (as make_paper_tables.py)
+            res.append(dict(engine=name, setup=f"Euler d={d}", version=version,
+                            T_ms=1000 * (de[p + "time"] + de[p + "split"]).mean(),
                             N=de[p + "perms"].mean(), C=de[p + "cycle"].mean()))
     return res
 

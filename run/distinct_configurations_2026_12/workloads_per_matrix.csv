@@ -1,0 +1,1801 @@
+workload,regime,matrix,engine,config,N,N_distinct,max_mult
+traffic model,TM sparse,3,Hungarian,BvN,71,71,1
+traffic model,TM sparse,3,Hungarian,B16,116,116,1
+traffic model,TM sparse,3,Hungarian,B8,162,162,1
+traffic model,TM sparse,3,Hungarian,B4,169,169,1
+traffic model,TM sparse,3,Hungarian,B2,193,193,1
+traffic model,TM sparse,3,Hungarian,Euler d1,129,129,1
+traffic model,TM sparse,3,Hungarian,Euler d2,181,181,1
+traffic model,TM sparse,3,Hungarian,Euler d3,278,278,1
+traffic model,TM sparse,3,Hungarian,Euler d4,402,402,1
+traffic model,TM sparse,3,GW Dynamic,BvN,379,379,1
+traffic model,TM sparse,3,GW Dynamic,B16,332,332,1
+traffic model,TM sparse,3,GW Dynamic,B8,351,351,1
+traffic model,TM sparse,3,GW Dynamic,B4,239,239,1
+traffic model,TM sparse,3,GW Dynamic,B2,191,191,1
+traffic model,TM sparse,3,GW Dynamic,Euler d1,485,485,1
+traffic model,TM sparse,3,GW Dynamic,Euler d2,678,678,1
+traffic model,TM sparse,3,GW Dynamic,Euler d3,778,778,1
+traffic model,TM sparse,3,GW Dynamic,Euler d4,933,933,1
+traffic model,TM sparse,3,GW Static,BvN,1102,1102,1
+traffic model,TM sparse,3,GW Static,B16,405,405,1
+traffic model,TM sparse,3,GW Static,B8,382,382,1
+traffic model,TM sparse,3,GW Static,B4,237,237,1
+traffic model,TM sparse,3,GW Static,B2,190,189,2
+traffic model,TM sparse,3,GW Static,Euler d1,1120,1120,1
+traffic model,TM sparse,3,GW Static,Euler d2,1118,1118,1
+traffic model,TM sparse,3,GW Static,Euler d3,1100,1100,1
+traffic model,TM sparse,3,GW Static,Euler d4,1125,1125,1
+traffic model,TM sparse,3,WWFA,BvN,1240,1240,1
+traffic model,TM sparse,3,WWFA,B16,461,461,1
+traffic model,TM sparse,3,WWFA,B8,397,397,1
+traffic model,TM sparse,3,WWFA,B4,246,246,1
+traffic model,TM sparse,3,WWFA,B2,196,196,1
+traffic model,TM sparse,3,WWFA,Euler d1,1355,1355,1
+traffic model,TM sparse,3,WWFA,Euler d2,1451,1451,1
+traffic model,TM sparse,3,WWFA,Euler d3,1547,1547,1
+traffic model,TM sparse,3,WWFA,Euler d4,1647,1647,1
+traffic model,TM sparse,5,Hungarian,BvN,73,73,1
+traffic model,TM sparse,5,Hungarian,B16,138,138,1
+traffic model,TM sparse,5,Hungarian,B8,188,188,1
+traffic model,TM sparse,5,Hungarian,B4,188,188,1
+traffic model,TM sparse,5,Hungarian,B2,206,204,2
+traffic model,TM sparse,5,Hungarian,Euler d1,132,132,1
+traffic model,TM sparse,5,Hungarian,Euler d2,188,188,1
+traffic model,TM sparse,5,Hungarian,Euler d3,278,278,1
+traffic model,TM sparse,5,Hungarian,Euler d4,395,395,1
+traffic model,TM sparse,5,GW Dynamic,BvN,369,369,1
+traffic model,TM sparse,5,GW Dynamic,B16,352,352,1
+traffic model,TM sparse,5,GW Dynamic,B8,364,364,1
+traffic model,TM sparse,5,GW Dynamic,B4,263,263,1
+traffic model,TM sparse,5,GW Dynamic,B2,206,204,2
+traffic model,TM sparse,5,GW Dynamic,Euler d1,466,466,1
+traffic model,TM sparse,5,GW Dynamic,Euler d2,676,676,1
+traffic model,TM sparse,5,GW Dynamic,Euler d3,776,776,1
+traffic model,TM sparse,5,GW Dynamic,Euler d4,916,916,1
+traffic model,TM sparse,5,GW Static,BvN,1096,1096,1
+traffic model,TM sparse,5,GW Static,B16,463,463,1
+traffic model,TM sparse,5,GW Static,B8,424,424,1
+traffic model,TM sparse,5,GW Static,B4,265,265,1
+traffic model,TM sparse,5,GW Static,B2,207,207,1
+traffic model,TM sparse,5,GW Static,Euler d1,1110,1110,1
+traffic model,TM sparse,5,GW Static,Euler d2,1113,1113,1
+traffic model,TM sparse,5,GW Static,Euler d3,1098,1098,1
+traffic model,TM sparse,5,GW Static,Euler d4,1115,1115,1
+traffic model,TM sparse,5,WWFA,BvN,1235,1235,1
+traffic model,TM sparse,5,WWFA,B16,511,511,1
+traffic model,TM sparse,5,WWFA,B8,450,450,1
+traffic model,TM sparse,5,WWFA,B4,275,274,2
+traffic model,TM sparse,5,WWFA,B2,213,211,2
+traffic model,TM sparse,5,WWFA,Euler d1,1349,1349,1
+traffic model,TM sparse,5,WWFA,Euler d2,1440,1440,1
+traffic model,TM sparse,5,WWFA,Euler d3,1527,1527,1
+traffic model,TM sparse,5,WWFA,Euler d4,1641,1641,1
+traffic model,TM sparse,0,Hungarian,BvN,73,73,1
+traffic model,TM sparse,0,Hungarian,B16,138,138,1
+traffic model,TM sparse,0,Hungarian,B8,196,196,1
+traffic model,TM sparse,0,Hungarian,B4,194,194,1
+traffic model,TM sparse,0,Hungarian,B2,213,213,1
+traffic model,TM sparse,0,Hungarian,Euler d1,132,132,1
+traffic model,TM sparse,0,Hungarian,Euler d2,185,185,1
+traffic model,TM sparse,0,Hungarian,Euler d3,280,280,1
+traffic model,TM sparse,0,Hungarian,Euler d4,402,402,1
+traffic model,TM sparse,0,GW Dynamic,BvN,370,370,1
+traffic model,TM sparse,0,GW Dynamic,B16,369,369,1
+traffic model,TM sparse,0,GW Dynamic,B8,373,373,1
+traffic model,TM sparse,0,GW Dynamic,B4,271,271,1
+traffic model,TM sparse,0,GW Dynamic,B2,213,213,1
+traffic model,TM sparse,0,GW Dynamic,Euler d1,499,499,1
+traffic model,TM sparse,0,GW Dynamic,Euler d2,647,647,1
+traffic model,TM sparse,0,GW Dynamic,Euler d3,790,790,1
+traffic model,TM sparse,0,GW Dynamic,Euler d4,906,906,1
+traffic model,TM sparse,0,GW Static,BvN,1107,1107,1
+traffic model,TM sparse,0,GW Static,B16,471,471,1
+traffic model,TM sparse,0,GW Static,B8,425,425,1
+traffic model,TM sparse,0,GW Static,B4,274,274,1
+traffic model,TM sparse,0,GW Static,B2,213,213,1
+traffic model,TM sparse,0,GW Static,Euler d1,1103,1103,1
+traffic model,TM sparse,0,GW Static,Euler d2,1116,1116,1
+traffic model,TM sparse,0,GW Static,Euler d3,1105,1105,1
+traffic model,TM sparse,0,GW Static,Euler d4,1111,1111,1
+traffic model,TM sparse,0,WWFA,BvN,1241,1241,1
+traffic model,TM sparse,0,WWFA,B16,515,515,1
+traffic model,TM sparse,0,WWFA,B8,454,454,1
+traffic model,TM sparse,0,WWFA,B4,281,281,1
+traffic model,TM sparse,0,WWFA,B2,219,219,1
+traffic model,TM sparse,0,WWFA,Euler d1,1353,1353,1
+traffic model,TM sparse,0,WWFA,Euler d2,1432,1432,1
+traffic model,TM sparse,0,WWFA,Euler d3,1539,1539,1
+traffic model,TM sparse,0,WWFA,Euler d4,1638,1638,1
+traffic model,TM sparse,9,Hungarian,BvN,81,81,1
+traffic model,TM sparse,9,Hungarian,B16,120,120,1
+traffic model,TM sparse,9,Hungarian,B8,157,157,1
+traffic model,TM sparse,9,Hungarian,B4,166,166,1
+traffic model,TM sparse,9,Hungarian,B2,189,189,1
+traffic model,TM sparse,9,Hungarian,Euler d1,127,127,1
+traffic model,TM sparse,9,Hungarian,Euler d2,186,186,1
+traffic model,TM sparse,9,Hungarian,Euler d3,275,275,1
+traffic model,TM sparse,9,Hungarian,Euler d4,406,406,1
+traffic model,TM sparse,9,GW Dynamic,BvN,370,370,1
+traffic model,TM sparse,9,GW Dynamic,B16,344,344,1
+traffic model,TM sparse,9,GW Dynamic,B8,335,335,1
+traffic model,TM sparse,9,GW Dynamic,B4,235,235,1
+traffic model,TM sparse,9,GW Dynamic,B2,187,187,1
+traffic model,TM sparse,9,GW Dynamic,Euler d1,441,441,1
+traffic model,TM sparse,9,GW Dynamic,Euler d2,625,625,1
+traffic model,TM sparse,9,GW Dynamic,Euler d3,737,737,1
+traffic model,TM sparse,9,GW Dynamic,Euler d4,910,910,1
+traffic model,TM sparse,9,GW Static,BvN,1089,1089,1
+traffic model,TM sparse,9,GW Static,B16,413,413,1
+traffic model,TM sparse,9,GW Static,B8,382,382,1
+traffic model,TM sparse,9,GW Static,B4,237,237,1
+traffic model,TM sparse,9,GW Static,B2,187,187,1
+traffic model,TM sparse,9,GW Static,Euler d1,1105,1105,1
+traffic model,TM sparse,9,GW Static,Euler d2,1125,1125,1
+traffic model,TM sparse,9,GW Static,Euler d3,1095,1095,1
+traffic model,TM sparse,9,GW Static,Euler d4,1123,1123,1
+traffic model,TM sparse,9,WWFA,BvN,1253,1253,1
+traffic model,TM sparse,9,WWFA,B16,470,470,1
+traffic model,TM sparse,9,WWFA,B8,402,402,1
+traffic model,TM sparse,9,WWFA,B4,248,248,1
+traffic model,TM sparse,9,WWFA,B2,194,194,1
+traffic model,TM sparse,9,WWFA,Euler d1,1359,1359,1
+traffic model,TM sparse,9,WWFA,Euler d2,1429,1429,1
+traffic model,TM sparse,9,WWFA,Euler d3,1540,1540,1
+traffic model,TM sparse,9,WWFA,Euler d4,1651,1651,1
+traffic model,TM sparse,2,Hungarian,BvN,72,72,1
+traffic model,TM sparse,2,Hungarian,B16,124,124,1
+traffic model,TM sparse,2,Hungarian,B8,178,178,1
+traffic model,TM sparse,2,Hungarian,B4,180,180,1
+traffic model,TM sparse,2,Hungarian,B2,197,197,1
+traffic model,TM sparse,2,Hungarian,Euler d1,130,130,1
+traffic model,TM sparse,2,Hungarian,Euler d2,187,187,1
+traffic model,TM sparse,2,Hungarian,Euler d3,274,274,1
+traffic model,TM sparse,2,Hungarian,Euler d4,398,398,1
+traffic model,TM sparse,2,GW Dynamic,BvN,375,375,1
+traffic model,TM sparse,2,GW Dynamic,B16,349,349,1
+traffic model,TM sparse,2,GW Dynamic,B8,351,351,1
+traffic model,TM sparse,2,GW Dynamic,B4,247,247,1
+traffic model,TM sparse,2,GW Dynamic,B2,198,197,2
+traffic model,TM sparse,2,GW Dynamic,Euler d1,434,434,1
+traffic model,TM sparse,2,GW Dynamic,Euler d2,645,645,1
+traffic model,TM sparse,2,GW Dynamic,Euler d3,769,769,1
+traffic model,TM sparse,2,GW Dynamic,Euler d4,919,919,1
+traffic model,TM sparse,2,GW Static,BvN,1092,1092,1
+traffic model,TM sparse,2,GW Static,B16,424,424,1
+traffic model,TM sparse,2,GW Static,B8,386,386,1
+traffic model,TM sparse,2,GW Static,B4,248,248,1
+traffic model,TM sparse,2,GW Static,B2,197,197,1
+traffic model,TM sparse,2,GW Static,Euler d1,1110,1110,1
+traffic model,TM sparse,2,GW Static,Euler d2,1113,1113,1
+traffic model,TM sparse,2,GW Static,Euler d3,1107,1107,1
+traffic model,TM sparse,2,GW Static,Euler d4,1114,1114,1
+traffic model,TM sparse,2,WWFA,BvN,1236,1236,1
+traffic model,TM sparse,2,WWFA,B16,471,471,1
+traffic model,TM sparse,2,WWFA,B8,413,413,1
+traffic model,TM sparse,2,WWFA,B4,256,256,1
+traffic model,TM sparse,2,WWFA,B2,204,204,1
+traffic model,TM sparse,2,WWFA,Euler d1,1362,1362,1
+traffic model,TM sparse,2,WWFA,Euler d2,1455,1455,1
+traffic model,TM sparse,2,WWFA,Euler d3,1544,1544,1
+traffic model,TM sparse,2,WWFA,Euler d4,1646,1646,1
+traffic model,TM sparse,1,Hungarian,BvN,72,72,1
+traffic model,TM sparse,1,Hungarian,B16,120,120,1
+traffic model,TM sparse,1,Hungarian,B8,180,180,1
+traffic model,TM sparse,1,Hungarian,B4,177,177,1
+traffic model,TM sparse,1,Hungarian,B2,191,189,2
+traffic model,TM sparse,1,Hungarian,Euler d1,130,130,1
+traffic model,TM sparse,1,Hungarian,Euler d2,187,187,1
+traffic model,TM sparse,1,Hungarian,Euler d3,284,284,1
+traffic model,TM sparse,1,Hungarian,Euler d4,408,408,1
+traffic model,TM sparse,1,GW Dynamic,BvN,369,369,1
+traffic model,TM sparse,1,GW Dynamic,B16,335,335,1
+traffic model,TM sparse,1,GW Dynamic,B8,350,350,1
+traffic model,TM sparse,1,GW Dynamic,B4,236,236,1
+traffic model,TM sparse,1,GW Dynamic,B2,190,187,2
+traffic model,TM sparse,1,GW Dynamic,Euler d1,441,441,1
+traffic model,TM sparse,1,GW Dynamic,Euler d2,652,652,1
+traffic model,TM sparse,1,GW Dynamic,Euler d3,782,782,1
+traffic model,TM sparse,1,GW Dynamic,Euler d4,927,927,1
+traffic model,TM sparse,1,GW Static,BvN,1089,1089,1
+traffic model,TM sparse,1,GW Static,B16,412,412,1
+traffic model,TM sparse,1,GW Static,B8,369,369,1
+traffic model,TM sparse,1,GW Static,B4,237,237,1
+traffic model,TM sparse,1,GW Static,B2,191,191,1
+traffic model,TM sparse,1,GW Static,Euler d1,1122,1122,1
+traffic model,TM sparse,1,GW Static,Euler d2,1139,1139,1
+traffic model,TM sparse,1,GW Static,Euler d3,1108,1108,1
+traffic model,TM sparse,1,GW Static,Euler d4,1126,1126,1
+traffic model,TM sparse,1,WWFA,BvN,1248,1248,1
+traffic model,TM sparse,1,WWFA,B16,467,467,1
+traffic model,TM sparse,1,WWFA,B8,404,404,1
+traffic model,TM sparse,1,WWFA,B4,249,249,1
+traffic model,TM sparse,1,WWFA,B2,195,193,2
+traffic model,TM sparse,1,WWFA,Euler d1,1346,1346,1
+traffic model,TM sparse,1,WWFA,Euler d2,1449,1449,1
+traffic model,TM sparse,1,WWFA,Euler d3,1540,1540,1
+traffic model,TM sparse,1,WWFA,Euler d4,1644,1644,1
+traffic model,TM sparse,6,Hungarian,BvN,79,79,1
+traffic model,TM sparse,6,Hungarian,B16,126,126,1
+traffic model,TM sparse,6,Hungarian,B8,169,169,1
+traffic model,TM sparse,6,Hungarian,B4,175,175,1
+traffic model,TM sparse,6,Hungarian,B2,193,193,1
+traffic model,TM sparse,6,Hungarian,Euler d1,131,131,1
+traffic model,TM sparse,6,Hungarian,Euler d2,184,184,1
+traffic model,TM sparse,6,Hungarian,Euler d3,279,279,1
+traffic model,TM sparse,6,Hungarian,Euler d4,400,400,1
+traffic model,TM sparse,6,GW Dynamic,BvN,404,404,1
+traffic model,TM sparse,6,GW Dynamic,B16,340,340,1
+traffic model,TM sparse,6,GW Dynamic,B8,335,335,1
+traffic model,TM sparse,6,GW Dynamic,B4,242,242,1
+traffic model,TM sparse,6,GW Dynamic,B2,192,192,1
+traffic model,TM sparse,6,GW Dynamic,Euler d1,458,458,1
+traffic model,TM sparse,6,GW Dynamic,Euler d2,665,665,1
+traffic model,TM sparse,6,GW Dynamic,Euler d3,791,791,1
+traffic model,TM sparse,6,GW Dynamic,Euler d4,957,957,1
+traffic model,TM sparse,6,GW Static,BvN,1099,1099,1
+traffic model,TM sparse,6,GW Static,B16,421,421,1
+traffic model,TM sparse,6,GW Static,B8,389,389,1
+traffic model,TM sparse,6,GW Static,B4,243,243,1
+traffic model,TM sparse,6,GW Static,B2,192,192,1
+traffic model,TM sparse,6,GW Static,Euler d1,1113,1113,1
+traffic model,TM sparse,6,GW Static,Euler d2,1131,1131,1
+traffic model,TM sparse,6,GW Static,Euler d3,1119,1119,1
+traffic model,TM sparse,6,GW Static,Euler d4,1114,1114,1
+traffic model,TM sparse,6,WWFA,BvN,1240,1240,1
+traffic model,TM sparse,6,WWFA,B16,477,477,1
+traffic model,TM sparse,6,WWFA,B8,410,410,1
+traffic model,TM sparse,6,WWFA,B4,255,255,1
+traffic model,TM sparse,6,WWFA,B2,199,199,1
+traffic model,TM sparse,6,WWFA,Euler d1,1340,1340,1
+traffic model,TM sparse,6,WWFA,Euler d2,1429,1429,1
+traffic model,TM sparse,6,WWFA,Euler d3,1545,1545,1
+traffic model,TM sparse,6,WWFA,Euler d4,1640,1640,1
+traffic model,TM sparse,7,Hungarian,BvN,71,71,1
+traffic model,TM sparse,7,Hungarian,B16,144,144,1
+traffic model,TM sparse,7,Hungarian,B8,185,185,1
+traffic model,TM sparse,7,Hungarian,B4,186,186,1
+traffic model,TM sparse,7,Hungarian,B2,204,204,1
+traffic model,TM sparse,7,Hungarian,Euler d1,133,133,1
+traffic model,TM sparse,7,Hungarian,Euler d2,189,189,1
+traffic model,TM sparse,7,Hungarian,Euler d3,279,279,1
+traffic model,TM sparse,7,Hungarian,Euler d4,400,400,1
+traffic model,TM sparse,7,GW Dynamic,BvN,396,396,1
+traffic model,TM sparse,7,GW Dynamic,B16,363,363,1
+traffic model,TM sparse,7,GW Dynamic,B8,363,363,1
+traffic model,TM sparse,7,GW Dynamic,B4,262,262,1
+traffic model,TM sparse,7,GW Dynamic,B2,204,204,1
+traffic model,TM sparse,7,GW Dynamic,Euler d1,501,501,1
+traffic model,TM sparse,7,GW Dynamic,Euler d2,691,691,1
+traffic model,TM sparse,7,GW Dynamic,Euler d3,783,783,1
+traffic model,TM sparse,7,GW Dynamic,Euler d4,901,901,1
+traffic model,TM sparse,7,GW Static,BvN,1075,1075,1
+traffic model,TM sparse,7,GW Static,B16,440,440,1
+traffic model,TM sparse,7,GW Static,B8,402,402,1
+traffic model,TM sparse,7,GW Static,B4,259,259,1
+traffic model,TM sparse,7,GW Static,B2,204,204,1
+traffic model,TM sparse,7,GW Static,Euler d1,1103,1103,1
+traffic model,TM sparse,7,GW Static,Euler d2,1110,1110,1
+traffic model,TM sparse,7,GW Static,Euler d3,1093,1093,1
+traffic model,TM sparse,7,GW Static,Euler d4,1113,1113,1
+traffic model,TM sparse,7,WWFA,BvN,1235,1235,1
+traffic model,TM sparse,7,WWFA,B16,502,502,1
+traffic model,TM sparse,7,WWFA,B8,442,442,1
+traffic model,TM sparse,7,WWFA,B4,272,271,2
+traffic model,TM sparse,7,WWFA,B2,215,214,2
+traffic model,TM sparse,7,WWFA,Euler d1,1355,1355,1
+traffic model,TM sparse,7,WWFA,Euler d2,1433,1433,1
+traffic model,TM sparse,7,WWFA,Euler d3,1534,1534,1
+traffic model,TM sparse,7,WWFA,Euler d4,1647,1647,1
+traffic model,TM sparse,4,Hungarian,BvN,71,71,1
+traffic model,TM sparse,4,Hungarian,B16,122,122,1
+traffic model,TM sparse,4,Hungarian,B8,164,164,1
+traffic model,TM sparse,4,Hungarian,B4,170,170,1
+traffic model,TM sparse,4,Hungarian,B2,188,188,1
+traffic model,TM sparse,4,Hungarian,Euler d1,128,128,1
+traffic model,TM sparse,4,Hungarian,Euler d2,188,188,1
+traffic model,TM sparse,4,Hungarian,Euler d3,275,275,1
+traffic model,TM sparse,4,Hungarian,Euler d4,404,404,1
+traffic model,TM sparse,4,GW Dynamic,BvN,371,371,1
+traffic model,TM sparse,4,GW Dynamic,B16,334,334,1
+traffic model,TM sparse,4,GW Dynamic,B8,344,344,1
+traffic model,TM sparse,4,GW Dynamic,B4,240,240,1
+traffic model,TM sparse,4,GW Dynamic,B2,189,189,1
+traffic model,TM sparse,4,GW Dynamic,Euler d1,486,486,1
+traffic model,TM sparse,4,GW Dynamic,Euler d2,599,599,1
+traffic model,TM sparse,4,GW Dynamic,Euler d3,717,717,1
+traffic model,TM sparse,4,GW Dynamic,Euler d4,912,912,1
+traffic model,TM sparse,4,GW Static,BvN,1087,1087,1
+traffic model,TM sparse,4,GW Static,B16,415,415,1
+traffic model,TM sparse,4,GW Static,B8,374,374,1
+traffic model,TM sparse,4,GW Static,B4,236,236,1
+traffic model,TM sparse,4,GW Static,B2,187,187,1
+traffic model,TM sparse,4,GW Static,Euler d1,1106,1106,1
+traffic model,TM sparse,4,GW Static,Euler d2,1125,1125,1
+traffic model,TM sparse,4,GW Static,Euler d3,1107,1107,1
+traffic model,TM sparse,4,GW Static,Euler d4,1125,1125,1
+traffic model,TM sparse,4,WWFA,BvN,1248,1248,1
+traffic model,TM sparse,4,WWFA,B16,466,466,1
+traffic model,TM sparse,4,WWFA,B8,396,396,1
+traffic model,TM sparse,4,WWFA,B4,251,251,1
+traffic model,TM sparse,4,WWFA,B2,193,193,1
+traffic model,TM sparse,4,WWFA,Euler d1,1359,1359,1
+traffic model,TM sparse,4,WWFA,Euler d2,1448,1448,1
+traffic model,TM sparse,4,WWFA,Euler d3,1540,1540,1
+traffic model,TM sparse,4,WWFA,Euler d4,1646,1646,1
+traffic model,TM sparse,8,Hungarian,BvN,71,71,1
+traffic model,TM sparse,8,Hungarian,B16,155,155,1
+traffic model,TM sparse,8,Hungarian,B8,204,204,1
+traffic model,TM sparse,8,Hungarian,B4,198,198,1
+traffic model,TM sparse,8,Hungarian,B2,219,219,1
+traffic model,TM sparse,8,Hungarian,Euler d1,132,132,1
+traffic model,TM sparse,8,Hungarian,Euler d2,185,185,1
+traffic model,TM sparse,8,Hungarian,Euler d3,280,280,1
+traffic model,TM sparse,8,Hungarian,Euler d4,398,398,1
+traffic model,TM sparse,8,GW Dynamic,BvN,382,382,1
+traffic model,TM sparse,8,GW Dynamic,B16,388,388,1
+traffic model,TM sparse,8,GW Dynamic,B8,390,390,1
+traffic model,TM sparse,8,GW Dynamic,B4,286,286,1
+traffic model,TM sparse,8,GW Dynamic,B2,221,221,1
+traffic model,TM sparse,8,GW Dynamic,Euler d1,461,461,1
+traffic model,TM sparse,8,GW Dynamic,Euler d2,644,644,1
+traffic model,TM sparse,8,GW Dynamic,Euler d3,760,760,1
+traffic model,TM sparse,8,GW Dynamic,Euler d4,899,899,1
+traffic model,TM sparse,8,GW Static,BvN,1086,1086,1
+traffic model,TM sparse,8,GW Static,B16,489,489,1
+traffic model,TM sparse,8,GW Static,B8,453,453,1
+traffic model,TM sparse,8,GW Static,B4,285,285,1
+traffic model,TM sparse,8,GW Static,B2,219,219,1
+traffic model,TM sparse,8,GW Static,Euler d1,1120,1120,1
+traffic model,TM sparse,8,GW Static,Euler d2,1130,1130,1
+traffic model,TM sparse,8,GW Static,Euler d3,1098,1098,1
+traffic model,TM sparse,8,GW Static,Euler d4,1108,1108,1
+traffic model,TM sparse,8,WWFA,BvN,1225,1225,1
+traffic model,TM sparse,8,WWFA,B16,543,543,1
+traffic model,TM sparse,8,WWFA,B8,475,475,1
+traffic model,TM sparse,8,WWFA,B4,296,296,1
+traffic model,TM sparse,8,WWFA,B2,228,227,2
+traffic model,TM sparse,8,WWFA,Euler d1,1361,1361,1
+traffic model,TM sparse,8,WWFA,Euler d2,1421,1421,1
+traffic model,TM sparse,8,WWFA,Euler d3,1532,1532,1
+traffic model,TM sparse,8,WWFA,Euler d4,1631,1631,1
+traffic model,TM dense,0,Hungarian,BvN,405,405,1
+traffic model,TM dense,0,Hungarian,B16,919,919,1
+traffic model,TM dense,0,Hungarian,B8,738,738,1
+traffic model,TM dense,0,Hungarian,B4,773,773,1
+traffic model,TM dense,0,Hungarian,B2,818,818,1
+traffic model,TM dense,0,Hungarian,Euler d1,443,443,1
+traffic model,TM dense,0,Hungarian,Euler d2,539,539,1
+traffic model,TM dense,0,Hungarian,Euler d3,679,679,1
+traffic model,TM dense,0,Hungarian,Euler d4,932,932,1
+traffic model,TM dense,0,GW Dynamic,BvN,1646,1646,1
+traffic model,TM dense,0,GW Dynamic,B16,1883,1883,1
+traffic model,TM dense,0,GW Dynamic,B8,1332,1332,1
+traffic model,TM dense,0,GW Dynamic,B4,1066,1066,1
+traffic model,TM dense,0,GW Dynamic,B2,818,818,1
+traffic model,TM dense,0,GW Dynamic,Euler d1,1920,1920,1
+traffic model,TM dense,0,GW Dynamic,Euler d2,2120,2120,1
+traffic model,TM dense,0,GW Dynamic,Euler d3,2446,2446,1
+traffic model,TM dense,0,GW Dynamic,Euler d4,3301,3301,1
+traffic model,TM dense,0,GW Static,BvN,8613,8613,1
+traffic model,TM dense,0,GW Static,B16,2533,2533,1
+traffic model,TM dense,0,GW Static,B8,1559,1559,1
+traffic model,TM dense,0,GW Static,B4,1073,1073,1
+traffic model,TM dense,0,GW Static,B2,818,818,1
+traffic model,TM dense,0,GW Static,Euler d1,8570,8570,1
+traffic model,TM dense,0,GW Static,Euler d2,8560,8560,1
+traffic model,TM dense,0,GW Static,Euler d3,8720,8720,1
+traffic model,TM dense,0,GW Static,Euler d4,8661,8661,1
+traffic model,TM dense,0,WWFA,BvN,7348,7348,1
+traffic model,TM dense,0,WWFA,B16,2591,2591,1
+traffic model,TM dense,0,WWFA,B8,1592,1592,1
+traffic model,TM dense,0,WWFA,B4,1076,1076,1
+traffic model,TM dense,0,WWFA,B2,819,819,1
+traffic model,TM dense,0,WWFA,Euler d1,9611,9611,1
+traffic model,TM dense,0,WWFA,Euler d2,10024,10024,1
+traffic model,TM dense,0,WWFA,Euler d3,10480,10480,1
+traffic model,TM dense,0,WWFA,Euler d4,11044,11044,1
+traffic model,TM dense,1,Hungarian,BvN,413,413,1
+traffic model,TM dense,1,Hungarian,B16,836,836,1
+traffic model,TM dense,1,Hungarian,B8,725,725,1
+traffic model,TM dense,1,Hungarian,B4,758,758,1
+traffic model,TM dense,1,Hungarian,B2,818,818,1
+traffic model,TM dense,1,Hungarian,Euler d1,453,453,1
+traffic model,TM dense,1,Hungarian,Euler d2,540,540,1
+traffic model,TM dense,1,Hungarian,Euler d3,686,686,1
+traffic model,TM dense,1,Hungarian,Euler d4,926,926,1
+traffic model,TM dense,1,GW Dynamic,BvN,1660,1660,1
+traffic model,TM dense,1,GW Dynamic,B16,1756,1756,1
+traffic model,TM dense,1,GW Dynamic,B8,1305,1305,1
+traffic model,TM dense,1,GW Dynamic,B4,1065,1065,1
+traffic model,TM dense,1,GW Dynamic,B2,816,816,1
+traffic model,TM dense,1,GW Dynamic,Euler d1,1935,1935,1
+traffic model,TM dense,1,GW Dynamic,Euler d2,2145,2145,1
+traffic model,TM dense,1,GW Dynamic,Euler d3,2528,2528,1
+traffic model,TM dense,1,GW Dynamic,Euler d4,3554,3554,1
+traffic model,TM dense,1,GW Static,BvN,8629,8629,1
+traffic model,TM dense,1,GW Static,B16,2493,2493,1
+traffic model,TM dense,1,GW Static,B8,1545,1545,1
+traffic model,TM dense,1,GW Static,B4,1069,1069,1
+traffic model,TM dense,1,GW Static,B2,816,816,1
+traffic model,TM dense,1,GW Static,Euler d1,8625,8625,1
+traffic model,TM dense,1,GW Static,Euler d2,8541,8541,1
+traffic model,TM dense,1,GW Static,Euler d3,8731,8731,1
+traffic model,TM dense,1,GW Static,Euler d4,8718,8718,1
+traffic model,TM dense,1,WWFA,BvN,7651,7651,1
+traffic model,TM dense,1,WWFA,B16,2569,2569,1
+traffic model,TM dense,1,WWFA,B8,1573,1573,1
+traffic model,TM dense,1,WWFA,B4,1074,1074,1
+traffic model,TM dense,1,WWFA,B2,816,816,1
+traffic model,TM dense,1,WWFA,Euler d1,9681,9681,1
+traffic model,TM dense,1,WWFA,Euler d2,10069,10069,1
+traffic model,TM dense,1,WWFA,Euler d3,10540,10540,1
+traffic model,TM dense,1,WWFA,Euler d4,11087,11087,1
+traffic model,TM dense,3,Hungarian,BvN,409,409,1
+traffic model,TM dense,3,Hungarian,B16,840,840,1
+traffic model,TM dense,3,Hungarian,B8,731,731,1
+traffic model,TM dense,3,Hungarian,B4,740,740,1
+traffic model,TM dense,3,Hungarian,B2,814,814,1
+traffic model,TM dense,3,Hungarian,Euler d1,446,446,1
+traffic model,TM dense,3,Hungarian,Euler d2,539,539,1
+traffic model,TM dense,3,Hungarian,Euler d3,683,683,1
+traffic model,TM dense,3,Hungarian,Euler d4,936,936,1
+traffic model,TM dense,3,GW Dynamic,BvN,1637,1637,1
+traffic model,TM dense,3,GW Dynamic,B16,1790,1790,1
+traffic model,TM dense,3,GW Dynamic,B8,1305,1305,1
+traffic model,TM dense,3,GW Dynamic,B4,1051,1051,1
+traffic model,TM dense,3,GW Dynamic,B2,814,814,1
+traffic model,TM dense,3,GW Dynamic,Euler d1,1926,1926,1
+traffic model,TM dense,3,GW Dynamic,Euler d2,2155,2155,1
+traffic model,TM dense,3,GW Dynamic,Euler d3,2410,2410,1
+traffic model,TM dense,3,GW Dynamic,Euler d4,3637,3637,1
+traffic model,TM dense,3,GW Static,BvN,8639,8639,1
+traffic model,TM dense,3,GW Static,B16,2490,2490,1
+traffic model,TM dense,3,GW Static,B8,1562,1562,1
+traffic model,TM dense,3,GW Static,B4,1052,1052,1
+traffic model,TM dense,3,GW Static,B2,814,814,1
+traffic model,TM dense,3,GW Static,Euler d1,8620,8620,1
+traffic model,TM dense,3,GW Static,Euler d2,8553,8553,1
+traffic model,TM dense,3,GW Static,Euler d3,8725,8725,1
+traffic model,TM dense,3,GW Static,Euler d4,8739,8739,1
+traffic model,TM dense,3,WWFA,BvN,7643,7643,1
+traffic model,TM dense,3,WWFA,B16,2559,2559,1
+traffic model,TM dense,3,WWFA,B8,1586,1586,1
+traffic model,TM dense,3,WWFA,B4,1068,1068,1
+traffic model,TM dense,3,WWFA,B2,815,815,1
+traffic model,TM dense,3,WWFA,Euler d1,9652,9652,1
+traffic model,TM dense,3,WWFA,Euler d2,10059,10059,1
+traffic model,TM dense,3,WWFA,Euler d3,10497,10497,1
+traffic model,TM dense,3,WWFA,Euler d4,11064,11064,1
+traffic model,TM dense,4,Hungarian,BvN,406,406,1
+traffic model,TM dense,4,Hungarian,B16,893,893,1
+traffic model,TM dense,4,Hungarian,B8,718,718,1
+traffic model,TM dense,4,Hungarian,B4,756,756,1
+traffic model,TM dense,4,Hungarian,B2,815,815,1
+traffic model,TM dense,4,Hungarian,Euler d1,450,450,1
+traffic model,TM dense,4,Hungarian,Euler d2,541,541,1
+traffic model,TM dense,4,Hungarian,Euler d3,681,681,1
+traffic model,TM dense,4,Hungarian,Euler d4,933,933,1
+traffic model,TM dense,4,GW Dynamic,BvN,1695,1695,1
+traffic model,TM dense,4,GW Dynamic,B16,1785,1785,1
+traffic model,TM dense,4,GW Dynamic,B8,1294,1294,1
+traffic model,TM dense,4,GW Dynamic,B4,1057,1057,1
+traffic model,TM dense,4,GW Dynamic,B2,815,815,1
+traffic model,TM dense,4,GW Dynamic,Euler d1,1932,1932,1
+traffic model,TM dense,4,GW Dynamic,Euler d2,2150,2150,1
+traffic model,TM dense,4,GW Dynamic,Euler d3,2488,2488,1
+traffic model,TM dense,4,GW Dynamic,Euler d4,3724,3724,1
+traffic model,TM dense,4,GW Static,BvN,8642,8642,1
+traffic model,TM dense,4,GW Static,B16,2501,2501,1
+traffic model,TM dense,4,GW Static,B8,1540,1540,1
+traffic model,TM dense,4,GW Static,B4,1065,1065,1
+traffic model,TM dense,4,GW Static,B2,815,815,1
+traffic model,TM dense,4,GW Static,Euler d1,8654,8654,1
+traffic model,TM dense,4,GW Static,Euler d2,8512,8512,1
+traffic model,TM dense,4,GW Static,Euler d3,8737,8737,1
+traffic model,TM dense,4,GW Static,Euler d4,8693,8693,1
+traffic model,TM dense,4,WWFA,BvN,7605,7605,1
+traffic model,TM dense,4,WWFA,B16,2571,2571,1
+traffic model,TM dense,4,WWFA,B8,1567,1567,1
+traffic model,TM dense,4,WWFA,B4,1067,1067,1
+traffic model,TM dense,4,WWFA,B2,816,816,1
+traffic model,TM dense,4,WWFA,Euler d1,9631,9631,1
+traffic model,TM dense,4,WWFA,Euler d2,10076,10076,1
+traffic model,TM dense,4,WWFA,Euler d3,10484,10484,1
+traffic model,TM dense,4,WWFA,Euler d4,11085,11085,1
+traffic model,TM dense,5,Hungarian,BvN,410,410,1
+traffic model,TM dense,5,Hungarian,B16,893,893,1
+traffic model,TM dense,5,Hungarian,B8,726,726,1
+traffic model,TM dense,5,Hungarian,B4,763,763,1
+traffic model,TM dense,5,Hungarian,B2,820,820,1
+traffic model,TM dense,5,Hungarian,Euler d1,451,451,1
+traffic model,TM dense,5,Hungarian,Euler d2,532,532,1
+traffic model,TM dense,5,Hungarian,Euler d3,676,676,1
+traffic model,TM dense,5,Hungarian,Euler d4,931,931,1
+traffic model,TM dense,5,GW Dynamic,BvN,1655,1655,1
+traffic model,TM dense,5,GW Dynamic,B16,1810,1810,1
+traffic model,TM dense,5,GW Dynamic,B8,1295,1295,1
+traffic model,TM dense,5,GW Dynamic,B4,1068,1068,1
+traffic model,TM dense,5,GW Dynamic,B2,820,820,1
+traffic model,TM dense,5,GW Dynamic,Euler d1,1930,1930,1
+traffic model,TM dense,5,GW Dynamic,Euler d2,2142,2142,1
+traffic model,TM dense,5,GW Dynamic,Euler d3,2360,2360,1
+traffic model,TM dense,5,GW Dynamic,Euler d4,3545,3545,1
+traffic model,TM dense,5,GW Static,BvN,8654,8654,1
+traffic model,TM dense,5,GW Static,B16,2508,2508,1
+traffic model,TM dense,5,GW Static,B8,1545,1545,1
+traffic model,TM dense,5,GW Static,B4,1073,1073,1
+traffic model,TM dense,5,GW Static,B2,820,820,1
+traffic model,TM dense,5,GW Static,Euler d1,8623,8623,1
+traffic model,TM dense,5,GW Static,Euler d2,8601,8601,1
+traffic model,TM dense,5,GW Static,Euler d3,8711,8711,1
+traffic model,TM dense,5,GW Static,Euler d4,8666,8666,1
+traffic model,TM dense,5,WWFA,BvN,7340,7340,1
+traffic model,TM dense,5,WWFA,B16,2576,2576,1
+traffic model,TM dense,5,WWFA,B8,1573,1573,1
+traffic model,TM dense,5,WWFA,B4,1081,1081,1
+traffic model,TM dense,5,WWFA,B2,820,820,1
+traffic model,TM dense,5,WWFA,Euler d1,9580,9580,1
+traffic model,TM dense,5,WWFA,Euler d2,9995,9995,1
+traffic model,TM dense,5,WWFA,Euler d3,10488,10488,1
+traffic model,TM dense,5,WWFA,Euler d4,11071,11071,1
+traffic model,TM dense,2,Hungarian,BvN,403,403,1
+traffic model,TM dense,2,Hungarian,B16,940,940,1
+traffic model,TM dense,2,Hungarian,B8,734,734,1
+traffic model,TM dense,2,Hungarian,B4,777,777,1
+traffic model,TM dense,2,Hungarian,B2,824,824,1
+traffic model,TM dense,2,Hungarian,Euler d1,454,454,1
+traffic model,TM dense,2,Hungarian,Euler d2,542,542,1
+traffic model,TM dense,2,Hungarian,Euler d3,683,683,1
+traffic model,TM dense,2,Hungarian,Euler d4,933,933,1
+traffic model,TM dense,2,GW Dynamic,BvN,1667,1667,1
+traffic model,TM dense,2,GW Dynamic,B16,1771,1771,1
+traffic model,TM dense,2,GW Dynamic,B8,1298,1298,1
+traffic model,TM dense,2,GW Dynamic,B4,1070,1070,1
+traffic model,TM dense,2,GW Dynamic,B2,824,824,1
+traffic model,TM dense,2,GW Dynamic,Euler d1,1938,1938,1
+traffic model,TM dense,2,GW Dynamic,Euler d2,2164,2164,1
+traffic model,TM dense,2,GW Dynamic,Euler d3,2488,2488,1
+traffic model,TM dense,2,GW Dynamic,Euler d4,3749,3749,1
+traffic model,TM dense,2,GW Static,BvN,8676,8676,1
+traffic model,TM dense,2,GW Static,B16,2464,2464,1
+traffic model,TM dense,2,GW Static,B8,1562,1562,1
+traffic model,TM dense,2,GW Static,B4,1081,1081,1
+traffic model,TM dense,2,GW Static,B2,824,824,1
+traffic model,TM dense,2,GW Static,Euler d1,8642,8642,1
+traffic model,TM dense,2,GW Static,Euler d2,8588,8588,1
+traffic model,TM dense,2,GW Static,Euler d3,8742,8742,1
+traffic model,TM dense,2,GW Static,Euler d4,8719,8719,1
+traffic model,TM dense,2,WWFA,BvN,6730,6730,1
+traffic model,TM dense,2,WWFA,B16,2557,2557,1
+traffic model,TM dense,2,WWFA,B8,1580,1580,1
+traffic model,TM dense,2,WWFA,B4,1082,1082,1
+traffic model,TM dense,2,WWFA,B2,824,824,1
+traffic model,TM dense,2,WWFA,Euler d1,9629,9629,1
+traffic model,TM dense,2,WWFA,Euler d2,10086,10086,1
+traffic model,TM dense,2,WWFA,Euler d3,10518,10518,1
+traffic model,TM dense,2,WWFA,Euler d4,11073,11073,1
+traffic model,Uniform (thesis),0,Hungarian,BvN,479,479,1
+traffic model,Uniform (thesis),0,Hungarian,B16,818,818,1
+traffic model,Uniform (thesis),0,Hungarian,B8,787,787,1
+traffic model,Uniform (thesis),0,Hungarian,B4,657,657,1
+traffic model,Uniform (thesis),0,Hungarian,B2,662,662,1
+traffic model,Uniform (thesis),0,Hungarian,Euler d1,506,506,1
+traffic model,Uniform (thesis),0,Hungarian,Euler d2,560,560,1
+traffic model,Uniform (thesis),0,Hungarian,Euler d3,661,661,1
+traffic model,Uniform (thesis),0,Hungarian,Euler d4,843,843,1
+traffic model,Uniform (thesis),0,GW Dynamic,BvN,1241,1241,1
+traffic model,Uniform (thesis),0,GW Dynamic,B16,1416,1416,1
+traffic model,Uniform (thesis),0,GW Dynamic,B8,1246,1246,1
+traffic model,Uniform (thesis),0,GW Dynamic,B4,911,911,1
+traffic model,Uniform (thesis),0,GW Dynamic,B2,662,662,1
+traffic model,Uniform (thesis),0,GW Dynamic,Euler d1,1444,1444,1
+traffic model,Uniform (thesis),0,GW Dynamic,Euler d2,1858,1858,1
+traffic model,Uniform (thesis),0,GW Dynamic,Euler d3,2457,2457,1
+traffic model,Uniform (thesis),0,GW Dynamic,Euler d4,3243,3243,1
+traffic model,Uniform (thesis),0,GW Static,BvN,7417,7417,1
+traffic model,Uniform (thesis),0,GW Static,B16,1795,1795,1
+traffic model,Uniform (thesis),0,GW Static,B8,1378,1378,1
+traffic model,Uniform (thesis),0,GW Static,B4,916,916,1
+traffic model,Uniform (thesis),0,GW Static,B2,662,662,1
+traffic model,Uniform (thesis),0,GW Static,Euler d1,7344,7344,1
+traffic model,Uniform (thesis),0,GW Static,Euler d2,7286,7286,1
+traffic model,Uniform (thesis),0,GW Static,Euler d3,7285,7285,1
+traffic model,Uniform (thesis),0,GW Static,Euler d4,7292,7292,1
+traffic model,Uniform (thesis),0,WWFA,BvN,8002,8002,1
+traffic model,Uniform (thesis),0,WWFA,B16,1832,1832,1
+traffic model,Uniform (thesis),0,WWFA,B8,1378,1378,1
+traffic model,Uniform (thesis),0,WWFA,B4,913,913,1
+traffic model,Uniform (thesis),0,WWFA,B2,662,662,1
+traffic model,Uniform (thesis),0,WWFA,Euler d1,8139,8139,1
+traffic model,Uniform (thesis),0,WWFA,Euler d2,8393,8393,1
+traffic model,Uniform (thesis),0,WWFA,Euler d3,8753,8753,1
+traffic model,Uniform (thesis),0,WWFA,Euler d4,9244,9244,1
+traffic model,Uniform (thesis),2,Hungarian,BvN,471,471,1
+traffic model,Uniform (thesis),2,Hungarian,B16,802,802,1
+traffic model,Uniform (thesis),2,Hungarian,B8,729,729,1
+traffic model,Uniform (thesis),2,Hungarian,B4,623,623,1
+traffic model,Uniform (thesis),2,Hungarian,B2,627,627,1
+traffic model,Uniform (thesis),2,Hungarian,Euler d1,506,506,1
+traffic model,Uniform (thesis),2,Hungarian,Euler d2,562,562,1
+traffic model,Uniform (thesis),2,Hungarian,Euler d3,659,659,1
+traffic model,Uniform (thesis),2,Hungarian,Euler d4,833,833,1
+traffic model,Uniform (thesis),2,GW Dynamic,BvN,1209,1209,1
+traffic model,Uniform (thesis),2,GW Dynamic,B16,1429,1429,1
+traffic model,Uniform (thesis),2,GW Dynamic,B8,1184,1184,1
+traffic model,Uniform (thesis),2,GW Dynamic,B4,866,866,1
+traffic model,Uniform (thesis),2,GW Dynamic,B2,627,627,1
+traffic model,Uniform (thesis),2,GW Dynamic,Euler d1,1502,1502,1
+traffic model,Uniform (thesis),2,GW Dynamic,Euler d2,1919,1919,1
+traffic model,Uniform (thesis),2,GW Dynamic,Euler d3,2615,2615,1
+traffic model,Uniform (thesis),2,GW Dynamic,Euler d4,3416,3416,1
+traffic model,Uniform (thesis),2,GW Static,BvN,7261,7261,1
+traffic model,Uniform (thesis),2,GW Static,B16,1731,1731,1
+traffic model,Uniform (thesis),2,GW Static,B8,1304,1304,1
+traffic model,Uniform (thesis),2,GW Static,B4,869,869,1
+traffic model,Uniform (thesis),2,GW Static,B2,627,627,1
+traffic model,Uniform (thesis),2,GW Static,Euler d1,7155,7155,1
+traffic model,Uniform (thesis),2,GW Static,Euler d2,7058,7058,1
+traffic model,Uniform (thesis),2,GW Static,Euler d3,7113,7113,1
+traffic model,Uniform (thesis),2,GW Static,Euler d4,7147,7147,1
+traffic model,Uniform (thesis),2,WWFA,BvN,7806,7806,1
+traffic model,Uniform (thesis),2,WWFA,B16,1755,1755,1
+traffic model,Uniform (thesis),2,WWFA,B8,1304,1304,1
+traffic model,Uniform (thesis),2,WWFA,B4,869,869,1
+traffic model,Uniform (thesis),2,WWFA,B2,627,627,1
+traffic model,Uniform (thesis),2,WWFA,Euler d1,7976,7976,1
+traffic model,Uniform (thesis),2,WWFA,Euler d2,8213,8213,1
+traffic model,Uniform (thesis),2,WWFA,Euler d3,8520,8520,1
+traffic model,Uniform (thesis),2,WWFA,Euler d4,9038,9038,1
+traffic model,Uniform (thesis),5,Hungarian,BvN,469,469,1
+traffic model,Uniform (thesis),5,Hungarian,B16,841,841,1
+traffic model,Uniform (thesis),5,Hungarian,B8,743,743,1
+traffic model,Uniform (thesis),5,Hungarian,B4,661,661,1
+traffic model,Uniform (thesis),5,Hungarian,B2,649,649,1
+traffic model,Uniform (thesis),5,Hungarian,Euler d1,501,501,1
+traffic model,Uniform (thesis),5,Hungarian,Euler d2,552,552,1
+traffic model,Uniform (thesis),5,Hungarian,Euler d3,659,659,1
+traffic model,Uniform (thesis),5,Hungarian,Euler d4,831,831,1
+traffic model,Uniform (thesis),5,GW Dynamic,BvN,1210,1210,1
+traffic model,Uniform (thesis),5,GW Dynamic,B16,1427,1427,1
+traffic model,Uniform (thesis),5,GW Dynamic,B8,1197,1197,1
+traffic model,Uniform (thesis),5,GW Dynamic,B4,908,908,1
+traffic model,Uniform (thesis),5,GW Dynamic,B2,649,649,1
+traffic model,Uniform (thesis),5,GW Dynamic,Euler d1,1480,1480,1
+traffic model,Uniform (thesis),5,GW Dynamic,Euler d2,1951,1951,1
+traffic model,Uniform (thesis),5,GW Dynamic,Euler d3,2577,2577,1
+traffic model,Uniform (thesis),5,GW Dynamic,Euler d4,3388,3388,1
+traffic model,Uniform (thesis),5,GW Static,BvN,7304,7304,1
+traffic model,Uniform (thesis),5,GW Static,B16,1771,1771,1
+traffic model,Uniform (thesis),5,GW Static,B8,1309,1309,1
+traffic model,Uniform (thesis),5,GW Static,B4,916,916,1
+traffic model,Uniform (thesis),5,GW Static,B2,649,649,1
+traffic model,Uniform (thesis),5,GW Static,Euler d1,7242,7242,1
+traffic model,Uniform (thesis),5,GW Static,Euler d2,7140,7140,1
+traffic model,Uniform (thesis),5,GW Static,Euler d3,7173,7173,1
+traffic model,Uniform (thesis),5,GW Static,Euler d4,7216,7216,1
+traffic model,Uniform (thesis),5,WWFA,BvN,7859,7859,1
+traffic model,Uniform (thesis),5,WWFA,B16,1819,1819,1
+traffic model,Uniform (thesis),5,WWFA,B8,1310,1310,1
+traffic model,Uniform (thesis),5,WWFA,B4,912,912,1
+traffic model,Uniform (thesis),5,WWFA,B2,649,649,1
+traffic model,Uniform (thesis),5,WWFA,Euler d1,8015,8015,1
+traffic model,Uniform (thesis),5,WWFA,Euler d2,8248,8248,1
+traffic model,Uniform (thesis),5,WWFA,Euler d3,8560,8560,1
+traffic model,Uniform (thesis),5,WWFA,Euler d4,9104,9104,1
+traffic model,Uniform (thesis),4,Hungarian,BvN,475,475,1
+traffic model,Uniform (thesis),4,Hungarian,B16,881,881,1
+traffic model,Uniform (thesis),4,Hungarian,B8,769,769,1
+traffic model,Uniform (thesis),4,Hungarian,B4,666,666,1
+traffic model,Uniform (thesis),4,Hungarian,B2,686,686,1
+traffic model,Uniform (thesis),4,Hungarian,Euler d1,514,514,1
+traffic model,Uniform (thesis),4,Hungarian,Euler d2,564,564,1
+traffic model,Uniform (thesis),4,Hungarian,Euler d3,672,672,1
+traffic model,Uniform (thesis),4,Hungarian,Euler d4,846,846,1
+traffic model,Uniform (thesis),4,GW Dynamic,BvN,1230,1230,1
+traffic model,Uniform (thesis),4,GW Dynamic,B16,1527,1527,1
+traffic model,Uniform (thesis),4,GW Dynamic,B8,1243,1243,1
+traffic model,Uniform (thesis),4,GW Dynamic,B4,934,934,1
+traffic model,Uniform (thesis),4,GW Dynamic,B2,686,686,1
+traffic model,Uniform (thesis),4,GW Dynamic,Euler d1,1480,1480,1
+traffic model,Uniform (thesis),4,GW Dynamic,Euler d2,1861,1861,1
+traffic model,Uniform (thesis),4,GW Dynamic,Euler d3,2454,2454,1
+traffic model,Uniform (thesis),4,GW Dynamic,Euler d4,3228,3228,1
+traffic model,Uniform (thesis),4,GW Static,BvN,7789,7789,1
+traffic model,Uniform (thesis),4,GW Static,B16,1889,1889,1
+traffic model,Uniform (thesis),4,GW Static,B8,1371,1371,1
+traffic model,Uniform (thesis),4,GW Static,B4,941,941,1
+traffic model,Uniform (thesis),4,GW Static,B2,686,686,1
+traffic model,Uniform (thesis),4,GW Static,Euler d1,7664,7664,1
+traffic model,Uniform (thesis),4,GW Static,Euler d2,7596,7596,1
+traffic model,Uniform (thesis),4,GW Static,Euler d3,7627,7627,1
+traffic model,Uniform (thesis),4,GW Static,Euler d4,7683,7683,1
+traffic model,Uniform (thesis),4,WWFA,BvN,8349,8349,1
+traffic model,Uniform (thesis),4,WWFA,B16,1942,1942,1
+traffic model,Uniform (thesis),4,WWFA,B8,1379,1379,1
+traffic model,Uniform (thesis),4,WWFA,B4,939,939,1
+traffic model,Uniform (thesis),4,WWFA,B2,686,686,1
+traffic model,Uniform (thesis),4,WWFA,Euler d1,8525,8525,1
+traffic model,Uniform (thesis),4,WWFA,Euler d2,8764,8764,1
+traffic model,Uniform (thesis),4,WWFA,Euler d3,9140,9140,1
+traffic model,Uniform (thesis),4,WWFA,Euler d4,9679,9679,1
+traffic model,Uniform (thesis),1,Hungarian,BvN,488,488,1
+traffic model,Uniform (thesis),1,Hungarian,B16,876,876,1
+traffic model,Uniform (thesis),1,Hungarian,B8,775,775,1
+traffic model,Uniform (thesis),1,Hungarian,B4,678,674,2
+traffic model,Uniform (thesis),1,Hungarian,B2,677,677,1
+traffic model,Uniform (thesis),1,Hungarian,Euler d1,518,518,1
+traffic model,Uniform (thesis),1,Hungarian,Euler d2,573,573,1
+traffic model,Uniform (thesis),1,Hungarian,Euler d3,679,679,1
+traffic model,Uniform (thesis),1,Hungarian,Euler d4,855,855,1
+traffic model,Uniform (thesis),1,GW Dynamic,BvN,1196,1196,1
+traffic model,Uniform (thesis),1,GW Dynamic,B16,1533,1533,1
+traffic model,Uniform (thesis),1,GW Dynamic,B8,1264,1264,1
+traffic model,Uniform (thesis),1,GW Dynamic,B4,941,941,1
+traffic model,Uniform (thesis),1,GW Dynamic,B2,677,677,1
+traffic model,Uniform (thesis),1,GW Dynamic,Euler d1,1430,1430,1
+traffic model,Uniform (thesis),1,GW Dynamic,Euler d2,1763,1763,1
+traffic model,Uniform (thesis),1,GW Dynamic,Euler d3,2322,2322,1
+traffic model,Uniform (thesis),1,GW Dynamic,Euler d4,3096,3096,1
+traffic model,Uniform (thesis),1,GW Static,BvN,7985,7985,1
+traffic model,Uniform (thesis),1,GW Static,B16,1891,1891,1
+traffic model,Uniform (thesis),1,GW Static,B8,1407,1407,1
+traffic model,Uniform (thesis),1,GW Static,B4,950,950,1
+traffic model,Uniform (thesis),1,GW Static,B2,677,677,1
+traffic model,Uniform (thesis),1,GW Static,Euler d1,7910,7910,1
+traffic model,Uniform (thesis),1,GW Static,Euler d2,7791,7791,1
+traffic model,Uniform (thesis),1,GW Static,Euler d3,7779,7779,1
+traffic model,Uniform (thesis),1,GW Static,Euler d4,7882,7882,1
+traffic model,Uniform (thesis),1,WWFA,BvN,8451,8451,1
+traffic model,Uniform (thesis),1,WWFA,B16,1930,1930,1
+traffic model,Uniform (thesis),1,WWFA,B8,1416,1416,1
+traffic model,Uniform (thesis),1,WWFA,B4,947,947,1
+traffic model,Uniform (thesis),1,WWFA,B2,677,677,1
+traffic model,Uniform (thesis),1,WWFA,Euler d1,8659,8659,1
+traffic model,Uniform (thesis),1,WWFA,Euler d2,8919,8919,1
+traffic model,Uniform (thesis),1,WWFA,Euler d3,9282,9282,1
+traffic model,Uniform (thesis),1,WWFA,Euler d4,9862,9862,1
+traffic model,Uniform (thesis),3,Hungarian,BvN,488,488,1
+traffic model,Uniform (thesis),3,Hungarian,B16,827,827,1
+traffic model,Uniform (thesis),3,Hungarian,B8,749,749,1
+traffic model,Uniform (thesis),3,Hungarian,B4,663,663,1
+traffic model,Uniform (thesis),3,Hungarian,B2,669,669,1
+traffic model,Uniform (thesis),3,Hungarian,Euler d1,516,516,1
+traffic model,Uniform (thesis),3,Hungarian,Euler d2,566,566,1
+traffic model,Uniform (thesis),3,Hungarian,Euler d3,671,671,1
+traffic model,Uniform (thesis),3,Hungarian,Euler d4,847,847,1
+traffic model,Uniform (thesis),3,GW Dynamic,BvN,1221,1221,1
+traffic model,Uniform (thesis),3,GW Dynamic,B16,1433,1433,1
+traffic model,Uniform (thesis),3,GW Dynamic,B8,1241,1241,1
+traffic model,Uniform (thesis),3,GW Dynamic,B4,928,928,1
+traffic model,Uniform (thesis),3,GW Dynamic,B2,669,669,1
+traffic model,Uniform (thesis),3,GW Dynamic,Euler d1,1432,1432,1
+traffic model,Uniform (thesis),3,GW Dynamic,Euler d2,1781,1781,1
+traffic model,Uniform (thesis),3,GW Dynamic,Euler d3,2255,2255,1
+traffic model,Uniform (thesis),3,GW Dynamic,Euler d4,3019,3019,1
+traffic model,Uniform (thesis),3,GW Static,BvN,7771,7771,1
+traffic model,Uniform (thesis),3,GW Static,B16,1842,1842,1
+traffic model,Uniform (thesis),3,GW Static,B8,1374,1374,1
+traffic model,Uniform (thesis),3,GW Static,B4,933,933,1
+traffic model,Uniform (thesis),3,GW Static,B2,669,669,1
+traffic model,Uniform (thesis),3,GW Static,Euler d1,7614,7614,1
+traffic model,Uniform (thesis),3,GW Static,Euler d2,7569,7569,1
+traffic model,Uniform (thesis),3,GW Static,Euler d3,7598,7598,1
+traffic model,Uniform (thesis),3,GW Static,Euler d4,7631,7631,1
+traffic model,Uniform (thesis),3,WWFA,BvN,8265,8265,1
+traffic model,Uniform (thesis),3,WWFA,B16,1869,1869,1
+traffic model,Uniform (thesis),3,WWFA,B8,1379,1379,1
+traffic model,Uniform (thesis),3,WWFA,B4,933,933,1
+traffic model,Uniform (thesis),3,WWFA,B2,669,669,1
+traffic model,Uniform (thesis),3,WWFA,Euler d1,8454,8454,1
+traffic model,Uniform (thesis),3,WWFA,Euler d2,8684,8684,1
+traffic model,Uniform (thesis),3,WWFA,Euler d3,9088,9088,1
+traffic model,Uniform (thesis),3,WWFA,Euler d4,9635,9635,1
+traffic model,TM dense,6,Hungarian,BvN,418,418,1
+traffic model,TM dense,6,Hungarian,B16,852,852,1
+traffic model,TM dense,6,Hungarian,B8,745,745,1
+traffic model,TM dense,6,Hungarian,B4,762,762,1
+traffic model,TM dense,6,Hungarian,B2,822,822,1
+traffic model,TM dense,6,Hungarian,Euler d1,460,460,1
+traffic model,TM dense,6,Hungarian,Euler d2,536,536,1
+traffic model,TM dense,6,Hungarian,Euler d3,691,691,1
+traffic model,TM dense,6,Hungarian,Euler d4,939,939,1
+traffic model,TM dense,6,GW Dynamic,BvN,1689,1689,1
+traffic model,TM dense,6,GW Dynamic,B16,1780,1780,1
+traffic model,TM dense,6,GW Dynamic,B8,1316,1316,1
+traffic model,TM dense,6,GW Dynamic,B4,1059,1059,1
+traffic model,TM dense,6,GW Dynamic,B2,823,823,1
+traffic model,TM dense,6,GW Dynamic,Euler d1,1949,1949,1
+traffic model,TM dense,6,GW Dynamic,Euler d2,2128,2128,1
+traffic model,TM dense,6,GW Dynamic,Euler d3,2506,2506,1
+traffic model,TM dense,6,GW Dynamic,Euler d4,3565,3565,1
+traffic model,TM dense,6,GW Static,BvN,8657,8657,1
+traffic model,TM dense,6,GW Static,B16,2483,2483,1
+traffic model,TM dense,6,GW Static,B8,1555,1555,1
+traffic model,TM dense,6,GW Static,B4,1065,1065,1
+traffic model,TM dense,6,GW Static,B2,822,822,1
+traffic model,TM dense,6,GW Static,Euler d1,8630,8630,1
+traffic model,TM dense,6,GW Static,Euler d2,8587,8587,1
+traffic model,TM dense,6,GW Static,Euler d3,8793,8793,1
+traffic model,TM dense,6,GW Static,Euler d4,8774,8774,1
+traffic model,TM dense,6,WWFA,BvN,6931,6931,1
+traffic model,TM dense,6,WWFA,B16,2540,2540,1
+traffic model,TM dense,6,WWFA,B8,1584,1584,1
+traffic model,TM dense,6,WWFA,B4,1068,1068,1
+traffic model,TM dense,6,WWFA,B2,823,823,1
+traffic model,TM dense,6,WWFA,Euler d1,9621,9621,1
+traffic model,TM dense,6,WWFA,Euler d2,10079,10079,1
+traffic model,TM dense,6,WWFA,Euler d3,10528,10528,1
+traffic model,TM dense,6,WWFA,Euler d4,11076,11076,1
+traffic model,TM dense,8,Hungarian,BvN,407,407,1
+traffic model,TM dense,8,Hungarian,B16,919,919,1
+traffic model,TM dense,8,Hungarian,B8,725,725,1
+traffic model,TM dense,8,Hungarian,B4,772,772,1
+traffic model,TM dense,8,Hungarian,B2,836,836,1
+traffic model,TM dense,8,Hungarian,Euler d1,448,448,1
+traffic model,TM dense,8,Hungarian,Euler d2,536,536,1
+traffic model,TM dense,8,Hungarian,Euler d3,673,673,1
+traffic model,TM dense,8,Hungarian,Euler d4,931,931,1
+traffic model,TM dense,8,GW Dynamic,BvN,1632,1632,1
+traffic model,TM dense,8,GW Dynamic,B16,1850,1850,1
+traffic model,TM dense,8,GW Dynamic,B8,1283,1283,1
+traffic model,TM dense,8,GW Dynamic,B4,1064,1064,1
+traffic model,TM dense,8,GW Dynamic,B2,836,836,1
+traffic model,TM dense,8,GW Dynamic,Euler d1,1932,1932,1
+traffic model,TM dense,8,GW Dynamic,Euler d2,2168,2168,1
+traffic model,TM dense,8,GW Dynamic,Euler d3,2476,2476,1
+traffic model,TM dense,8,GW Dynamic,Euler d4,3700,3700,1
+traffic model,TM dense,8,GW Static,BvN,8644,8644,1
+traffic model,TM dense,8,GW Static,B16,2530,2530,1
+traffic model,TM dense,8,GW Static,B8,1552,1552,1
+traffic model,TM dense,8,GW Static,B4,1069,1069,1
+traffic model,TM dense,8,GW Static,B2,836,836,1
+traffic model,TM dense,8,GW Static,Euler d1,8671,8671,1
+traffic model,TM dense,8,GW Static,Euler d2,8550,8550,1
+traffic model,TM dense,8,GW Static,Euler d3,8755,8755,1
+traffic model,TM dense,8,GW Static,Euler d4,8726,8726,1
+traffic model,TM dense,8,WWFA,BvN,7850,7850,1
+traffic model,TM dense,8,WWFA,B16,2578,2578,1
+traffic model,TM dense,8,WWFA,B8,1575,1575,1
+traffic model,TM dense,8,WWFA,B4,1073,1073,1
+traffic model,TM dense,8,WWFA,B2,836,836,1
+traffic model,TM dense,8,WWFA,Euler d1,9601,9601,1
+traffic model,TM dense,8,WWFA,Euler d2,10051,10051,1
+traffic model,TM dense,8,WWFA,Euler d3,10514,10514,1
+traffic model,TM dense,8,WWFA,Euler d4,11090,11090,1
+traffic model,TM dense,9,Hungarian,BvN,414,414,1
+traffic model,TM dense,9,Hungarian,B16,926,926,1
+traffic model,TM dense,9,Hungarian,B8,748,748,1
+traffic model,TM dense,9,Hungarian,B4,782,782,1
+traffic model,TM dense,9,Hungarian,B2,832,832,1
+traffic model,TM dense,9,Hungarian,Euler d1,447,447,1
+traffic model,TM dense,9,Hungarian,Euler d2,534,534,1
+traffic model,TM dense,9,Hungarian,Euler d3,683,683,1
+traffic model,TM dense,9,Hungarian,Euler d4,939,939,1
+traffic model,TM dense,9,GW Dynamic,BvN,1646,1646,1
+traffic model,TM dense,9,GW Dynamic,B16,1835,1835,1
+traffic model,TM dense,9,GW Dynamic,B8,1328,1328,1
+traffic model,TM dense,9,GW Dynamic,B4,1082,1082,1
+traffic model,TM dense,9,GW Dynamic,B2,832,832,1
+traffic model,TM dense,9,GW Dynamic,Euler d1,1958,1958,1
+traffic model,TM dense,9,GW Dynamic,Euler d2,2146,2146,1
+traffic model,TM dense,9,GW Dynamic,Euler d3,2562,2562,1
+traffic model,TM dense,9,GW Dynamic,Euler d4,3674,3674,1
+traffic model,TM dense,9,GW Static,BvN,8622,8622,1
+traffic model,TM dense,9,GW Static,B16,2540,2540,1
+traffic model,TM dense,9,GW Static,B8,1572,1572,1
+traffic model,TM dense,9,GW Static,B4,1093,1093,1
+traffic model,TM dense,9,GW Static,B2,832,832,1
+traffic model,TM dense,9,GW Static,Euler d1,8659,8659,1
+traffic model,TM dense,9,GW Static,Euler d2,8553,8553,1
+traffic model,TM dense,9,GW Static,Euler d3,8767,8767,1
+traffic model,TM dense,9,GW Static,Euler d4,8720,8720,1
+traffic model,TM dense,9,WWFA,BvN,7570,7570,1
+traffic model,TM dense,9,WWFA,B16,2609,2609,1
+traffic model,TM dense,9,WWFA,B8,1609,1609,1
+traffic model,TM dense,9,WWFA,B4,1092,1092,1
+traffic model,TM dense,9,WWFA,B2,832,832,1
+traffic model,TM dense,9,WWFA,Euler d1,9664,9664,1
+traffic model,TM dense,9,WWFA,Euler d2,10081,10081,1
+traffic model,TM dense,9,WWFA,Euler d3,10464,10464,1
+traffic model,TM dense,9,WWFA,Euler d4,11065,11065,1
+traffic model,TM dense,7,Hungarian,BvN,401,401,1
+traffic model,TM dense,7,Hungarian,B16,920,920,1
+traffic model,TM dense,7,Hungarian,B8,735,735,1
+traffic model,TM dense,7,Hungarian,B4,771,771,1
+traffic model,TM dense,7,Hungarian,B2,816,816,1
+traffic model,TM dense,7,Hungarian,Euler d1,453,453,1
+traffic model,TM dense,7,Hungarian,Euler d2,541,541,1
+traffic model,TM dense,7,Hungarian,Euler d3,676,676,1
+traffic model,TM dense,7,Hungarian,Euler d4,935,935,1
+traffic model,TM dense,7,GW Dynamic,BvN,1671,1671,1
+traffic model,TM dense,7,GW Dynamic,B16,1802,1802,1
+traffic model,TM dense,7,GW Dynamic,B8,1317,1317,1
+traffic model,TM dense,7,GW Dynamic,B4,1074,1074,1
+traffic model,TM dense,7,GW Dynamic,B2,816,816,1
+traffic model,TM dense,7,GW Dynamic,Euler d1,1943,1943,1
+traffic model,TM dense,7,GW Dynamic,Euler d2,2147,2147,1
+traffic model,TM dense,7,GW Dynamic,Euler d3,2458,2458,1
+traffic model,TM dense,7,GW Dynamic,Euler d4,3620,3620,1
+traffic model,TM dense,7,GW Static,BvN,8635,8635,1
+traffic model,TM dense,7,GW Static,B16,2531,2531,1
+traffic model,TM dense,7,GW Static,B8,1548,1548,1
+traffic model,TM dense,7,GW Static,B4,1084,1084,1
+traffic model,TM dense,7,GW Static,B2,816,816,1
+traffic model,TM dense,7,GW Static,Euler d1,8625,8625,1
+traffic model,TM dense,7,GW Static,Euler d2,8558,8558,1
+traffic model,TM dense,7,GW Static,Euler d3,8737,8737,1
+traffic model,TM dense,7,GW Static,Euler d4,8731,8731,1
+traffic model,TM dense,7,WWFA,BvN,7674,7674,1
+traffic model,TM dense,7,WWFA,B16,2587,2587,1
+traffic model,TM dense,7,WWFA,B8,1582,1582,1
+traffic model,TM dense,7,WWFA,B4,1084,1084,1
+traffic model,TM dense,7,WWFA,B2,816,816,1
+traffic model,TM dense,7,WWFA,Euler d1,9611,9611,1
+traffic model,TM dense,7,WWFA,Euler d2,10080,10080,1
+traffic model,TM dense,7,WWFA,Euler d3,10495,10495,1
+traffic model,TM dense,7,WWFA,Euler d4,11092,11092,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,Hungarian,BvN,1361,1361,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,Hungarian,B16,1396,1396,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,Hungarian,B8,1057,1057,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,Hungarian,B4,831,831,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,Hungarian,B2,679,679,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Dynamic,BvN,1540,1540,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Dynamic,B16,1562,1562,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Dynamic,B8,1189,1189,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Dynamic,B4,902,902,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Dynamic,B2,676,676,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Static,BvN,2253,2253,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Static,B16,2155,2155,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Static,B8,1156,1156,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Static,B4,893,893,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,GW Static,B2,649,649,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,WWFA,BvN,2302,2302,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,WWFA,B16,2169,2169,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,WWFA,B8,1156,1156,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,WWFA,B4,911,911,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 0,WWFA,B2,636,636,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,Hungarian,BvN,1382,1382,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,Hungarian,B16,1448,1448,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,Hungarian,B8,1064,1064,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,Hungarian,B4,820,820,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,Hungarian,B2,684,684,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Dynamic,BvN,1529,1529,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Dynamic,B16,1601,1601,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Dynamic,B8,1188,1188,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Dynamic,B4,895,895,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Dynamic,B2,670,670,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Static,BvN,2253,2253,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Static,B16,2173,2173,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Static,B8,1153,1153,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Static,B4,894,894,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,GW Static,B2,647,647,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,WWFA,BvN,2295,2295,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,WWFA,B16,2173,2173,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,WWFA,B8,1158,1158,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,WWFA,B4,902,902,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 1,WWFA,B2,629,629,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,Hungarian,BvN,1356,1356,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,Hungarian,B16,1453,1453,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,Hungarian,B8,1054,1054,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,Hungarian,B4,831,831,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,Hungarian,B2,667,667,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Dynamic,BvN,1542,1542,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Dynamic,B16,1610,1610,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Dynamic,B8,1187,1187,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Dynamic,B4,898,898,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Dynamic,B2,655,655,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Static,BvN,2253,2253,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Static,B16,2178,2178,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Static,B8,1158,1158,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Static,B4,905,905,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,GW Static,B2,658,658,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,WWFA,BvN,2288,2288,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,WWFA,B16,2175,2175,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,WWFA,B8,1159,1159,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,WWFA,B4,909,909,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L1 / 2,WWFA,B2,640,640,1
+traffic model,Uniform (thesis),6,Hungarian,BvN,476,476,1
+traffic model,Uniform (thesis),6,Hungarian,B16,832,832,1
+traffic model,Uniform (thesis),6,Hungarian,B8,785,785,1
+traffic model,Uniform (thesis),6,Hungarian,B4,646,646,1
+traffic model,Uniform (thesis),6,Hungarian,B2,650,650,1
+traffic model,Uniform (thesis),6,Hungarian,Euler d1,509,509,1
+traffic model,Uniform (thesis),6,Hungarian,Euler d2,559,559,1
+traffic model,Uniform (thesis),6,Hungarian,Euler d3,667,667,1
+traffic model,Uniform (thesis),6,Hungarian,Euler d4,842,842,1
+traffic model,Uniform (thesis),6,GW Dynamic,BvN,1209,1209,1
+traffic model,Uniform (thesis),6,GW Dynamic,B16,1439,1439,1
+traffic model,Uniform (thesis),6,GW Dynamic,B8,1222,1222,1
+traffic model,Uniform (thesis),6,GW Dynamic,B4,902,902,1
+traffic model,Uniform (thesis),6,GW Dynamic,B2,650,650,1
+traffic model,Uniform (thesis),6,GW Dynamic,Euler d1,1501,1501,1
+traffic model,Uniform (thesis),6,GW Dynamic,Euler d2,1892,1892,1
+traffic model,Uniform (thesis),6,GW Dynamic,Euler d3,2473,2473,1
+traffic model,Uniform (thesis),6,GW Dynamic,Euler d4,3353,3353,1
+traffic model,Uniform (thesis),6,GW Static,BvN,7644,7644,1
+traffic model,Uniform (thesis),6,GW Static,B16,1781,1781,1
+traffic model,Uniform (thesis),6,GW Static,B8,1357,1357,1
+traffic model,Uniform (thesis),6,GW Static,B4,906,906,1
+traffic model,Uniform (thesis),6,GW Static,B2,650,650,1
+traffic model,Uniform (thesis),6,GW Static,Euler d1,7538,7538,1
+traffic model,Uniform (thesis),6,GW Static,Euler d2,7452,7452,1
+traffic model,Uniform (thesis),6,GW Static,Euler d3,7473,7473,1
+traffic model,Uniform (thesis),6,GW Static,Euler d4,7535,7535,1
+traffic model,Uniform (thesis),6,WWFA,BvN,8223,8223,1
+traffic model,Uniform (thesis),6,WWFA,B16,1804,1804,1
+traffic model,Uniform (thesis),6,WWFA,B8,1362,1362,1
+traffic model,Uniform (thesis),6,WWFA,B4,901,901,1
+traffic model,Uniform (thesis),6,WWFA,B2,650,650,1
+traffic model,Uniform (thesis),6,WWFA,Euler d1,8366,8366,1
+traffic model,Uniform (thesis),6,WWFA,Euler d2,8612,8612,1
+traffic model,Uniform (thesis),6,WWFA,Euler d3,8957,8957,1
+traffic model,Uniform (thesis),6,WWFA,Euler d4,9519,9519,1
+traffic model,Uniform (thesis),7,Hungarian,BvN,480,480,1
+traffic model,Uniform (thesis),7,Hungarian,B16,876,876,1
+traffic model,Uniform (thesis),7,Hungarian,B8,768,768,1
+traffic model,Uniform (thesis),7,Hungarian,B4,676,676,1
+traffic model,Uniform (thesis),7,Hungarian,B2,652,652,1
+traffic model,Uniform (thesis),7,Hungarian,Euler d1,510,510,1
+traffic model,Uniform (thesis),7,Hungarian,Euler d2,561,561,1
+traffic model,Uniform (thesis),7,Hungarian,Euler d3,670,670,1
+traffic model,Uniform (thesis),7,Hungarian,Euler d4,853,853,1
+traffic model,Uniform (thesis),7,GW Dynamic,BvN,1199,1199,1
+traffic model,Uniform (thesis),7,GW Dynamic,B16,1495,1495,1
+traffic model,Uniform (thesis),7,GW Dynamic,B8,1243,1243,1
+traffic model,Uniform (thesis),7,GW Dynamic,B4,927,927,1
+traffic model,Uniform (thesis),7,GW Dynamic,B2,652,652,1
+traffic model,Uniform (thesis),7,GW Dynamic,Euler d1,1445,1445,1
+traffic model,Uniform (thesis),7,GW Dynamic,Euler d2,1827,1827,1
+traffic model,Uniform (thesis),7,GW Dynamic,Euler d3,2357,2357,1
+traffic model,Uniform (thesis),7,GW Dynamic,Euler d4,3210,3210,1
+traffic model,Uniform (thesis),7,GW Static,BvN,7761,7761,1
+traffic model,Uniform (thesis),7,GW Static,B16,1809,1809,1
+traffic model,Uniform (thesis),7,GW Static,B8,1376,1376,1
+traffic model,Uniform (thesis),7,GW Static,B4,920,920,1
+traffic model,Uniform (thesis),7,GW Static,B2,652,652,1
+traffic model,Uniform (thesis),7,GW Static,Euler d1,7657,7657,1
+traffic model,Uniform (thesis),7,GW Static,Euler d2,7552,7552,1
+traffic model,Uniform (thesis),7,GW Static,Euler d3,7551,7551,1
+traffic model,Uniform (thesis),7,GW Static,Euler d4,7624,7624,1
+traffic model,Uniform (thesis),7,WWFA,BvN,8267,8267,1
+traffic model,Uniform (thesis),7,WWFA,B16,1839,1839,1
+traffic model,Uniform (thesis),7,WWFA,B8,1382,1382,1
+traffic model,Uniform (thesis),7,WWFA,B4,920,920,1
+traffic model,Uniform (thesis),7,WWFA,B2,652,652,1
+traffic model,Uniform (thesis),7,WWFA,Euler d1,8442,8442,1
+traffic model,Uniform (thesis),7,WWFA,Euler d2,8708,8708,1
+traffic model,Uniform (thesis),7,WWFA,Euler d3,9047,9047,1
+traffic model,Uniform (thesis),7,WWFA,Euler d4,9636,9636,1
+traffic model,Uniform (thesis),8,Hungarian,BvN,481,481,1
+traffic model,Uniform (thesis),8,Hungarian,B16,834,834,1
+traffic model,Uniform (thesis),8,Hungarian,B8,773,773,1
+traffic model,Uniform (thesis),8,Hungarian,B4,662,662,1
+traffic model,Uniform (thesis),8,Hungarian,B2,654,654,1
+traffic model,Uniform (thesis),8,Hungarian,Euler d1,511,511,1
+traffic model,Uniform (thesis),8,Hungarian,Euler d2,564,564,1
+traffic model,Uniform (thesis),8,Hungarian,Euler d3,667,667,1
+traffic model,Uniform (thesis),8,Hungarian,Euler d4,838,838,1
+traffic model,Uniform (thesis),8,GW Dynamic,BvN,1205,1205,1
+traffic model,Uniform (thesis),8,GW Dynamic,B16,1423,1423,1
+traffic model,Uniform (thesis),8,GW Dynamic,B8,1220,1220,1
+traffic model,Uniform (thesis),8,GW Dynamic,B4,901,901,1
+traffic model,Uniform (thesis),8,GW Dynamic,B2,654,654,1
+traffic model,Uniform (thesis),8,GW Dynamic,Euler d1,1433,1433,1
+traffic model,Uniform (thesis),8,GW Dynamic,Euler d2,1803,1803,1
+traffic model,Uniform (thesis),8,GW Dynamic,Euler d3,2372,2372,1
+traffic model,Uniform (thesis),8,GW Dynamic,Euler d4,3127,3127,1
+traffic model,Uniform (thesis),8,GW Static,BvN,7496,7496,1
+traffic model,Uniform (thesis),8,GW Static,B16,1790,1790,1
+traffic model,Uniform (thesis),8,GW Static,B8,1334,1334,1
+traffic model,Uniform (thesis),8,GW Static,B4,904,904,1
+traffic model,Uniform (thesis),8,GW Static,B2,654,654,1
+traffic model,Uniform (thesis),8,GW Static,Euler d1,7398,7398,1
+traffic model,Uniform (thesis),8,GW Static,Euler d2,7306,7306,1
+traffic model,Uniform (thesis),8,GW Static,Euler d3,7359,7359,1
+traffic model,Uniform (thesis),8,GW Static,Euler d4,7427,7427,1
+traffic model,Uniform (thesis),8,WWFA,BvN,7992,7992,1
+traffic model,Uniform (thesis),8,WWFA,B16,1809,1809,1
+traffic model,Uniform (thesis),8,WWFA,B8,1326,1326,1
+traffic model,Uniform (thesis),8,WWFA,B4,904,904,1
+traffic model,Uniform (thesis),8,WWFA,B2,654,654,1
+traffic model,Uniform (thesis),8,WWFA,Euler d1,8193,8193,1
+traffic model,Uniform (thesis),8,WWFA,Euler d2,8432,8432,1
+traffic model,Uniform (thesis),8,WWFA,Euler d3,8809,8809,1
+traffic model,Uniform (thesis),8,WWFA,Euler d4,9350,9350,1
+traffic model,Uniform (thesis),9,Hungarian,BvN,487,487,1
+traffic model,Uniform (thesis),9,Hungarian,B16,855,855,1
+traffic model,Uniform (thesis),9,Hungarian,B8,749,749,1
+traffic model,Uniform (thesis),9,Hungarian,B4,655,655,1
+traffic model,Uniform (thesis),9,Hungarian,B2,668,668,1
+traffic model,Uniform (thesis),9,Hungarian,Euler d1,519,519,1
+traffic model,Uniform (thesis),9,Hungarian,Euler d2,567,567,1
+traffic model,Uniform (thesis),9,Hungarian,Euler d3,669,669,1
+traffic model,Uniform (thesis),9,Hungarian,Euler d4,839,839,1
+traffic model,Uniform (thesis),9,GW Dynamic,BvN,1207,1207,1
+traffic model,Uniform (thesis),9,GW Dynamic,B16,1454,1454,1
+traffic model,Uniform (thesis),9,GW Dynamic,B8,1242,1242,1
+traffic model,Uniform (thesis),9,GW Dynamic,B4,915,915,1
+traffic model,Uniform (thesis),9,GW Dynamic,B2,668,668,1
+traffic model,Uniform (thesis),9,GW Dynamic,Euler d1,1450,1450,1
+traffic model,Uniform (thesis),9,GW Dynamic,Euler d2,1878,1878,1
+traffic model,Uniform (thesis),9,GW Dynamic,Euler d3,2466,2466,1
+traffic model,Uniform (thesis),9,GW Dynamic,Euler d4,3282,3282,1
+traffic model,Uniform (thesis),9,GW Static,BvN,7564,7564,1
+traffic model,Uniform (thesis),9,GW Static,B16,1827,1827,1
+traffic model,Uniform (thesis),9,GW Static,B8,1381,1381,1
+traffic model,Uniform (thesis),9,GW Static,B4,920,920,1
+traffic model,Uniform (thesis),9,GW Static,B2,668,668,1
+traffic model,Uniform (thesis),9,GW Static,Euler d1,7432,7432,1
+traffic model,Uniform (thesis),9,GW Static,Euler d2,7390,7390,1
+traffic model,Uniform (thesis),9,GW Static,Euler d3,7332,7332,1
+traffic model,Uniform (thesis),9,GW Static,Euler d4,7453,7453,1
+traffic model,Uniform (thesis),9,WWFA,BvN,8052,8052,1
+traffic model,Uniform (thesis),9,WWFA,B16,1861,1861,1
+traffic model,Uniform (thesis),9,WWFA,B8,1386,1386,1
+traffic model,Uniform (thesis),9,WWFA,B4,919,919,1
+traffic model,Uniform (thesis),9,WWFA,B2,668,668,1
+traffic model,Uniform (thesis),9,WWFA,Euler d1,8232,8232,1
+traffic model,Uniform (thesis),9,WWFA,Euler d2,8484,8484,1
+traffic model,Uniform (thesis),9,WWFA,Euler d3,8825,8825,1
+traffic model,Uniform (thesis),9,WWFA,Euler d4,9357,9357,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,Hungarian,BvN,1584,1584,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,Hungarian,B16,1651,1651,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,Hungarian,B8,1214,1214,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,Hungarian,B4,876,876,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,Hungarian,B2,691,691,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Dynamic,BvN,1615,1615,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Dynamic,B16,1716,1716,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Dynamic,B8,1276,1276,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Dynamic,B4,887,887,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Dynamic,B2,669,669,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Static,BvN,2260,2260,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Static,B16,2066,2066,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Static,B8,1228,1228,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Static,B4,874,874,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,GW Static,B2,670,670,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,WWFA,BvN,2318,2318,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,WWFA,B16,2061,2061,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,WWFA,B8,1238,1238,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,WWFA,B4,874,874,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 2,WWFA,B2,641,641,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,Hungarian,BvN,1576,1576,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,Hungarian,B16,1619,1619,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,Hungarian,B8,1188,1188,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,Hungarian,B4,852,852,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,Hungarian,B2,680,680,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Dynamic,BvN,1623,1623,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Dynamic,B16,1699,1699,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Dynamic,B8,1242,1242,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Dynamic,B4,897,897,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Dynamic,B2,666,666,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Static,BvN,2261,2261,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Static,B16,2053,2053,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Static,B8,1205,1205,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Static,B4,880,880,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,GW Static,B2,677,677,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,WWFA,BvN,2322,2322,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,WWFA,B16,2057,2057,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,WWFA,B8,1218,1218,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,WWFA,B4,885,885,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 0,WWFA,B2,654,654,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,Hungarian,BvN,1574,1574,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,Hungarian,B16,1609,1609,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,Hungarian,B8,1196,1196,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,Hungarian,B4,848,848,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,Hungarian,B2,680,680,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Dynamic,BvN,1631,1631,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Dynamic,B16,1694,1694,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Dynamic,B8,1244,1244,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Dynamic,B4,890,890,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Dynamic,B2,663,663,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Static,BvN,2254,2254,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Static,B16,2030,2030,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Static,B8,1212,1212,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Static,B4,874,874,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,GW Static,B2,666,666,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,WWFA,BvN,2309,2309,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,WWFA,B16,2031,2031,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,WWFA,B8,1218,1218,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,WWFA,B4,882,882,1
+MoE n=256,MoE mmlu,Mixtral-8x22B / mmlu / L5 / 1,WWFA,B2,646,646,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,Hungarian,BvN,1960,1960,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,Hungarian,B16,1852,1852,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,Hungarian,B8,1014,1014,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,Hungarian,B4,820,820,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,Hungarian,B2,710,710,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Dynamic,BvN,2361,2361,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Dynamic,B16,2069,2069,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Dynamic,B8,1223,1223,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Dynamic,B4,950,950,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Dynamic,B2,707,707,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Static,BvN,2515,2515,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Static,B16,2251,2251,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Static,B8,1219,1219,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Static,B4,943,943,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,GW Static,B2,687,687,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,WWFA,BvN,2723,2723,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,WWFA,B16,2249,2249,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,WWFA,B8,1221,1221,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,WWFA,B4,944,944,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 0,WWFA,B2,679,679,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,Hungarian,BvN,1858,1858,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,Hungarian,B16,1824,1824,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,Hungarian,B8,926,926,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,Hungarian,B4,806,806,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,Hungarian,B2,697,697,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Dynamic,BvN,2284,2284,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Dynamic,B16,2132,2132,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Dynamic,B8,1233,1233,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Dynamic,B4,946,946,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Dynamic,B2,695,695,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Static,BvN,2503,2503,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Static,B16,2310,2310,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Static,B8,1246,1246,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Static,B4,951,951,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,GW Static,B2,681,681,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,WWFA,BvN,2620,2620,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,WWFA,B16,2315,2315,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,WWFA,B8,1255,1255,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,WWFA,B4,954,954,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 0,WWFA,B2,681,681,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,Hungarian,BvN,1870,1870,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,Hungarian,B16,1784,1784,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,Hungarian,B8,1001,1001,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,Hungarian,B4,829,829,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,Hungarian,B2,717,717,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Dynamic,BvN,2310,2310,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Dynamic,B16,1977,1977,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Dynamic,B8,1226,1226,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Dynamic,B4,950,950,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Dynamic,B2,713,713,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Static,BvN,2505,2505,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Static,B16,2230,2230,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Static,B8,1225,1225,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Static,B4,951,951,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,GW Static,B2,693,693,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,WWFA,BvN,2735,2735,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,WWFA,B16,2229,2229,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,WWFA,B8,1230,1230,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,WWFA,B4,949,949,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 1,WWFA,B2,683,683,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,Hungarian,BvN,2015,2015,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,Hungarian,B16,1793,1793,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,Hungarian,B8,1004,1004,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,Hungarian,B4,821,821,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,Hungarian,B2,708,708,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Dynamic,BvN,2407,2407,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Dynamic,B16,2045,2045,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Dynamic,B8,1253,1253,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Dynamic,B4,947,947,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Dynamic,B2,707,707,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Static,BvN,2523,2523,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Static,B16,2236,2236,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Static,B8,1253,1253,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Static,B4,946,946,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,GW Static,B2,696,696,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,WWFA,BvN,2736,2736,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,WWFA,B16,2234,2234,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,WWFA,B8,1255,1255,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,WWFA,B4,946,946,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L1 / 2,WWFA,B2,692,692,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,Hungarian,BvN,4164,4164,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,Hungarian,B16,1949,1949,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,Hungarian,B8,1549,1549,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,Hungarian,B4,1313,1313,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,Hungarian,B2,1206,1206,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Dynamic,BvN,5935,5935,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Dynamic,B16,2599,2599,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Dynamic,B8,1976,1976,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Dynamic,B4,1598,1598,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Dynamic,B2,1205,1205,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Static,BvN,15613,15613,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Static,B16,3307,3307,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Static,B8,2183,2183,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Static,B4,1560,1560,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,GW Static,B2,1153,1153,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,WWFA,BvN,13470,13470,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,WWFA,B16,3354,3354,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,WWFA,B8,2196,2196,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,WWFA,B4,1567,1567,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 0,WWFA,B2,1158,1158,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,Hungarian,BvN,4751,4751,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,Hungarian,B16,1431,1431,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,Hungarian,B8,1932,1932,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,Hungarian,B4,1415,1415,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,Hungarian,B2,1275,1275,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Dynamic,BvN,6149,6149,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Dynamic,B16,2469,2469,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Dynamic,B8,2495,2495,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Dynamic,B4,1737,1737,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Dynamic,B2,1274,1274,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Static,BvN,17726,17726,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Static,B16,3166,3166,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Static,B8,2639,2639,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Static,B4,1751,1751,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,GW Static,B2,1296,1294,2
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,WWFA,BvN,9209,9209,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,WWFA,B16,2963,2963,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,WWFA,B8,2656,2656,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,WWFA,B4,1747,1747,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 1,WWFA,B2,1266,1266,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,Hungarian,BvN,4172,4172,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,Hungarian,B16,1983,1983,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,Hungarian,B8,1523,1523,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,Hungarian,B4,1315,1315,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,Hungarian,B2,1214,1214,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Dynamic,BvN,5796,5796,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Dynamic,B16,2617,2617,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Dynamic,B8,1926,1926,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Dynamic,B4,1597,1597,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Dynamic,B2,1215,1215,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Static,BvN,15500,15500,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Static,B16,3344,3344,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Static,B8,2171,2171,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Static,B4,1556,1556,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,GW Static,B2,1155,1155,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,WWFA,BvN,13466,13466,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,WWFA,B16,3377,3377,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,WWFA,B8,2176,2176,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,WWFA,B4,1564,1564,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 1,WWFA,B2,1160,1160,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,Hungarian,BvN,4563,4563,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,Hungarian,B16,1479,1479,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,Hungarian,B8,1902,1902,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,Hungarian,B4,1440,1440,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,Hungarian,B2,1284,1284,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Dynamic,BvN,5930,5930,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Dynamic,B16,2500,2500,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Dynamic,B8,2484,2484,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Dynamic,B4,1754,1754,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Dynamic,B2,1275,1275,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Static,BvN,17802,17802,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Static,B16,3204,3204,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Static,B8,2633,2633,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Static,B4,1762,1762,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,GW Static,B2,1282,1282,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,WWFA,BvN,9289,9289,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,WWFA,B16,3001,3001,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,WWFA,B8,2638,2638,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,WWFA,B4,1759,1759,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 2,WWFA,B2,1258,1257,2
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,Hungarian,BvN,4007,4007,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,Hungarian,B16,2046,2046,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,Hungarian,B8,1524,1524,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,Hungarian,B4,1322,1322,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,Hungarian,B2,1185,1185,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Dynamic,BvN,5173,5173,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Dynamic,B16,2753,2753,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Dynamic,B8,1944,1944,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Dynamic,B4,1602,1602,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Dynamic,B2,1183,1183,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Static,BvN,15331,15331,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Static,B16,3334,3334,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Static,B8,2178,2178,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Static,B4,1560,1560,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,GW Static,B2,1142,1142,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,WWFA,BvN,12250,12250,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,WWFA,B16,3393,3393,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,WWFA,B8,2186,2186,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,WWFA,B4,1560,1560,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 0,WWFA,B2,1142,1142,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,Hungarian,BvN,4911,4911,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,Hungarian,B16,1460,1460,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,Hungarian,B8,1935,1935,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,Hungarian,B4,1440,1440,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,Hungarian,B2,1278,1278,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Dynamic,BvN,6166,6166,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Dynamic,B16,2501,2501,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Dynamic,B8,2490,2490,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Dynamic,B4,1752,1752,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Dynamic,B2,1283,1283,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Static,BvN,17727,17727,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Static,B16,3186,3186,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Static,B8,2633,2633,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Static,B4,1763,1763,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,GW Static,B2,1278,1278,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,WWFA,BvN,9204,9204,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,WWFA,B16,3010,3010,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,WWFA,B8,2632,2632,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,WWFA,B4,1756,1756,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L1 / 0,WWFA,B2,1267,1267,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,Hungarian,BvN,4352,4352,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,Hungarian,B16,2035,2035,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,Hungarian,B8,1548,1548,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,Hungarian,B4,1353,1353,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,Hungarian,B2,1188,1188,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Dynamic,BvN,5883,5883,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Dynamic,B16,2669,2669,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Dynamic,B8,1971,1971,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Dynamic,B4,1625,1625,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Dynamic,B2,1191,1191,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Static,BvN,15509,15509,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Static,B16,3292,3292,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Static,B8,2165,2165,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Static,B4,1583,1583,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,GW Static,B2,1137,1137,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,WWFA,BvN,13433,13433,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,WWFA,B16,3345,3345,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,WWFA,B8,2179,2179,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,WWFA,B4,1588,1588,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L1 / 2,WWFA,B2,1146,1146,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,Hungarian,BvN,4015,4015,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,Hungarian,B16,1988,1988,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,Hungarian,B8,1537,1537,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,Hungarian,B4,1294,1294,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,Hungarian,B2,1160,1160,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Dynamic,BvN,5284,5284,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Dynamic,B16,2709,2709,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Dynamic,B8,1949,1949,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Dynamic,B4,1581,1581,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Dynamic,B2,1165,1165,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Static,BvN,15241,15241,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Static,B16,3321,3321,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Static,B8,2173,2173,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Static,B4,1551,1551,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,GW Static,B2,1119,1119,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,WWFA,BvN,12295,12295,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,WWFA,B16,3384,3384,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,WWFA,B8,2176,2176,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,WWFA,B4,1555,1555,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 2,WWFA,B2,1120,1120,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,Hungarian,BvN,4214,4214,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,Hungarian,B16,1995,1995,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,Hungarian,B8,1540,1540,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,Hungarian,B4,1341,1341,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,Hungarian,B2,1192,1192,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Dynamic,BvN,5205,5205,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Dynamic,B16,2681,2681,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Dynamic,B8,1950,1950,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Dynamic,B4,1618,1618,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Dynamic,B2,1195,1195,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Static,BvN,15275,15275,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Static,B16,3327,3327,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Static,B8,2177,2177,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Static,B4,1584,1584,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,GW Static,B2,1143,1143,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,WWFA,BvN,12280,12280,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,WWFA,B16,3397,3397,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,WWFA,B8,2182,2182,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,WWFA,B4,1585,1585,1
+MoE n=256,MoE throughput,Mixtral-8x7B / throughput / L5 / 1,WWFA,B2,1143,1143,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,Hungarian,BvN,1853,1853,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,Hungarian,B16,1784,1784,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,Hungarian,B8,935,935,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,Hungarian,B4,808,808,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,Hungarian,B2,695,695,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Dynamic,BvN,2292,2292,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Dynamic,B16,2112,2112,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Dynamic,B8,1225,1225,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Dynamic,B4,948,948,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Dynamic,B2,697,697,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Static,BvN,2500,2500,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Static,B16,2318,2318,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Static,B8,1237,1237,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Static,B4,954,954,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,GW Static,B2,682,682,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,WWFA,BvN,2618,2618,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,WWFA,B16,2316,2316,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,WWFA,B8,1242,1242,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,WWFA,B4,956,956,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 1,WWFA,B2,681,681,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,Hungarian,BvN,1839,1839,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,Hungarian,B16,1720,1720,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,Hungarian,B8,903,903,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,Hungarian,B4,818,818,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,Hungarian,B2,696,696,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Dynamic,BvN,2292,2292,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Dynamic,B16,2073,2073,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Dynamic,B8,1211,1211,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Dynamic,B4,954,954,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Dynamic,B2,698,698,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Static,BvN,2499,2499,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Static,B16,2318,2318,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Static,B8,1222,1222,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Static,B4,958,958,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,GW Static,B2,685,685,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,WWFA,BvN,2610,2610,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,WWFA,B16,2313,2313,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,WWFA,B8,1223,1223,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,WWFA,B4,959,959,1
+MoE n=256,MoE mmlu,Mixtral-8x7B / mmlu / L5 / 2,WWFA,B2,684,684,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,Hungarian,BvN,5433,5433,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,Hungarian,B16,1777,1777,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,Hungarian,B8,2017,2017,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,Hungarian,B4,1473,1473,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,Hungarian,B2,1328,1328,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Dynamic,BvN,6439,6439,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Dynamic,B16,2701,2701,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Dynamic,B8,2541,2541,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Dynamic,B4,1774,1774,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Dynamic,B2,1328,1328,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Static,BvN,19409,19409,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Static,B16,3360,3360,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Static,B8,2675,2675,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Static,B4,1779,1779,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,GW Static,B2,1314,1314,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,WWFA,BvN,14014,14014,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,WWFA,B16,3351,3351,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,WWFA,B8,2668,2668,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,WWFA,B4,1760,1760,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 2,WWFA,B2,1286,1286,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,Hungarian,BvN,5792,5792,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,Hungarian,B16,1771,1771,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,Hungarian,B8,1984,1984,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,Hungarian,B4,1485,1485,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,Hungarian,B2,1347,1347,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Dynamic,BvN,6805,6805,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Dynamic,B16,2734,2734,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Dynamic,B8,2528,2528,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Dynamic,B4,1790,1790,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Dynamic,B2,1345,1344,2
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Static,BvN,19390,19390,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Static,B16,3379,3379,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Static,B8,2676,2676,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Static,B4,1787,1787,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,GW Static,B2,1330,1330,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,WWFA,BvN,13960,13960,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,WWFA,B16,3349,3349,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,WWFA,B8,2664,2664,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,WWFA,B4,1768,1768,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 0,WWFA,B2,1304,1304,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,Hungarian,BvN,5555,5555,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,Hungarian,B16,1768,1768,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,Hungarian,B8,2003,2003,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,Hungarian,B4,1494,1494,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,Hungarian,B2,1356,1356,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Dynamic,BvN,6599,6599,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Dynamic,B16,2669,2669,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Dynamic,B8,2554,2554,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Dynamic,B4,1795,1795,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Dynamic,B2,1348,1348,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Static,BvN,19411,19411,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Static,B16,3386,3386,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Static,B8,2680,2680,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Static,B4,1809,1809,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,GW Static,B2,1345,1345,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,WWFA,BvN,13961,13961,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,WWFA,B16,3359,3359,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,WWFA,B8,2680,2680,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,WWFA,B4,1779,1779,1
+MoE n=256,MoE throughput,Mixtral-8x22B / throughput / L5 / 1,WWFA,B2,1306,1306,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,Hungarian,BvN,3026,3026,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,Hungarian,B16,1598,1598,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,Hungarian,B8,1349,1349,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,Hungarian,B4,1165,1165,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,Hungarian,B2,1165,1164,2
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Dynamic,BvN,3795,3795,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Dynamic,B16,1604,1604,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Dynamic,B8,1571,1571,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Dynamic,B4,1315,1315,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Dynamic,B2,1135,1135,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Static,BvN,8990,8990,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Static,B16,2609,2609,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Static,B8,2044,2044,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Static,B4,1339,1339,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,GW Static,B2,1023,1023,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,WWFA,BvN,6387,6387,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,WWFA,B16,2616,2616,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,WWFA,B8,2039,2039,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,WWFA,B4,1359,1359,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 1,WWFA,B2,1008,1008,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,Hungarian,BvN,3094,3094,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,Hungarian,B16,1578,1578,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,Hungarian,B8,1341,1340,2
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,Hungarian,B4,1165,1165,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,Hungarian,B2,1150,1150,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Dynamic,BvN,3833,3833,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Dynamic,B16,1534,1534,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Dynamic,B8,1608,1608,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Dynamic,B4,1296,1296,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Dynamic,B2,1118,1118,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Static,BvN,8966,8966,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Static,B16,2600,2600,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Static,B8,2076,2076,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Static,B4,1340,1340,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,GW Static,B2,1028,1028,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,WWFA,BvN,6373,6373,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,WWFA,B16,2629,2629,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,WWFA,B8,2069,2069,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,WWFA,B4,1374,1374,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 0,WWFA,B2,1025,1025,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,Hungarian,BvN,3298,3298,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,Hungarian,B16,1623,1623,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,Hungarian,B8,1362,1362,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,Hungarian,B4,1178,1178,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,Hungarian,B2,1145,1144,2
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Dynamic,BvN,3656,3656,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Dynamic,B16,1604,1604,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Dynamic,B8,1586,1586,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Dynamic,B4,1297,1297,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Dynamic,B2,1131,1131,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Static,BvN,8492,8492,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Static,B16,2574,2574,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Static,B8,1991,1991,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Static,B4,1301,1301,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,GW Static,B2,1008,1008,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,WWFA,BvN,6291,6291,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,WWFA,B16,2562,2562,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,WWFA,B8,1992,1992,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,WWFA,B4,1313,1313,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 0,WWFA,B2,1004,1004,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,Hungarian,BvN,3250,3250,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,Hungarian,B16,1604,1603,2
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,Hungarian,B8,1366,1366,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,Hungarian,B4,1168,1168,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,Hungarian,B2,1130,1130,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Dynamic,BvN,3654,3654,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Dynamic,B16,1562,1562,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Dynamic,B8,1544,1544,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Dynamic,B4,1279,1279,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Dynamic,B2,1122,1122,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Static,BvN,8465,8465,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Static,B16,2518,2518,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Static,B8,1974,1974,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Static,B4,1286,1286,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,GW Static,B2,997,997,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,WWFA,BvN,6264,6264,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,WWFA,B16,2523,2523,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,WWFA,B8,1981,1981,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,WWFA,B4,1296,1296,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 1,WWFA,B2,987,987,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,Hungarian,BvN,3233,3233,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,Hungarian,B16,1489,1489,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,Hungarian,B8,1386,1386,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,Hungarian,B4,1173,1173,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,Hungarian,B2,1137,1137,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Dynamic,BvN,3604,3604,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Dynamic,B16,1597,1597,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Dynamic,B8,1611,1610,2
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Dynamic,B4,1288,1288,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Dynamic,B2,1132,1132,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Static,BvN,8437,8437,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Static,B16,2558,2558,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Static,B8,1976,1976,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Static,B4,1307,1307,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,GW Static,B2,989,989,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,WWFA,BvN,6275,6275,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,WWFA,B16,2556,2556,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,WWFA,B8,1965,1965,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,WWFA,B4,1312,1312,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L1 / 2,WWFA,B2,993,993,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,Hungarian,BvN,2928,2928,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,Hungarian,B16,1534,1534,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,Hungarian,B8,1310,1310,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,Hungarian,B4,1165,1165,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,Hungarian,B2,1151,1151,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Dynamic,BvN,3761,3761,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Dynamic,B16,1561,1561,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Dynamic,B8,1585,1585,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Dynamic,B4,1309,1309,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Dynamic,B2,1121,1121,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Static,BvN,8972,8972,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Static,B16,2612,2612,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Static,B8,2050,2050,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Static,B4,1328,1328,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,GW Static,B2,1011,1011,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,WWFA,BvN,6366,6366,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,WWFA,B16,2633,2633,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,WWFA,B8,2048,2048,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,WWFA,B4,1358,1358,1
+MoE n=256,MoE mmlu,deepseek-moe-16b-chat / mmlu / L5 / 2,WWFA,B2,1003,1003,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,Hungarian,BvN,6574,6574,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,Hungarian,B16,2402,2402,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,Hungarian,B8,1891,1891,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,Hungarian,B4,1566,1566,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,Hungarian,B2,1473,1473,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Dynamic,BvN,14080,14080,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Dynamic,B16,3554,3554,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Dynamic,B8,2423,2423,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Dynamic,B4,1855,1855,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Dynamic,B2,1473,1473,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Static,BvN,29734,29734,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Static,B16,4406,4406,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Static,B8,2549,2549,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Static,B4,1851,1851,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,GW Static,B2,1440,1440,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,WWFA,BvN,21758,21758,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,WWFA,B16,4119,4119,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,WWFA,B8,2557,2557,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,WWFA,B4,1850,1850,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 0,WWFA,B2,1440,1440,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,Hungarian,BvN,6582,6582,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,Hungarian,B16,2387,2387,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,Hungarian,B8,1872,1872,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,Hungarian,B4,1573,1573,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,Hungarian,B2,1478,1478,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Dynamic,BvN,14247,14247,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Dynamic,B16,3582,3582,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Dynamic,B8,2391,2391,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Dynamic,B4,1847,1847,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Dynamic,B2,1479,1479,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Static,BvN,29822,29822,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Static,B16,4411,4411,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Static,B8,2532,2532,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Static,B4,1850,1850,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,GW Static,B2,1443,1443,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,WWFA,BvN,21762,21762,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,WWFA,B16,4111,4111,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,WWFA,B8,2550,2550,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,WWFA,B4,1853,1853,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 1,WWFA,B2,1443,1443,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,Hungarian,BvN,6602,6602,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,Hungarian,B16,2369,2369,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,Hungarian,B8,1847,1847,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,Hungarian,B4,1566,1566,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,Hungarian,B2,1479,1479,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Dynamic,BvN,14227,14227,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Dynamic,B16,3512,3512,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Dynamic,B8,2414,2414,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Dynamic,B4,1856,1856,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Dynamic,B2,1480,1480,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Static,BvN,29777,29777,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Static,B16,4399,4399,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Static,B8,2545,2545,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Static,B4,1858,1858,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,GW Static,B2,1447,1447,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,WWFA,BvN,21778,21778,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,WWFA,B16,4118,4118,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,WWFA,B8,2556,2556,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,WWFA,B4,1866,1866,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L5 / 2,WWFA,B2,1447,1447,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,Hungarian,BvN,10576,10576,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,Hungarian,B16,2648,2648,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,Hungarian,B8,1738,1738,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,Hungarian,B4,1481,1481,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,Hungarian,B2,1408,1408,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Dynamic,BvN,16912,16912,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Dynamic,B16,3502,3502,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Dynamic,B8,2445,2445,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Dynamic,B4,1836,1836,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Dynamic,B2,1401,1401,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Static,BvN,28563,28563,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Static,B16,4330,4330,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Static,B8,2581,2581,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Static,B4,1834,1834,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,GW Static,B2,1369,1369,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,WWFA,BvN,22673,22673,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,WWFA,B16,4154,4154,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,WWFA,B8,2587,2587,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,WWFA,B4,1837,1837,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 1,WWFA,B2,1359,1359,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,Hungarian,BvN,10875,10875,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,Hungarian,B16,2590,2590,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,Hungarian,B8,1762,1762,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,Hungarian,B4,1486,1486,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,Hungarian,B2,1418,1418,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Dynamic,BvN,16661,16661,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Dynamic,B16,3455,3455,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Dynamic,B8,2438,2438,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Dynamic,B4,1854,1854,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Dynamic,B2,1407,1407,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Static,BvN,28631,28631,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Static,B16,4275,4275,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Static,B8,2572,2572,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Static,B4,1846,1846,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,GW Static,B2,1381,1381,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,WWFA,BvN,22602,22602,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,WWFA,B16,4121,4121,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,WWFA,B8,2591,2591,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,WWFA,B4,1847,1847,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 0,WWFA,B2,1371,1371,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,Hungarian,BvN,11009,11009,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,Hungarian,B16,2675,2675,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,Hungarian,B8,1777,1777,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,Hungarian,B4,1473,1473,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,Hungarian,B2,1416,1416,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Dynamic,BvN,17017,17017,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Dynamic,B16,3527,3527,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Dynamic,B8,2465,2465,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Dynamic,B4,1835,1835,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Dynamic,B2,1405,1405,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Static,BvN,28476,28476,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Static,B16,4294,4294,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Static,B8,2605,2605,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Static,B4,1826,1826,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,GW Static,B2,1385,1385,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,WWFA,BvN,22670,22670,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,WWFA,B16,4153,4153,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,WWFA,B8,2601,2601,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,WWFA,B4,1832,1832,1
+MoE n=256,MoE throughput,deepseek-moe-16b-chat / throughput / L1 / 2,WWFA,B2,1367,1367,1

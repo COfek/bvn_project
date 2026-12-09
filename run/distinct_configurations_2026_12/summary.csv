@@ -1,0 +1,185 @@
+workload,regime,engine,config,matrices,matrices_with_repeats,N,N_distinct,drop_pct
+main campaign,"weighted sum, k = 256",Hungarian,BvN,995,0,477.4513,477.4513,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,BvN,995,0,1214.1246,1214.1246,0.0
+main campaign,"weighted sum, k = 256",GW Static,BvN,995,0,7644.0141,7644.0141,0.0
+main campaign,"weighted sum, k = 256",WWFA,BvN,995,0,8197.198,8197.198,0.0
+main campaign,"weighted sum, k = 256",Hungarian,B2,995,21,657.1427,657.1216,0.0032
+main campaign,"weighted sum, k = 256",Hungarian,B4,995,17,657.6573,657.6231,0.0052
+main campaign,"weighted sum, k = 256",Hungarian,B8,995,13,765.3588,765.2804,0.0102
+main campaign,"weighted sum, k = 256",Hungarian,B16,995,0,830.2432,830.2432,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,B2,995,21,656.8442,656.8181,0.004
+main campaign,"weighted sum, k = 256",GW Dynamic,B4,995,20,912.1688,912.1307,0.0042
+main campaign,"weighted sum, k = 256",GW Dynamic,B8,995,12,1235.7186,1235.6352,0.0068
+main campaign,"weighted sum, k = 256",GW Dynamic,B16,995,0,1443.3538,1443.3538,0.0
+main campaign,"weighted sum, k = 256",GW Static,B2,995,14,656.5588,656.5447,0.0021
+main campaign,"weighted sum, k = 256",GW Static,B4,995,8,916.1739,916.1628,0.0012
+main campaign,"weighted sum, k = 256",GW Static,B8,995,5,1358.5035,1358.4925,0.0008
+main campaign,"weighted sum, k = 256",GW Static,B16,995,0,1800.6151,1800.6151,0.0
+main campaign,"weighted sum, k = 256",WWFA,B2,995,61,656.8975,656.8151,0.0125
+main campaign,"weighted sum, k = 256",WWFA,B4,995,11,914.4362,914.4201,0.0018
+main campaign,"weighted sum, k = 256",WWFA,B8,995,9,1359.6322,1359.6101,0.0016
+main campaign,"weighted sum, k = 256",WWFA,B16,995,0,1834.3688,1834.3688,0.0
+main campaign,"weighted sum, k = 256",Hungarian,Euler d1,995,0,506.7286,506.7286,0.0
+main campaign,"weighted sum, k = 256",Hungarian,Euler d2,995,0,560.5568,560.5568,0.0
+main campaign,"weighted sum, k = 256",Hungarian,Euler d3,995,0,667.9437,667.9437,0.0
+main campaign,"weighted sum, k = 256",Hungarian,Euler d4,995,0,843.3457,843.3457,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,Euler d1,995,0,1475.0553,1475.0553,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,Euler d2,995,0,1870.7789,1870.7789,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,Euler d3,995,0,2454.3809,2454.3809,0.0
+main campaign,"weighted sum, k = 256",GW Dynamic,Euler d4,995,0,3252.1608,3252.1608,0.0
+main campaign,"weighted sum, k = 256",GW Static,Euler d1,995,0,7558.6884,7558.6884,0.0
+main campaign,"weighted sum, k = 256",GW Static,Euler d2,995,0,7452.9226,7452.9226,0.0
+main campaign,"weighted sum, k = 256",GW Static,Euler d3,995,0,7467.3377,7467.3377,0.0
+main campaign,"weighted sum, k = 256",GW Static,Euler d4,995,0,7546.2201,7546.2201,0.0
+main campaign,"weighted sum, k = 256",WWFA,Euler d1,995,0,8367.2452,8367.2452,0.0
+main campaign,"weighted sum, k = 256",WWFA,Euler d2,995,0,8606.401,8606.401,0.0
+main campaign,"weighted sum, k = 256",WWFA,Euler d3,995,0,8969.6171,8969.6171,0.0
+main campaign,"weighted sum, k = 256",WWFA,Euler d4,995,3,9519.7789,9519.7759,0.0
+traffic model,TM sparse,Hungarian,BvN,10,0,73.4,73.4,0.0
+traffic model,TM sparse,Hungarian,B16,10,0,130.3,130.3,0.0
+traffic model,TM sparse,Hungarian,B8,10,0,178.3,178.3,0.0
+traffic model,TM sparse,Hungarian,B4,10,0,180.3,180.3,0.0
+traffic model,TM sparse,Hungarian,B2,10,2,199.3,198.9,0.2007
+traffic model,TM sparse,Hungarian,Euler d1,10,0,130.4,130.4,0.0
+traffic model,TM sparse,Hungarian,Euler d2,10,0,186.0,186.0,0.0
+traffic model,TM sparse,Hungarian,Euler d3,10,0,278.2,278.2,0.0
+traffic model,TM sparse,Hungarian,Euler d4,10,0,401.3,401.3,0.0
+traffic model,TM sparse,GW Dynamic,BvN,10,0,378.5,378.5,0.0
+traffic model,TM sparse,GW Dynamic,B16,10,0,350.6,350.6,0.0
+traffic model,TM sparse,GW Dynamic,B8,10,0,355.6,355.6,0.0
+traffic model,TM sparse,GW Dynamic,B4,10,0,252.1,252.1,0.0
+traffic model,TM sparse,GW Dynamic,B2,10,3,199.1,198.5,0.3014
+traffic model,TM sparse,GW Dynamic,Euler d1,10,0,467.2,467.2,0.0
+traffic model,TM sparse,GW Dynamic,Euler d2,10,0,652.2,652.2,0.0
+traffic model,TM sparse,GW Dynamic,Euler d3,10,0,768.3,768.3,0.0
+traffic model,TM sparse,GW Dynamic,Euler d4,10,0,918.0,918.0,0.0
+traffic model,TM sparse,GW Static,BvN,10,0,1092.2,1092.2,0.0
+traffic model,TM sparse,GW Static,B16,10,0,435.3,435.3,0.0
+traffic model,TM sparse,GW Static,B8,10,0,398.6,398.6,0.0
+traffic model,TM sparse,GW Static,B4,10,0,252.1,252.1,0.0
+traffic model,TM sparse,GW Static,B2,10,1,198.7,198.6,0.0503
+traffic model,TM sparse,GW Static,Euler d1,10,0,1111.2,1111.2,0.0
+traffic model,TM sparse,GW Static,Euler d2,10,0,1122.0,1122.0,0.0
+traffic model,TM sparse,GW Static,Euler d3,10,0,1103.0,1103.0,0.0
+traffic model,TM sparse,GW Static,Euler d4,10,0,1117.4,1117.4,0.0
+traffic model,TM sparse,WWFA,BvN,10,0,1240.1,1240.1,0.0
+traffic model,TM sparse,WWFA,B16,10,0,488.3,488.3,0.0
+traffic model,TM sparse,WWFA,B8,10,0,424.3,424.3,0.0
+traffic model,TM sparse,WWFA,B4,10,2,262.9,262.7,0.0761
+traffic model,TM sparse,WWFA,B2,10,4,205.6,205.0,0.2918
+traffic model,TM sparse,WWFA,Euler d1,10,0,1353.9,1353.9,0.0
+traffic model,TM sparse,WWFA,Euler d2,10,0,1438.7,1438.7,0.0
+traffic model,TM sparse,WWFA,Euler d3,10,0,1538.8,1538.8,0.0
+traffic model,TM sparse,WWFA,Euler d4,10,0,1643.1,1643.1,0.0
+traffic model,TM dense,Hungarian,BvN,10,0,408.6,408.6,0.0
+traffic model,TM dense,Hungarian,B16,10,0,893.8,893.8,0.0
+traffic model,TM dense,Hungarian,B8,10,0,732.5,732.5,0.0
+traffic model,TM dense,Hungarian,B4,10,0,765.4,765.4,0.0
+traffic model,TM dense,Hungarian,B2,10,0,821.5,821.5,0.0
+traffic model,TM dense,Hungarian,Euler d1,10,0,450.5,450.5,0.0
+traffic model,TM dense,Hungarian,Euler d2,10,0,538.0,538.0,0.0
+traffic model,TM dense,Hungarian,Euler d3,10,0,681.1,681.1,0.0
+traffic model,TM dense,Hungarian,Euler d4,10,0,933.5,933.5,0.0
+traffic model,TM dense,GW Dynamic,BvN,10,0,1659.8,1659.8,0.0
+traffic model,TM dense,GW Dynamic,B16,10,0,1806.2,1806.2,0.0
+traffic model,TM dense,GW Dynamic,B8,10,0,1307.3,1307.3,0.0
+traffic model,TM dense,GW Dynamic,B4,10,0,1065.6,1065.6,0.0
+traffic model,TM dense,GW Dynamic,B2,10,0,821.4,821.4,0.0
+traffic model,TM dense,GW Dynamic,Euler d1,10,0,1936.3,1936.3,0.0
+traffic model,TM dense,GW Dynamic,Euler d2,10,0,2146.5,2146.5,0.0
+traffic model,TM dense,GW Dynamic,Euler d3,10,0,2472.2,2472.2,0.0
+traffic model,TM dense,GW Dynamic,Euler d4,10,0,3606.9,3606.9,0.0
+traffic model,TM dense,GW Static,BvN,10,0,8641.1,8641.1,0.0
+traffic model,TM dense,GW Static,B16,10,0,2507.3,2507.3,0.0
+traffic model,TM dense,GW Static,B8,10,0,1554.0,1554.0,0.0
+traffic model,TM dense,GW Static,B4,10,0,1072.4,1072.4,0.0
+traffic model,TM dense,GW Static,B2,10,0,821.3,821.3,0.0
+traffic model,TM dense,GW Static,Euler d1,10,0,8631.9,8631.9,0.0
+traffic model,TM dense,GW Static,Euler d2,10,0,8560.3,8560.3,0.0
+traffic model,TM dense,GW Static,Euler d3,10,0,8741.8,8741.8,0.0
+traffic model,TM dense,GW Static,Euler d4,10,0,8714.7,8714.7,0.0
+traffic model,TM dense,WWFA,BvN,10,0,7434.2,7434.2,0.0
+traffic model,TM dense,WWFA,B16,10,0,2573.7,2573.7,0.0
+traffic model,TM dense,WWFA,B8,10,0,1582.1,1582.1,0.0
+traffic model,TM dense,WWFA,B4,10,0,1076.5,1076.5,0.0
+traffic model,TM dense,WWFA,B2,10,0,821.7,821.7,0.0
+traffic model,TM dense,WWFA,Euler d1,10,0,9628.1,9628.1,0.0
+traffic model,TM dense,WWFA,Euler d2,10,0,10060.0,10060.0,0.0
+traffic model,TM dense,WWFA,Euler d3,10,0,10500.8,10500.8,0.0
+traffic model,TM dense,WWFA,Euler d4,10,0,11074.7,11074.7,0.0
+traffic model,Uniform (thesis),Hungarian,BvN,10,0,479.4,479.4,0.0
+traffic model,Uniform (thesis),Hungarian,B16,10,0,844.2,844.2,0.0
+traffic model,Uniform (thesis),Hungarian,B8,10,0,762.7,762.7,0.0
+traffic model,Uniform (thesis),Hungarian,B4,10,1,658.7,658.3,0.0607
+traffic model,Uniform (thesis),Hungarian,B2,10,0,659.4,659.4,0.0
+traffic model,Uniform (thesis),Hungarian,Euler d1,10,0,511.0,511.0,0.0
+traffic model,Uniform (thesis),Hungarian,Euler d2,10,0,562.8,562.8,0.0
+traffic model,Uniform (thesis),Hungarian,Euler d3,10,0,667.4,667.4,0.0
+traffic model,Uniform (thesis),Hungarian,Euler d4,10,0,842.7,842.7,0.0
+traffic model,Uniform (thesis),GW Dynamic,BvN,10,0,1212.7,1212.7,0.0
+traffic model,Uniform (thesis),GW Dynamic,B16,10,0,1457.6,1457.6,0.0
+traffic model,Uniform (thesis),GW Dynamic,B8,10,0,1230.2,1230.2,0.0
+traffic model,Uniform (thesis),GW Dynamic,B4,10,0,913.3,913.3,0.0
+traffic model,Uniform (thesis),GW Dynamic,B2,10,0,659.4,659.4,0.0
+traffic model,Uniform (thesis),GW Dynamic,Euler d1,10,0,1459.7,1459.7,0.0
+traffic model,Uniform (thesis),GW Dynamic,Euler d2,10,0,1853.3,1853.3,0.0
+traffic model,Uniform (thesis),GW Dynamic,Euler d3,10,0,2434.8,2434.8,0.0
+traffic model,Uniform (thesis),GW Dynamic,Euler d4,10,0,3236.2,3236.2,0.0
+traffic model,Uniform (thesis),GW Static,BvN,10,0,7599.2,7599.2,0.0
+traffic model,Uniform (thesis),GW Static,B16,10,0,1812.6,1812.6,0.0
+traffic model,Uniform (thesis),GW Static,B8,10,0,1359.1,1359.1,0.0
+traffic model,Uniform (thesis),GW Static,B4,10,0,917.5,917.5,0.0
+traffic model,Uniform (thesis),GW Static,B2,10,0,659.4,659.4,0.0
+traffic model,Uniform (thesis),GW Static,Euler d1,10,0,7495.4,7495.4,0.0
+traffic model,Uniform (thesis),GW Static,Euler d2,10,0,7414.0,7414.0,0.0
+traffic model,Uniform (thesis),GW Static,Euler d3,10,0,7429.0,7429.0,0.0
+traffic model,Uniform (thesis),GW Static,Euler d4,10,0,7489.0,7489.0,0.0
+traffic model,Uniform (thesis),WWFA,BvN,10,0,8126.6,8126.6,0.0
+traffic model,Uniform (thesis),WWFA,B16,10,0,1846.0,1846.0,0.0
+traffic model,Uniform (thesis),WWFA,B8,10,0,1362.2,1362.2,0.0
+traffic model,Uniform (thesis),WWFA,B4,10,0,915.7,915.7,0.0
+traffic model,Uniform (thesis),WWFA,B2,10,0,659.4,659.4,0.0
+traffic model,Uniform (thesis),WWFA,Euler d1,10,0,8300.1,8300.1,0.0
+traffic model,Uniform (thesis),WWFA,Euler d2,10,0,8545.7,8545.7,0.0
+traffic model,Uniform (thesis),WWFA,Euler d3,10,0,8898.1,8898.1,0.0
+traffic model,Uniform (thesis),WWFA,Euler d4,10,0,9442.4,9442.4,0.0
+MoE n=256,MoE mmlu,Hungarian,BvN,18,0,2169.8333,2169.8333,0.0
+MoE n=256,MoE mmlu,Hungarian,B16,18,1,1631.0556,1631.0,0.0034
+MoE n=256,MoE mmlu,Hungarian,B8,18,1,1148.3333,1148.2778,0.0048
+MoE n=256,MoE mmlu,Hungarian,B4,18,0,943.0,943.0,0.0
+MoE n=256,MoE mmlu,Hungarian,B2,18,2,843.4444,843.3333,0.0132
+MoE n=256,MoE mmlu,GW Dynamic,BvN,18,0,2540.5,2540.5,0.0
+MoE n=256,MoE mmlu,GW Dynamic,B16,18,0,1764.0,1764.0,0.0
+MoE n=256,MoE mmlu,GW Dynamic,B8,18,1,1344.5556,1344.5,0.0041
+MoE n=256,MoE mmlu,GW Dynamic,B4,18,0,1047.1111,1047.1111,0.0
+MoE n=256,MoE mmlu,GW Dynamic,B2,18,0,831.9444,831.9444,0.0
+MoE n=256,MoE mmlu,GW Static,BvN,18,0,4494.5,4494.5,0.0
+MoE n=256,MoE mmlu,GW Static,B16,18,0,2321.6111,2321.6111,0.0
+MoE n=256,MoE mmlu,GW Static,B8,18,0,1479.1667,1479.1667,0.0
+MoE n=256,MoE mmlu,GW Static,B4,18,0,1051.3333,1051.3333,0.0
+MoE n=256,MoE mmlu,GW Static,B2,18,0,785.9444,785.9444,0.0
+MoE n=256,MoE mmlu,WWFA,BvN,18,0,3768.4444,3768.4444,0.0
+MoE n=256,MoE mmlu,WWFA,B16,18,0,2324.5,2324.5,0.0
+MoE n=256,MoE mmlu,WWFA,B8,18,0,1481.5,1481.5,0.0
+MoE n=256,MoE mmlu,WWFA,B4,18,0,1060.1667,1060.1667,0.0
+MoE n=256,MoE mmlu,WWFA,B2,18,0,775.8889,775.8889,0.0
+MoE n=256,MoE throughput,Hungarian,BvN,18,0,6008.1667,6008.1667,0.0
+MoE n=256,MoE throughput,Hungarian,B16,18,0,2041.8333,2041.8333,0.0
+MoE n=256,MoE throughput,Hungarian,B8,18,0,1771.1667,1771.1667,0.0
+MoE n=256,MoE throughput,Hungarian,B4,18,0,1435.0,1435.0,0.0
+MoE n=256,MoE throughput,Hungarian,B2,18,0,1315.8333,1315.8333,0.0
+MoE n=256,MoE throughput,GW Dynamic,BvN,18,0,9139.3333,9139.3333,0.0
+MoE n=256,MoE throughput,GW Dynamic,B16,18,0,2929.6667,2929.6667,0.0
+MoE n=256,MoE throughput,GW Dynamic,B8,18,0,2299.1111,2299.1111,0.0
+MoE n=256,MoE throughput,GW Dynamic,B4,18,0,1739.2222,1739.2222,0.0
+MoE n=256,MoE throughput,GW Dynamic,B2,18,1,1314.0,1313.9444,0.0042
+MoE n=256,MoE throughput,GW Static,BvN,18,0,21052.0556,21052.0556,0.0
+MoE n=256,MoE throughput,GW Static,B16,18,0,3651.1667,3651.1667,0.0
+MoE n=256,MoE throughput,GW Static,B8,18,0,2464.8333,2464.8333,0.0
+MoE n=256,MoE throughput,GW Static,B4,18,0,1728.3333,1728.3333,0.0
+MoE n=256,MoE throughput,GW Static,B2,18,1,1286.6111,1286.5,0.0086
+MoE n=256,MoE throughput,WWFA,BvN,18,0,15559.6667,15559.6667,0.0
+MoE n=256,MoE throughput,WWFA,B16,18,0,3558.8333,3558.8333,0.0
+MoE n=256,MoE throughput,WWFA,B8,18,0,2470.8333,2470.8333,0.0
+MoE n=256,MoE throughput,WWFA,B4,18,0,1726.2778,1726.2778,0.0
+MoE n=256,MoE throughput,WWFA,B2,18,1,1276.8333,1276.7778,0.0044

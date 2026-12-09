@@ -5,7 +5,7 @@ T_parallel, N and C/S one column per trace family (throughput, MMLU). Each cell 
 the family's 18 matrices of the moe256 campaign (moe256_campaign.py); C/S is the mean of the
 per-matrix ratios, as Figure 7 plots it.
 Writes moe256_tab_summary.tex into the paper folder.
-Run with BVN_CAMPAIGN=2026_11 BVN_RUN_ROOT=run/rerun_2026_11e.
+Run with BVN_CAMPAIGN=2026_12 BVN_RUN_ROOT=run/fast_engines_2026_12.
 """
 from __future__ import annotations
 from src.utils.paths import PAPER, REPO, TABLES
@@ -16,6 +16,16 @@ import pandas as pd
 RUN = os.environ.get("BVN_RUN_ROOT", "run/rerun_2026_11e")
 res = pd.read_csv(os.path.join(str(REPO), RUN, "moe256", "moe256_results.csv"))
 m = res.groupby(["engine", "config", "regime"])[["runtime_ms", "N", "C_over_S"]].mean()
+# N counts distinct configurations (Proposition 3 takes the union as a set, Chen 2026-12-09):
+# run/distinct_configurations_2026_12/workloads_per_matrix.csv (agent_scripts/
+# count_distinct_workloads.py) holds both counts for the same matrices; its multiset N is checked
+# against the campaign before its set N replaces it.
+_w = pd.read_csv(os.path.join(str(REPO), "run", "distinct_configurations_2026_12",
+                              "workloads_per_matrix.csv"))
+_s = _w[_w.workload == "MoE n=256"].groupby(["engine", "config", "regime"])[["N", "N_distinct"]].mean()
+_chk = m["N"].sub(_s["N"]).abs()
+assert _chk.notna().all() and (_chk < 1e-6).all(), "the set count was made on other MoE matrices"
+m["N"] = _s["N_distinct"]
 ENGINES = ["Hungarian", "GW Dynamic", "GW Static", "WWFA"]
 CFGS = [("BvN", "Unsplit"), ("B16", "$B=16$"), ("B8", "$B=8$"), ("B4", "$B=4$"), ("B2", "$B=2$")]
 FAM = ["MoE throughput", "MoE mmlu"]

@@ -75,7 +75,7 @@ rc = {"font.size": FS, "axes.labelsize": FS, "xtick.labelsize": FS, "ytick.label
       "text.latex.preamble": FONT_PREAMBLE}
 LABELS = ["unsplit"] + [str(B) for B in BASES]
 N_TICKS = thin_ticks([500, 700, 1000, 1500, 3000, 5000])   # Chen K3: more numbers on the axes
-T_TICKS = [20, 50, 100, 200, 500, 1000]        # ms
+T_TICKS = [10, 20, 50, 100, 200, 500, 1000]    # ms (10: the fast engines of 2026-12 go below 20 ms)
 # where a base label sits, in points from its marker, when the default (3, 3) would hit a point,
 # a line or another label: (panel 0-2, engine, base) -> offset
 # a third element "r" sets the label right-aligned and centred on its marker, to its left
@@ -109,6 +109,10 @@ if PANEL_H < 2.0:   # the shorter panels of the shortened SAND copy: the four "u
     # (a) no longer fit one under another at the left, so WWFA's goes to the right of its point
     LABEL_OFFSET.update({(0, "WWFA", "unsplit"): (5, 2), (0, "GW Dynamic", "unsplit"): (-4, 2, "r"),
                          (0, "GW Static", "unsplit"): (-4, -3, "r")})
+    if CAMPAIGN == "2026_12":   # the fast engines: GW Static's unsplit point (341 ms) sits just under
+        # Hungarian's (640 ms), so their two labels move apart
+        LABEL_OFFSET.update({(0, "Hungarian", "unsplit"): (-4, 4, "r"), (0, "GW Static", "unsplit"): (-4, 0, "r"),
+                             (0, "GW Dynamic", "unsplit"): (-4, -1, "r")})
 plt.rcParams.update(rc)
 figs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(4)]
 axes = [ax for _, ax in figs]
