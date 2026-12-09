@@ -96,3 +96,10 @@ config.json
 
 # brainstorming mockups (local only)
 .superpowers/
+
+# the UI: its tiny trial campaign and the figures it redraws
+run/_smoke_ui*/
+figures_ui/
+.nicegui/
+# BvN Lab's campaign queue
+.bvn_lab/

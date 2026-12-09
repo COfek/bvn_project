@@ -548,7 +548,7 @@ def _jit_decompose_sorted_static_noaug(
 
 # ------------------------------------------------------------------
 # Fast engines (2026-12-08). The engines above, renamed *_dense, are the ones the campaigns up to
-# 2026-11 timed. These make the same choices with less work (agent_scripts/fast_engines.py checks it):
+# 2026-11 timed. These make the same choices with less work (src/analyses/fast_engines.py checks it):
 #   * Augment reads each dequeued row's non-zero columns from an adjacency list (columns ascending,
 #     as the dense scan visits them; columns that reach 0 are dropped when met), not all n cells.
 #   * GW Static drops entries that reach 0 from its sorted list as the sweep passes them (order kept),

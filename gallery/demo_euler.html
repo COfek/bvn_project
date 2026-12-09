@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One Euler split, step by step</title>
+<!-- BvN Lab demonstration (2026-12-10). The steps come from src/demos/euler_trace.py through the app
+     (/api/demo/euler): a mirror of the kernels that tests/test_demos.py holds to their exact result.
+     Not a figure of the paper. -->
+<style>
+:root { --t1:#e6e8ef; --t2:#b9c0d4; --t3:#8a90a6; --bd:#2a2f40; --s1:#171a23; --s2:#1e2230;
+        --red:#ef6b6b; --blue:#6c9cff; --ncons:#c792ea; --free:#5a6074; --acc:#f5b041; --ok:#3ecf8e; }
+* { box-sizing:border-box; }
+body { margin:0; padding:18px 22px; background:#0f1117; color:var(--t1); font-family:Inter,"Segoe UI",system-ui,sans-serif; font-size:13.5px; }
+h1 { font-size:18px; margin:0 0 4px; font-weight:600; } .sub { color:var(--t3); font-size:12.5px; margin-bottom:12px; }
+button, select, textarea { background:var(--s2); color:var(--t1); border:1px solid var(--bd); border-radius:8px; padding:5px 11px; font:inherit; }
+button { cursor:pointer; } button:hover { border-color:#4a5270; } button.on { background:#2b3352; border-color:#6c8cff; }
+textarea { font-family:Consolas,monospace; font-size:12.5px; width:190px; height:92px; resize:vertical; }
+.bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:10px; }
+.card { background:var(--s1); border:1px solid var(--bd); border-radius:12px; padding:12px 14px; }
+.lay { display:grid; grid-template-columns: minmax(440px, 560px) 1fr; gap:14px; align-items:start; }
+.say { font-size:14.5px; line-height:1.5; min-height:44px; padding:10px 14px; border-left:3px solid var(--acc); background:rgba(245,176,65,.07); border-radius:6px; margin-bottom:12px; }
+.lbl { color:var(--t3); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; margin:10px 0 5px; }
+.arr { display:flex; flex-wrap:wrap; gap:3px; align-items:flex-end; }
+.box { min-width:30px; height:26px; padding:0 5px; border:1px solid var(--bd); border-radius:5px; display:flex; align-items:center; justify-content:center; font-family:Consolas,monospace; font-size:12px; background:var(--s2); }
+.box.top { border-color:var(--acc); color:var(--acc); font-weight:600; }
+.box.took { background:rgba(62,207,142,.18); border-color:var(--ok); color:#9ff0c9; }
+.box.drop { text-decoration:line-through; color:var(--t3); border-style:dashed; }
+.box.new { border-color:#6c8cff; }
+.tier { display:grid; grid-template-columns:120px 1fr; align-items:center; gap:6px; margin:3px 0; }
+.tier .nm { color:var(--t2); font-size:12.5px; } .tier.used .nm { color:var(--ok); font-weight:600; }
+.mats { display:flex; gap:16px; flex-wrap:wrap; }
+table.m { border-collapse:collapse; font-family:Consolas,monospace; font-size:12px; }
+table.m td { width:28px; height:24px; text-align:center; border:1px solid #232838; }
+table.m td.h { color:var(--t3); border:none; font-size:10.5px; }
+.legend span { display:inline-flex; align-items:center; gap:5px; margin-right:12px; color:var(--t2); font-size:12px; }
+.dot { width:10px; height:10px; border-radius:50%; display:inline-block; }
+.err { color:#ff8a8a; } .muted { color:var(--t3); }
+input[type=range] { width:110px; accent-color:#6c8cff; }
+.small { font-size:12px; color:var(--t2); }
+details summary { cursor:pointer; color:var(--t2); font-size:12.5px; margin-top:8px; }
+</style></head>
+<body>
+<a href="/" target="_top" style="display:inline-block;margin-bottom:10px;color:#9fb3ff;text-decoration:none;font-size:13px;border:1px solid #2a2f40;border-radius:8px;padding:4px 10px">← Back to BvN Lab</a>
+
+<h1>One Euler split, step by step</h1>
+<div class="sub">The split halves an S-regular matrix into two (S/2)-regular ones: every unit of M[i, j] is an edge between row i and column j, a walk goes along every edge once, and each edge it takes from a row is red, from a column blue (heuristic), or the colours alternate along each circuit (plain). The steps are the code's own (src/algorithms/euler_splitting.py, mirrored and tested).</div>
+
+<div class="bar">
+  <button id="m_h" class="on" onclick="setMethod('heuristic_ruined')">Heuristic (the paper's, four tiers)</button>
+  <button id="m_e" onclick="setMethod('euler')">Plain Euler (any free edge)</button>
+  <span style="width:10px"></span>
+  <select id="ex" onchange="pickExample()">
+    <option value="figure2">Figure 2 of the paper (3 × 3, S = 4)</option>
+    <option value="euler4">4 × 4, S = 6: all four tiers used</option>
+    <option value="own">Your own matrix</option>
+  </select>
+  <textarea id="mtx" spellcheck="false" title="One row per line, numbers separated by spaces"></textarea>
+  <button onclick="load()">Run</button>
+  <span id="err" class="err"></span>
+</div>
+
+<div class="bar">
+  <button onclick="go(0)" title="first step">⏮</button>
+  <button onclick="go(cur-1)" title="previous step">◀</button>
+  <button id="play" onclick="togglePlay()">▶ Play</button>
+  <button onclick="go(cur+1)" title="next step">▶|</button>
+  <button onclick="go(steps.length-1)" title="last step">⏭</button>
+  <span class="small">speed</span><input type="range" id="speed" min="1" max="10" value="4">
+  <span id="pos" class="small"></span>
+  <span class="small muted">(keys: ← → space)</span>
+</div>
+
+<div class="say" id="say">…</div>
+
+<div class="lay">
+  <div class="card">
+    <svg id="g" width="100%" viewBox="0 0 400 300"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card" id="side"></div>
+</div>
+
+<script>
+let trace=null, steps=[], cur=0, timer=null, method='heuristic_ruined', examples={};
+const $=id=>document.getElementById(id);
+const nm=(v,n)=>v<n?`r${v}`:`c${v-n}`;
+const full=(v,n)=>v<n?`row ${v}`:`col ${v-n}`;
+
+async function init(){
+  examples = await (await fetch('/api/demo/examples')).json();
+  pickExample(); load();
+}
+function pickExample(){
+  const k=$('ex').value;
+  if(k!=='own') $('mtx').value = examples[k].map(r=>r.join(' ')).join('\n');
+  else $('mtx').focus();
+}
+function setMethod(m){ method=m; $('m_h').classList.toggle('on',m==='heuristic_ruined'); $('m_e').classList.toggle('on',m==='euler'); load(); }
+function parse(){ return $('mtx').value.trim().split(/\n+/).map(l=>l.trim().split(/[\s,;]+/).map(Number)); }
+
+async function load(){
+  stop(); $('err').textContent='';
+  const r = await fetch('/api/demo/euler',{method:'POST',headers:{'Content-Type':'application/json'},
+                         body:JSON.stringify({matrix:parse(),method})});
+  const d = await r.json();
+  if(!r.ok){ $('err').textContent=d.error; return; }
+  trace=d; steps=d.events; cur=0; layout(); show();
+}
+
+let P={};  // vertex positions
+function layout(){
+  const n=trace.n, H=Math.max(260, 60*n+40);
+  $('g').setAttribute('viewBox',`0 0 400 ${H}`);
+  P={}; for(let v=0;v<2*n;v++){ const i=v<n?v:v-n; P[v]={x:v<n?70:330, y:40+i*((H-80)/Math.max(n-1,1))}; }
+  if(n===1) {P[0].y=P[1].y=H/2;}
+  $('legend').innerHTML = method==='euler'
+    ? `<span><i class="dot" style="background:var(--free)"></i>edges left</span><span><i class="dot" style="background:var(--red)"></i>red</span><span><i class="dot" style="background:var(--blue)"></i>blue</span><span><i class="dot" style="background:var(--acc)"></i>this step</span>`
+    : `<span><i class="dot" style="background:var(--free)"></i>free</span><span><i class="dot" style="background:var(--red)"></i>locked red</span><span><i class="dot" style="background:var(--blue)"></i>locked blue</span><span><i class="dot" style="background:var(--ncons)"></i>non consistent</span><span><i class="dot" style="background:var(--acc)"></i>this step</span>`;
+}
+
+// the last value of a field at or before step s (plain-walk events carry only what changed)
+function last(s,key){ for(let k=s;k>=0;k--) if(steps[k][key]!==undefined) return steps[k][key]; return undefined; }
+
+function draw(){
+  const n=trace.n, e=steps[cur], M=trace.M; let svg='';
+  const colOf={0:'var(--free)',1:'var(--red)',2:'var(--blue)',3:'var(--ncons)'};
+  let red=last(cur,'red')||M.map(r=>r.map(()=>0)), blue=last(cur,'blue')||M.map(r=>r.map(()=>0));
+  const adj = method==='euler' ? last(cur,'adj') : null;
+  for(let i=0;i<n;i++) for(let j=0;j<n;j++){
+    if(!M[i][j]) continue;
+    const a=P[i], b=P[n+j];
+    let col='var(--free)', left, w=1.6;
+    if(method==='euler'){ left = adj? (adj[i][String(n+j)]||0) : M[i][j];
+      if(red[i][j]&&!blue[i][j]) col='var(--red)'; else if(blue[i][j]&&!red[i][j]) col='var(--blue)'; else if(red[i][j]&&blue[i][j]) col='var(--ncons)';
+      if(!left && !red[i][j] && !blue[i][j]) col='#3a4058'; }
+    else { left=e.cnt[i][j]; col=colOf[e.dir[i][j]]; }
+    const hot = e.pair ? (e.pair[0]===i&&e.pair[1]===j) : (e.u!==undefined && e.v!==undefined &&
+                ((e.v===i&&e.u===n+j)||(e.u===i&&e.v===n+j)) || (e.row===i&&e.col===j&&e.kind==='colour'));
+    if(hot){ col='var(--acc)'; w=4; }
+    svg+=`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${col}" stroke-width="${w}" stroke-opacity="${left||hot?1:.35}"/>`;
+    const t=.27, mx=a.x+(b.x-a.x)*t, my=a.y+(b.y-a.y)*t;
+    const lab = `${left} left · ${red[i][j]}r ${blue[i][j]}b`;
+    svg+=`<rect x="${mx-42}" y="${my-9}" width="84" height="17" rx="8" fill="#0f1117" stroke="${col}" stroke-width=".8"/><text x="${mx}" y="${my+3}" fill="#c3c7d4" font-size="10" text-anchor="middle" font-family="Consolas">${lab}</text>`;
+  }
+  const curV = e.kind==='colour' ? null : (e.u!==undefined? e.u : e.v);
+  for(let v=0;v<2*n;v++){
+    const p=P[v], on=v===curV, from=e.kind==='take'&&v===e.v;
+    const deg = e.deg? e.deg[v] : null;
+    svg+=`<circle cx="${p.x}" cy="${p.y}" r="17" fill="${on?'#3a3320':'#1e2230'}" stroke="${on?'var(--acc)':from?'#9fb3ff':'#4a5270'}" stroke-width="${on||from?2.5:1.2}"/>`;
+    svg+=`<text x="${p.x}" y="${p.y+4}" fill="#e6e8ef" font-size="12" text-anchor="middle" font-weight="600">${nm(v,n)}</text>`;
+    if(deg!==null) svg+=`<text x="${v<n?p.x-30:p.x+30}" y="${p.y+4}" fill="#8a90a6" font-size="10" text-anchor="middle">deg ${deg}</text>`;
+  }
+  svg+=`<text x="70" y="18" fill="#8a90a6" font-size="11" text-anchor="middle">rows</text><text x="330" y="18" fill="#8a90a6" font-size="11" text-anchor="middle">columns</text>`;
+  $('g').innerHTML=svg;
+}
+
+function arr(list, cls){ return `<div class="arr">${list.map((x,k)=>`<div class="box ${cls?cls(x,k):''}">${x}</div>`).join('')||'<span class="muted">empty</span>'}</div>`; }
+function mat(A, title, color){
+  const n=A.length;
+  let h=`<div><div class="lbl">${title}</div><table class="m"><tr><td class="h"></td>${A[0].map((_,j)=>`<td class="h">c${j}</td>`).join('')}</tr>`;
+  A.forEach((r,i)=>{ h+=`<tr><td class="h">r${i}</td>`+r.map((x,j)=>`<td style="${color?color(x,i,j):''}">${x===0?'<span class=muted>·</span>':x}</td>`).join('')+'</tr>'; });
+  return h+'</table></div>';
+}
+
+function sideHeuristic(){
+  const n=trace.n, e=steps[cur];
+  const v = e.kind==='take'? e.v : e.v;
+  let h='';
+  if(e.kind==='sort'){
+    h+=`<div class="lbl">every vertex's empty stack after the sort (bottom → top; the top pops first)</div>`;
+    for(let w=0;w<2*n;w++) h+=`<div class="tier"><span class="nm">${full(w,n)}</span>${arr(e.stacks.empty[w].map(x=>w<n?`c${x}`:`r${x}`),(x,k,)=>k===e.stacks.empty[w].length-1?'top':'')}</div>`;
+  } else if(v!==undefined){
+    h+=`<div class="lbl">${full(v,n)}'s four stacks after this step (bottom → top)</div>`;
+    const TI=['consistent','empty','non consistent','opposite'];
+    for(const t of TI){
+      const s=e.stacks[t][v]||[], used=e.tier===t;
+      const dropped=(e.dropped||[]).filter(d=>d[0]===t).map(d=>v<n?`c${d[1]}`:`r${d[1]}`);
+      const shown=s.map(x=>v<n?`c${x}`:`r${x}`);
+      h+=`<div class="tier ${used?'used':''}"><span class="nm">${t}${used?' ✓':''}</span><div class="arr">${
+        dropped.map(x=>`<div class="box drop" title="stale: thrown away">${x}</div>`).join('')}${
+        shown.length? shown.map((x,k)=>`<div class="box ${k===shown.length-1?(used?'took':'top'):''}">${x}</div>`).join('') : (dropped.length?'':'<span class="muted">empty</span>')}</div></div>`;
+    }
+    if(e.pushed && e.pushed.length) h+=`<div class="small" style="margin-top:4px">pushed: ${e.pushed.map(p=>`${p[2]!==undefined?(p[1]<n?'c'+p[2]:'r'+p[2]):''} on ${full(p[1],n)}'s ${p[0]} stack`).join('; ')}</div>`;
+  }
+  const walk=e.walk||[];
+  h+=`<div class="lbl">walk array (it is also the stack; top = ${walk.length})</div>`+arr(walk.map(w=>nm(w,n)),(x,k)=>k===walk.length-1?'top':'');
+  const dirc={0:'',1:'background:rgba(239,107,107,.25)',2:'background:rgba(108,156,255,.25)',3:'background:rgba(199,146,234,.28)'};
+  h+=`<div class="mats">`+mat(e.cnt,'cnt: copies left per pair',(x,i,j)=>dirc[e.dir[i][j]])+
+     mat(e.red,'red half',x=>x?'color:#ffb0b0':'')+mat(e.blue,'blue half',x=>x?'color:#b0c8ff':'')+`</div>`;
+  h+=`<div class="small" style="margin-top:6px">cnt cells are coloured by the pair's direction (dir_arr): none = free, red, blue, purple = non consistent.</div>`;
+  return h;
+}
+
+function sidePlain(){
+  const n=trace.n, e=steps[cur];
+  let h='';
+  const stack=last(cur,'stack')||[], path=last(cur,'node_path')||[];
+  if(e.kind!=='colour'){
+    h+=`<div class="lbl">stack (top at the right)</div>`+arr(stack.map(w=>nm(w,n)),(x,k)=>k===stack.length-1?'top':'');
+    h+=`<div class="lbl">node_path (the circuit, read backwards at the end)</div>`+arr(path.map(w=>nm(w,n)));
+    const adj=last(cur,'adj');
+    if(adj){ h+=`<div class="lbl">edges left at each vertex, in the order the walk takes them</div>`;
+      for(let v=0;v<2*n;v++){ const ks=Object.keys(adj[v]); h+=`<div class="tier"><span class="nm">${full(v,n)}</span>${arr(ks.map(k=>`${nm(+k,n)}×${adj[v][k]}`),(x,k)=>k===0?'top':'')}</div>`; } }
+  }
+  const red=last(cur,'red'), blue=last(cur,'blue');
+  if(red) h+=`<div class="mats">`+mat(red,'red half',x=>x?'color:#ffb0b0':'')+mat(blue,'blue half',x=>x?'color:#b0c8ff':'')+`</div>`;
+  else h+=`<div class="small" style="margin-top:8px">The colours are given after the walk: once every circuit is known, its edges are coloured red and blue in turn.</div>`;
+  return h;
+}
+
+function show(){
+  if(!trace) return;
+  cur=Math.max(0,Math.min(cur,steps.length-1));
+  $('say').textContent=steps[cur].text;
+  $('pos').textContent=`step ${cur+1} of ${steps.length}`;
+  draw();
+  $('side').innerHTML = method==='euler'? sidePlain() : sideHeuristic();
+  if(cur===steps.length-1){ $('say').textContent += '  Done: each half is now (S/2)-regular.'; stop(); }
+}
+function go(k){ cur=k; show(); }
+function stop(){ if(timer){clearInterval(timer);timer=null;} $('play').textContent='▶ Play'; }
+function togglePlay(){
+  if(timer){stop();return;}
+  if(cur>=steps.length-1) cur=0;
+  $('play').textContent='⏸ Pause';
+  const tick=()=>{ if(cur>=steps.length-1){stop();return;} cur++; show(); };
+  timer=setInterval(tick, 1600/ +$('speed').value);
+}
+$('speed').oninput=()=>{ if(timer){ stop(); togglePlay(); } };
+document.addEventListener('keydown',ev=>{ if(ev.target.tagName==='TEXTAREA') return;
+  if(ev.key==='ArrowRight'){go(cur+1);} else if(ev.key==='ArrowLeft'){go(cur-1);} else if(ev.key===' '){ev.preventDefault();togglePlay();} });
+init();
+</script>
+</body></html>

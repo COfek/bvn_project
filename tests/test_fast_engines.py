@@ -2,7 +2,7 @@
 
 GW Static and WWFA must make exactly the same choices. GW Dynamic orders equal values by (row, col),
 so its choices can differ; it must still return perfect matchings with C = S on regular input.
-(agent_scripts/fast_engines.py checks GW Dynamic against a dense engine with the same tie rule.)
+(src/analyses/fast_engines.py checks GW Dynamic against a dense engine with the same tie rule.)
 """
 import numpy as np
 import pytest

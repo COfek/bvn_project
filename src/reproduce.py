@@ -8,6 +8,13 @@ when a module is imported. The outputs go to the folder src/utils/paths.py names
 `paper` next to this repository, or BVN_PAPER_DIR). Nothing is measured: the modules only read
 the committed results, so this takes a few minutes.
 
+The data is the one the paper quotes since 2026-12-09: the campaign of the fast engines
+(BVN_CAMPAIGN=2026_12, one sweep of every engine) and its workloads (BVN_RUN_ROOT=
+run/fast_engines_2026_12: traffic model, MoE n = 8 and n = 256, Radix scale). Checked on 2026-12-10:
+every table the paper includes comes out identical to the paper's copy. Set either variable to
+read another campaign (for example BVN_CAMPAIGN=2026_11 BVN_RUN_ROOT=run/rerun_2026_11e for the
+November rerun).
+
 Some figures of the SAND version have layout variants (shorter panels, side by side), drawn with
 further variables described at the top of each module; this command draws the default layout.
 """
@@ -20,6 +27,7 @@ import sys
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
+PAPER_DATA = {"BVN_CAMPAIGN": "2026_12", "BVN_RUN_ROOT": "run/fast_engines_2026_12"}
 
 MODULES = [
     "src.tables.make_paper_tables",
@@ -43,7 +51,7 @@ def main() -> int:
     venues = ("main", "sand") if args.venue == "both" else (args.venue,)
     failed = []
     for venue in venues:
-        env = dict(os.environ, BVN_VENUE=venue)
+        env = {**PAPER_DATA, **os.environ, "BVN_VENUE": venue}   # the paper's data unless set
         for mod in MODULES:
             r = subprocess.run([sys.executable, "-m", mod], cwd=REPO, env=env,
                                capture_output=True, text=True)

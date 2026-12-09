@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Euler splitting down to depth d</title>
+<!-- BvN Lab demonstration (2026-12-10). The splits and permutations come from src/demos/methods.py through
+     the app (/api/demo/euler_tree), which runs euler_splitting.euler_split_once (the paper's split,
+     heuristic_ruined) and the campaigns' kernels, untimed. tests/test_demo_methods.py holds N to
+     decompose_euler_framework. -->
+</head><body>
+<h1>Euler splitting down to depth d</h1>
+<div class="sub">Each split cuts a k-regular matrix into two matrices of half the row sum (the paper's split,
+heuristic_ruined). After d levels there are up to 2<sup>d</sup> leaves; each leaf is decomposed with the chosen
+engine, and all leaves can run in parallel. When a row sum is odd, the split first takes out one permutation and
+gives it to the first half.</div>
+<div class="bar" id="engines"></div>
+<div class="bar">
+  <span style="color:var(--t3)">depth d</span><select id="depth"></select>
+  <select id="ex"></select><textarea id="ta"></textarea><button id="run">Run</button><span class="err" id="err"></span>
+</div>
+<div class="bar" id="steps"></div>
+<div class="say" id="say"></div>
+<div style="display:grid;grid-template-columns:1fr auto;gap:14px;align-items:start">
+  <div class="card"><div class="lbl">The tree</div><div id="tree"></div></div>
+  <div class="card"><div class="lbl" id="what"></div><div id="main"></div>
+    <div class="lbl">Every depth on this matrix (same engine)</div><div id="depths"></div><div id="chart" style="margin-top:8px"></div></div>
+</div>
+<script src="demo_common.js"></script>
+<script>
+const ENG = {wfa: 'WFA', wwfa: 'WWFA', heavy: 'GW Dynamic', heavy_static: 'GW Static'};
+let engine = 'heavy', R = null, want = 2;
+D.$('#engines').innerHTML = Object.entries(ENG).map(([k, v]) => `<button data-e="${k}">${v}</button>`).join('');
+D.$('#engines').onclick = e => { if (e.target.dataset.e) { engine = e.target.dataset.e; run(); } };
+D.$('#depth').onchange = () => { want = +D.$('#depth').value; run(); };
+D.$('#run').onclick = run;
+D.examples(D.$('#ex'), D.$('#ta'), [['engines4', '4 × 4, k = 14'], ['euler4', '4 × 4, k = 6'], ['figure2', 'Figure 2 of the paper (3 × 3)']]).then(run);
+
+async function run() {
+  document.querySelectorAll('#engines button').forEach(b => b.classList.toggle('on', b.dataset.e === engine));
+  D.$('#err').textContent = '';
+  const M = D.parse(D.$('#ta').value);
+  try {
+    const k = M[0].reduce((a, b) => a + b, 0);
+    let md = 0; while ((1 << (md + 1)) <= k && md < 6) md++;
+    R = await D.api('euler_tree', {matrix: M, depth: Math.min(want, md), engine});
+  } catch (e) { D.$('#err').textContent = e.message; return; }
+  D.$('#depth').innerHTML = Array.from({length: R.max_depth + 1}, (_, d) => `<option ${d === R.depth ? 'selected' : ''}>${d}</option>`).join('');
+  D.$('#depths').innerHTML = `<table class="t"><tr><th>depth</th><th>leaves</th><th>N</th><th>cycle</th></tr>` +
+    R.by_depth.map(b => `<tr class="${b.depth === R.depth ? 'cur' : ''}"><td>${b.depth === 0 ? '0 (unsplit)' : b.depth}</td><td>${2 ** b.depth}</td><td>${b.N}</td><td>${D.fmt(b.cycle)}</td></tr>`).join('') + '</table>';
+  D.$('#chart').innerHTML = D.scatter(R.by_depth.map(b => ({x: b.N, y: b.cycle, label: 'd = ' + b.depth, hi: b.depth === R.depth, col: '#3ecf8e'})), {w: 320, h: 210});
+  const steps = R.levels.map((_, l) => ({t: 'level', l}));
+  R.leaves.forEach((lf, i) => { if (lf.N) steps.push({t: 'leaf', i}); });
+  steps.push({t: 'done'});
+  D.stepper(D.$('#steps'), steps, i => show(steps[i]));
+}
+
+function tree(upto, leaf) {
+  const n = R.M.length, max = R.k;
+  D.$('#tree').innerHTML = R.levels.map((lv, l) => {
+    const px = Math.max(3, Math.min(14, Math.floor(820 / (lv.length * (n + 2)))));
+    return `<div style="display:flex;justify-content:space-around;gap:6px;margin:6px 0;opacity:${l <= upto ? 1 : .15}">` + lv.map((nd, i) =>
+      `<div style="text-align:center;padding:3px;border-radius:6px;border:1px solid ${l === R.depth && leaf === i ? 'var(--acc)' : 'transparent'}">` +
+      `<div style="font-size:10.5px;color:var(--t3)">S = ${nd.S}${nd.kept ? ' (kept)' : ''}</div>` +
+      (px >= 12 ? D.grid(nd.M, () => ({}), {w: 22, h: 20, heads: false}) : D.mini(nd.M, px, max)) + '</div>').join('') + '</div>';
+  }).join('');
+}
+
+function show(s) {
+  if (s.t === 'level') {
+    const lv = R.levels[s.l], Ss = [...new Set(lv.map(x => x.S))].join(' or ');
+    D.$('#say').innerHTML = s.l === 0 ? `The matrix, k = ${R.k}. Depth ${R.depth}: ${R.depth ? `${R.depth} levels of splits follow` : 'no split, the matrix is decomposed whole'}.`
+      : `Level ${s.l}: every matrix of level ${s.l - 1} split in two. ${lv.length} matrices, each with row sum ${Ss}. The matrices of a level add up to the original.`;
+    D.$('#what').textContent = s.l === 0 ? 'the matrix' : `level ${s.l}, first matrix`;
+    D.$('#main').innerHTML = D.grid(lv[0].M);
+    tree(s.l);
+  } else if (s.t === 'leaf') {
+    const lf = R.leaves[s.i], M = R.levels[R.depth][s.i].M;
+    D.$('#say').innerHTML = `Leaf ${s.i + 1} of ${R.leaves.length}, row sum ${R.levels[R.depth][s.i].S}: ${R.name} finds ${lf.N} permutations, weights ${lf.perms.map(p => D.fmt(p.weight)).join(', ')} (sum ${D.fmt(lf.cycle)}).`;
+    D.$('#what').textContent = `leaf ${s.i + 1}`;
+    D.$('#main').innerHTML = D.grid(M) + '<div class="lbl">its permutations</div>' + lf.perms.map((p, i) =>
+      `<div style="font-size:12px;color:var(--t2)">${i + 1}. weight ${D.fmt(p.weight)}: ${p.matching.map(([r, c]) => `${r}→${c}`).join(' ')}</div>`).join('');
+    tree(R.depth, s.i);
+  } else {
+    D.$('#say').innerHTML = `Done. N = ${R.leaves.filter(l => l.N).length > 1 ? R.leaves.filter(l => l.N).map(l => l.N).join(' + ') + ' = ' : ''}<b>${R.N}</b> permutations, cycle length <b>${D.fmt(R.cycle)}</b> (k = ${R.k}). The table gives every depth on this matrix.`;
+    D.$('#what').textContent = 'the matrix'; D.$('#main').innerHTML = D.grid(R.M);
+    tree(R.depth);
+  }
+}
+</script>
+</body></html>

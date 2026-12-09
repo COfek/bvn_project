@@ -27,7 +27,7 @@ newest first. They are: how often a configuration repeats (his question O25; dat
 in yellow, the changes they led to in blue, open points in orange), §5 after the meeting of 12-06,
 and Ofek's answers to R8.
 
-The live branch of this repository is `euler_splitting`; `master` is far behind it.
+The live branch of this repository is `master` (since 2026-12-10, Ofek: "make the most update branch the main branch"); `euler_splitting`, where the work was done until then, points to the same commit.
 
 ## Start here (new Claude session)
 
@@ -63,6 +63,10 @@ Layout:
 - `run/<campaign>/`, `euler_exp/`: the campaign results the paper quotes (named folders only;
   the old timestamped sweeps `run/2026MMDD_*`, `summary/` and `step_exp/` are not in git).
 - `tests/`: `pytest -q -k "not visual"`.
+- BvN Lab, the local web app (2026-12-09/10): `python -m src.ui` (http://127.0.0.1:8080), code in
+  `src/ui/`; campaigns launched by `python -m src.campaign` (`src/campaign/`, presets in
+  `experiments/presets/`, queue in `.bvn_lab/`); the Gallery's pages in `gallery/`, their
+  computations in `src/demos/`; the residual viewer in `src/residual.py`. Help guide: `src/ui/guide.md`.
 
 Environment: Python 3.13, `python -m venv .venv`, `.venv\Scripts\pip install -r
 requirements.txt`. The paper's timings were measured on the author's desktop (24 logical

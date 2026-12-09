@@ -1,0 +1,963 @@
+{
+ "name": "fast_engines_2026_12",
+ "root": "run/fast_engines_2026_12",
+ "steps": [
+  {
+   "label": "radix heavy",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "heavy",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "2",
+    "4",
+    "8",
+    "16",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/radix/heavy"
+   ],
+   "log": "run/fast_engines_2026_12/logs/radix_heavy.log",
+   "out": "run/fast_engines_2026_12/sweep1/radix/heavy",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "radix",
+    "engine": "heavy",
+    "bases": [
+     2,
+     4,
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "label": "radix heavy_static",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "heavy_static",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "2",
+    "4",
+    "8",
+    "16",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/radix/heavy_static"
+   ],
+   "log": "run/fast_engines_2026_12/logs/radix_heavy_static.log",
+   "out": "run/fast_engines_2026_12/sweep1/radix/heavy_static",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "radix",
+    "engine": "heavy_static",
+    "bases": [
+     2,
+     4,
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "label": "radix wwfa",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "wwfa",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "2",
+    "4",
+    "8",
+    "16",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/radix/wwfa"
+   ],
+   "log": "run/fast_engines_2026_12/logs/radix_wwfa.log",
+   "out": "run/fast_engines_2026_12/sweep1/radix/wwfa",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "radix",
+    "engine": "wwfa",
+    "bases": [
+     2,
+     4,
+     8,
+     16
+    ]
+   }
+  },
+  {
+   "label": "baseline heavy",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "heavy_bvn",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/baseline/heavy"
+   ],
+   "log": "run/fast_engines_2026_12/logs/baseline_heavy.log",
+   "out": "run/fast_engines_2026_12/sweep1/baseline/heavy",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "baseline",
+    "engine": "heavy"
+   }
+  },
+  {
+   "label": "baseline heavy_static",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "heavy_static_bvn",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/baseline/heavy_static"
+   ],
+   "log": "run/fast_engines_2026_12/logs/baseline_heavy_static.log",
+   "out": "run/fast_engines_2026_12/sweep1/baseline/heavy_static",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "baseline",
+    "engine": "heavy_static"
+   }
+  },
+  {
+   "label": "baseline wwfa",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "1000",
+    "--engine",
+    "wwfa_bvn",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/baseline/wwfa"
+   ],
+   "log": "run/fast_engines_2026_12/logs/baseline_wwfa.log",
+   "out": "run/fast_engines_2026_12/sweep1/baseline/wwfa",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "baseline",
+    "engine": "wwfa"
+   }
+  },
+  {
+   "label": "workload tm",
+   "argv": [
+    "-m",
+    "src.workloads.tm_workload_experiment"
+   ],
+   "log": "run/fast_engines_2026_12/logs/workload_tm.log",
+   "out": null,
+   "env": {
+    "BVN_RUN_ROOT": "run/fast_engines_2026_12"
+   },
+   "timed": true,
+   "meta": {
+    "kind": "workload",
+    "workload": "tm"
+   }
+  },
+  {
+   "label": "workload moe",
+   "argv": [
+    "-m",
+    "src.workloads.moe_trace_experiment"
+   ],
+   "log": "run/fast_engines_2026_12/logs/workload_moe.log",
+   "out": null,
+   "env": {
+    "BVN_RUN_ROOT": "run/fast_engines_2026_12"
+   },
+   "timed": true,
+   "meta": {
+    "kind": "workload",
+    "workload": "moe"
+   }
+  },
+  {
+   "label": "workload radix_scale",
+   "argv": [
+    "-m",
+    "src.workloads.radix_scale_campaign"
+   ],
+   "log": "run/fast_engines_2026_12/logs/workload_radix_scale.log",
+   "out": null,
+   "env": {
+    "BVN_RUN_ROOT": "run/fast_engines_2026_12"
+   },
+   "timed": true,
+   "meta": {
+    "kind": "workload",
+    "workload": "radix_scale"
+   }
+  },
+  {
+   "label": "euler heavy block 0",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy/block_0"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy/block_0.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy/block_0",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 0
+   }
+  },
+  {
+   "label": "euler heavy block 200",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "242",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy/block_200"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy/block_200.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy/block_200",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 200
+   }
+  },
+  {
+   "label": "euler heavy block 400",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "442",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy/block_400"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy/block_400.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy/block_400",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 400
+   }
+  },
+  {
+   "label": "euler heavy block 600",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "642",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy/block_600"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy/block_600.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy/block_600",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 600
+   }
+  },
+  {
+   "label": "euler heavy block 800",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "200",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "842",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy/block_800"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy/block_800.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy/block_800",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 800
+   }
+  },
+  {
+   "label": "euler heavy_static block 0",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy_static",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_0"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_0.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_0",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy_static",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 0
+   }
+  },
+  {
+   "label": "euler heavy_static block 200",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy_static",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "242",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_200"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_200.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_200",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy_static",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 200
+   }
+  },
+  {
+   "label": "euler heavy_static block 400",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy_static",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "442",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_400"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_400.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_400",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy_static",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 400
+   }
+  },
+  {
+   "label": "euler heavy_static block 600",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy_static",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "642",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_600"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_600.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_600",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy_static",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 600
+   }
+  },
+  {
+   "label": "euler heavy_static block 800",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "200",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy_static",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "842",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_800"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_800.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/heavy_static/block_800",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy_static",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 800
+   }
+  },
+  {
+   "label": "euler wwfa block 0",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/wwfa/block_0"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_0.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_0",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 0
+   }
+  },
+  {
+   "label": "euler wwfa block 200",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "242",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/wwfa/block_200"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_200.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_200",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 200
+   }
+  },
+  {
+   "label": "euler wwfa block 400",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "442",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/wwfa/block_400"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_400.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_400",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 400
+   }
+  },
+  {
+   "label": "euler wwfa block 600",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "205",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "642",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/wwfa/block_600"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_600.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_600",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 600
+   }
+  },
+  {
+   "label": "euler wwfa block 800",
+   "argv": [
+    "main.py",
+    "-n",
+    "256",
+    "-k",
+    "256",
+    "--max-weight",
+    "64",
+    "-s",
+    "200",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "3",
+    "4",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "842",
+    "--no-plot",
+    "-o",
+    "run/fast_engines_2026_12/sweep1/euler/wwfa/block_800"
+   ],
+   "log": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_800.log",
+   "out": "run/fast_engines_2026_12/sweep1/euler/wwfa/block_800",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "block": 800
+   }
+  },
+  {
+   "label": "euler merge",
+   "argv": [
+    "-m",
+    "src.workloads.merge_euler_blocks",
+    "run/fast_engines_2026_12",
+    "1000",
+    "5"
+   ],
+   "log": "run/fast_engines_2026_12/logs/euler_merge.log",
+   "out": null,
+   "env": {},
+   "timed": false,
+   "meta": {
+    "kind": "merge"
+   }
+  }
+ ],
+ "idle_check": false,
+ "window": null,
+ "retries": 1,
+ "description": "The campaigns with the fast engines of 2026-12-08, one sweep (experiments/run_fast_engines_2026_12.ps1). The computer must be free for the whole run."
+}

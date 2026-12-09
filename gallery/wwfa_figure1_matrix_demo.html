@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>WWFA on the 6x6 demand matrix of Figure 1</title>
+<style>
+:root { --text-primary:#e6e8ef; --text-secondary:#b9c0d4; --text-muted:#8a90a6; --text-accent:#9fb3ff;
+        --text-danger:#ff8a8a; --text-success:#7ee2b0; --surface-1:#171a23; --bg-accent:rgba(108,140,255,.18);
+        --bg-danger:rgba(239,91,91,.18); --bg-success:rgba(62,207,142,.18); --border:#2a2f40;
+        --border-accent:#6c8cff; --border-danger:#ef5b5b; --border-success:#3ecf8e; --radius:10px; }
+body { margin:0; padding:24px; background:#0f1117; color:var(--text-primary);
+       font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size:14px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+button { background:#1e2230; color:var(--text-primary); border:1px solid var(--border); border-radius:8px;
+          padding:6px 12px; cursor:pointer; }
+</style></head>
+<body>
+<a href="/" target="_top" style="display:inline-block;margin-bottom:10px;color:#9fb3ff;text-decoration:none;font-size:13px;border:1px solid #2a2f40;border-radius:8px;padding:4px 10px">← Back to BvN Lab</a>
+
+<!-- Interactive demo first drawn in a Claude session of 2026-12-06 (widget wwfa_figure1_matrix_demo), saved as a standalone page for the UI's gallery. Not a figure of the paper. -->
+<h2 class="sr-only">Interactive WWFA demonstration on the 6 by 6 demand matrix of Figure 1: cells shaded by read order, and stepping through the configurations.</h2>
+<style>
+.g{display:grid;grid-template-columns:40px repeat(6,52px);gap:4px;align-items:center}
+.c{height:52px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;position:relative;border:0.5px solid var(--border)}
+.c small{position:absolute;top:3px;left:6px;font-size:11px;opacity:.85}
+.c.took{outline:4px solid var(--border-success);outline-offset:-4px;font-weight:500}
+.c.skip{outline:3px dashed var(--border-danger);outline-offset:-3px}
+.h{font-size:12px;color:var(--text-secondary);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 1rem}
+.lg{display:flex;gap:4px;align-items:center;font-size:12px;color:var(--text-secondary);margin-top:10px}
+.lg span{width:22px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<div style="padding:1rem 0">
+<div class="row">
+<button onclick="order()">Show read order</button>
+<button onclick="step()">Next configuration <i class="ti ti-player-play" aria-hidden="true"></i></button>
+<button onclick="reset()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button>
+</div>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+<div><div class="g" id="grid"></div><div class="lg" id="legend"></div></div>
+<div style="flex:1;min-width:220px;font-size:14px;line-height:1.7;color:var(--text-primary)" id="info"></div>
+</div>
+<div style="font-size:12px;color:var(--text-secondary);margin-top:1rem">Shade: the step at which this configuration reads the cell, light first, dark last. Small number: the cell's diagonal, (column − row) mod 6. Rows are inputs, columns are outputs.</div>
+</div>
+<script>
+const n=6, D=[[0,6,0,2,0,2],[3,2,2,0,0,3],[0,0,3,2,3,2],[2,0,3,0,2,3],[3,0,2,0,5,0],[2,2,0,6,0,0]];
+const shades=['#E6F1FB','#B5D4F4','#85B7EB','#378ADD','#185FA5','#0C447C'];
+const ink=['#0C447C','#0C447C','#042C53','#ffffff','#ffffff','#ffffff'];
+let M,t,total,cfgs;
+const grid=document.getElementById('grid'),info=document.getElementById('info'),legend=document.getElementById('legend');
+legend.innerHTML='step 1'+shades.map(c=>`<span style="background:${c}"></span>`).join('')+'step 6';
+const dg=(i,j)=>((j-i)%n+n)%n;
+function draw(start,cls){let h='<div></div>';for(let j=0;j<n;j++)h+=`<div class="h">out ${j}</div>`;
+for(let i=0;i<n;i++){h+=`<div class="h">in ${i}</div>`;for(let j=0;j<n;j++){const s=(dg(i,j)-start+n)%n;const v=M[i][j];
+h+=`<div class="c ${cls?cls(i,j):''}" style="background:${shades[s]};color:${ink[s]}"><small>${dg(i,j)}</small>${v?v:'·'}</div>`}}grid.innerHTML=h}
+function reset(){M=D.map(r=>r.slice());t=0;total=0;cfgs=0;draw(0);info.innerHTML='Every row and column sums to 10, so the best possible cycle is 10.<br><br>The shading shows the order in which the first configuration reads the cells: diagonal 0 at step 1, diagonal 5 at step 6.<br><br>Press <b>Next configuration</b> to watch WWFA build one.'}
+function order(){draw(t%n);info.innerHTML=`Next configuration starts at diagonal ${t%n}: that diagonal is the lightest, and each one after it a shade darker, wrapping round.`}
+function step(){if(M.flat().every(v=>v===0)){info.innerHTML=`Done: ${cfgs} configurations, cycle ${total}, against the optimum 10. Port-time wasted: ${Math.round(100*(total-10)/total)}%.`;draw(t%n);return}
+const start=t%n,rf=Array(n).fill(1),cf=Array(n).fill(1),took=[],skip=[];
+for(let s=0;s<n;s++){const d=(start+s)%n;for(let i=0;i<n;i++){const j=(i+d)%n;if(M[i][j]>0){if(rf[i]&&cf[j]){took.push([i,j]);rf[i]=0;cf[j]=0}else skip.push([i,j])}}}
+const lam=Math.min(...took.map(([i,j])=>M[i][j]));
+draw(start,(i,j)=>took.some(c=>c[0]===i&&c[1]===j)?'took':(skip.some(c=>c[0]===i&&c[1]===j)?'skip':''));
+const idle=n-took.length;
+info.innerHTML=`<b>Configuration ${cfgs+1}</b> starts at diagonal ${start}.<br>Solid green outline: taken. Dashed red: has traffic, but its input or output was already taken.<br><br>${took.length} of 6 ports connected${idle?`, ${idle} idle`:''}. Held for ${lam}, its smallest taken cell.`;
+took.forEach(([i,j])=>M[i][j]-=lam);total+=lam;cfgs++;t++;
+info.innerHTML+=`<br><br>Cycle so far: ${total} (optimum 10). The numbers shown are the demand before this configuration is subtracted.`}
+reset();
+</script>
+
+</body></html>

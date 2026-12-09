@@ -66,7 +66,7 @@ spreads: list[float] = []   # every between-sweep spread seen, for the summary
 # N counts distinct configurations: Proposition 3 takes the union of the component decompositions
 # as a set, a repeated configuration merged with its weights added (Chen, 2026-12-09). The campaign
 # CSVs hold the multiset count; run/distinct_configurations_2026_12/per_matrix.csv (written by
-# agent_scripts/count_repeated_configurations.py) holds both counts for the same 995 matrices.
+# src/analyses/count_repeated_configurations.py) holds both counts for the same 995 matrices.
 SET_N = pd.read_csv(os.path.join(ROOT, "run", "distinct_configurations_2026_12", "per_matrix.csv")
                     ).groupby(["method", "engine", "param"])[["N", "N_distinct"]].mean()
 

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Radix, step by step</title>
+<!-- BvN Lab demonstration (2026-12-10). The planes and permutations come from src/demos/methods.py through
+     the app (/api/demo/radix), which runs radix_decomposition.extract_digit_planes and the campaigns'
+     kernels, untimed. tests/test_demo_methods.py holds N and the cycle length to decompose_radix. -->
+</head><body>
+<h1>Radix, step by step</h1>
+<div class="sub">Radix writes every entry in base B. The B-th digits form one matrix per digit position, a digit
+plane, whose permutations count B<sup>d</sup> times. Each plane is decomposed on its own with the chosen engine, so
+the planes can run in parallel. A plane is not k-regular: some rows have a smaller sum than others.</div>
+<div class="bar" id="engines"></div>
+<div class="bar">
+  <span style="color:var(--t3)">base B</span><select id="base"><option>2</option><option>4</option><option>8</option><option>16</option><option>32</option></select>
+  <select id="ex"></select><textarea id="ta"></textarea><button id="run">Run</button><span class="err" id="err"></span>
+</div>
+<div class="bar" id="steps"></div>
+<div class="say" id="say"></div>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start">
+  <div class="card"><div class="lbl" id="what"></div><div id="main"></div></div>
+  <div class="card"><div class="lbl">The digit planes</div><div id="planes" style="display:flex;gap:12px;flex-wrap:wrap"></div>
+    <div class="lbl">Every base on this matrix (same engine)</div><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:start"><div id="bases"></div><div id="chart"></div></div></div>
+</div>
+<script src="demo_common.js"></script>
+<script>
+const ENG = {wfa: 'WFA', wwfa: 'WWFA', heavy: 'GW Dynamic', heavy_static: 'GW Static'};
+let engine = 'heavy', R = null;
+D.$('#engines').innerHTML = Object.entries(ENG).map(([k, v]) => `<button data-e="${k}">${v}</button>`).join('');
+D.$('#engines').onclick = e => { if (e.target.dataset.e) { engine = e.target.dataset.e; run(); } };
+D.$('#base').onchange = run; D.$('#run').onclick = run;
+D.examples(D.$('#ex'), D.$('#ta'), [['engines4', '4 × 4, k = 14'], ['euler4', '4 × 4, k = 6'], ['figure2', 'Figure 2 of the paper (3 × 3)']]).then(run);
+
+const digits = (v, b) => { const d = []; do { d.unshift(v % b); v = Math.floor(v / b); } while (v > 0); return d; };
+
+async function run() {
+  document.querySelectorAll('#engines button').forEach(b => b.classList.toggle('on', b.dataset.e === engine));
+  D.$('#err').textContent = '';
+  try { R = await D.api('radix', {matrix: D.parse(D.$('#ta').value), base: +D.$('#base').value, engine}); }
+  catch (e) { D.$('#err').textContent = e.message; return; }
+  const B = R.base, steps = [{t: 'matrix'}];
+  R.planes.forEach((p, d) => steps.push({t: 'plane', d}));
+  R.planes.forEach((p, d) => p.perms.forEach((q, i) => steps.push({t: 'perm', d, i})));
+  steps.push({t: 'done'});
+  D.$('#bases').innerHTML = `<table class="t"><tr><th>setup</th><th>planes</th><th>N</th><th>cycle</th></tr>` +
+    `<tr><td>Unsplit</td><td>–</td><td>${R.unsplit.N}</td><td>${D.fmt(R.unsplit.cycle)}</td></tr>` +
+    R.bases.map(b => `<tr class="${b.base === B ? 'cur' : ''}"><td>Radix ${b.base}</td><td>${b.planes}</td><td>${b.N}</td><td>${D.fmt(b.cycle)}</td></tr>`).join('') + '</table>';
+  D.$('#chart').innerHTML = D.scatter([{x: R.unsplit.N, y: R.unsplit.cycle, label: 'Unsplit', col: '#8a90a6'},
+    ...R.bases.map(b => ({x: b.N, y: b.cycle, label: 'B = ' + b.base, hi: b.base === B, col: '#f5b041'}))], {w: 360, h: 230});
+  D.stepper(D.$('#steps'), steps, i => show(steps[i]));
+}
+
+function planesPanel(cur, perm) {
+  D.$('#planes').innerHTML = R.planes.map((p, d) => {
+    const M = cur === d && perm ? perm.before : p.plane, hit = cur === d && perm ? new Set(perm.q.matching.map(([r, c]) => r + ',' + c)) : null;
+    return `<div style="opacity:${cur == null || cur === d ? 1 : .45}"><div class="lbl" style="margin-top:0">digit ${d} · weight ${D.fmt(p.unit)} · N = ${p.N}</div>` +
+      D.grid(M, (i, j) => ({cls: hit && hit.has(i + ',' + j) ? 'match' : ''}), {w: 30, h: 28, heads: false}) + '</div>';
+  }).join('');
+}
+
+function show(s) {
+  const B = R.base;
+  if (s.t === 'matrix') {
+    D.$('#say').innerHTML = `The matrix, k = ${R.k}. Below each entry: its digits in base ${B}, most significant first.`;
+    D.$('#what').textContent = 'the matrix'; D.$('#main').innerHTML = D.grid(R.M, (i, j, v) => ({sub: digits(v, B).join(' ')}), {h: 46});
+    planesPanel(null);
+  } else if (s.t === 'plane') {
+    const p = R.planes[s.d], sums = p.plane.map(r => r.reduce((a, b) => a + b, 0));
+    D.$('#say').innerHTML = `Digit plane ${s.d}: digit ${s.d} of every entry (counting from the right). Its permutations count ${D.fmt(p.unit)} = ${B}<sup>${s.d}</sup> times. ` +
+      `Row sums ${sums.join(', ')}: the largest is ${p.plane_sum}, and this plane's permutations must add up to at least that.`;
+    D.$('#what').textContent = `digit plane ${s.d}`;
+    D.$('#main').innerHTML = D.grid(p.plane, (i, j, v) => ({sub: `of ${R.M[i][j]}`}));
+    planesPanel(s.d);
+  } else if (s.t === 'perm') {
+    const p = R.planes[s.d], q = p.perms[s.i], before = s.i ? p.perms[s.i - 1].after : p.plane;
+    const hit = new Set(q.matching.map(([r, c]) => r + ',' + c)), n = R.M.length;
+    D.$('#say').innerHTML = `Plane ${s.d}, permutation ${s.i + 1} of ${p.N} (${R.name}): ${q.matching.length} of ${n} rows matched, ` +
+      `weight ${D.fmt(q.weight)} in the plane, so ${D.fmt(q.weight * p.unit)} in the schedule.` + (q.matching.length < n ? ' Rows with nothing left take no part, but the slot still lasts that long.' : '');
+    D.$('#what').textContent = `plane ${s.d}: before this permutation`;
+    D.$('#main').innerHTML = D.grid(before, (i, j) => ({cls: hit.has(i + ',' + j) ? 'match' : ''}));
+    planesPanel(s.d, {q, before});
+  } else {
+    const cyc = R.planes.map(p => `${D.fmt(p.cycle)} × ${D.fmt(p.unit)}`).join(' + ');
+    const many = R.planes.length > 1;
+    D.$('#say').innerHTML = `Done. N = ${many ? R.planes.map(p => p.N).join(' + ') + ' = ' : ''}<b>${R.N}</b> permutations; cycle length = ${many ? cyc + ' = ' : ''}<b>${D.fmt(R.cycle)}</b>, ` +
+      `against k = ${R.k} (Unsplit: N = ${R.unsplit.N}, cycle ${D.fmt(R.unsplit.cycle)}). The table compares every base on this matrix.`;
+    D.$('#what').textContent = 'the matrix'; D.$('#main').innerHTML = D.grid(R.M);
+    planesPanel(null);
+  }
+}
+</script>
+</body></html>

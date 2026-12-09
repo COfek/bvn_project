@@ -1,5 +1,5 @@
 # The campaigns again with the fast engines of 2026-12-08 (src/algorithms/sorted_array_matching.py and
-# wwfa.py: GW Static, GW Dynamic and WWFA without the wasted scans; agent_scripts/fast_engines.py).
+# wwfa.py: GW Static, GW Dynamic and WWFA without the wasted scans; src/analyses/fast_engines.py).
 # Ofek, 2026-12-08: "this is the last run we are able to do, run all of the runs we need with the new
 # engines"; decided the same night: one sweep, Euler on all 1000 matrices, Hungarian kept from the
 # November campaigns (its engine did not change), the workloads rerun.

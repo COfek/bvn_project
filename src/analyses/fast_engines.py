@@ -44,7 +44,7 @@ Matrices: the paper's uniform workload, n = 256, k = 256, max weight 64, matrix 
 main.py. Matrices 0-4 are warm-up and dropped, as in the campaigns, so matrices 5..(4+count) are reported.
 Timed: needs an idle machine.
 
-Usage: python agent_scripts/fast_engines.py [count=100]
+Usage: python -m src.analyses.fast_engines [count=100]
 Output: run/fast_engines_2026_12/results.csv, summary.txt, run.log.
 """
 import sys
@@ -54,7 +54,7 @@ import numpy as np
 import pandas as pd
 from numba import njit
 
-from _paths import REPO  # repository-relative paths
+from src.utils.paths import REPO  # repository-relative paths
 from src.algorithms.radix_decomposition import extract_digit_planes
 from src.algorithms.sorted_array_matching import (_jit_decompose_sorted_dynamic_dense as _jit_decompose_sorted_dynamic,
                                                   _jit_decompose_sorted_static_dense as _jit_decompose_sorted_static)

@@ -13,7 +13,7 @@ for the paper's four engines, rebuilding every decomposition with the same calls
 (no timing is used, so matrices run in parallel). A configuration is its set of (row, column)
 pairs; partial matchings count as the same only if they are equal sets.
 
-    .venv\\Scripts\\python.exe agent_scripts\\count_distinct_workloads.py --workers 20
+    .venv\\Scripts\\python.exe -m src.analyses.count_distinct_workloads --workers 20
 Output: run/distinct_configurations_2026_12/workloads_per_matrix.csv
 """
 from __future__ import annotations
@@ -26,13 +26,11 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from src.utils.paths import REPO  # noqa: E402
 from src.algorithms.bvn import _bvn_plan  # noqa: E402
 from src.algorithms.radix_decomposition import extract_digit_planes, _plane_plan  # noqa: E402
 from src.algorithms.euler_splitting import euler_split_once  # noqa: E402
-import count_repeated_configurations as crc  # noqa: E402  (same folder: its _keys and _summary)
+from src.analyses import count_repeated_configurations as crc  # noqa: E402  (its _keys and _summary)
 from src.workloads import tm_workload_experiment as tm  # noqa: E402
 from src.workloads import moe256_campaign as mc  # noqa: E402
 from src.utils.moe_trace import load_all  # noqa: E402

@@ -7,6 +7,7 @@ A modular Python framework for decomposing K-regular / doubly-stochastic traffic
 ## Table of Contents
 * [Setup](#setup)
 * [Quick Start](#quick-start)
+* [Using the UI](#using-the-ui)
 * [Reproducing the paper](#reproducing-the-paper)
 * [Overview](#overview)
 * [The Tradeoff Model](#the-tradeoff-model)
@@ -71,6 +72,32 @@ python main.py -n 256 -k 256 --max-weight 64 -e euler_bvn \
 Each run writes a timestamped folder under `--output` (default `run/`) with the
 config, log, `results_stats.csv`, and plots. See [Outputs & Plots](#outputs--plots).
 
+## Using the UI
+
+BvN Lab is a local web app for everything above without remembering a flag:
+
+```bash
+pip install -r requirements-ui.txt      # nicegui, psutil (not needed to reproduce the paper)
+python -m src.ui                        # opens http://127.0.0.1:8080
+```
+
+| Tab | What it does |
+| :--- | :--- |
+| Runs | The campaigns in progress: the setup running now (splitting · engine), progress of the step and of the campaign, its log, CPU, other programs and memory over the last 10 minutes, and a warning when other programs may disturb a timed run. Below, every campaign folder under `run/`, with its figures and a Resume button for an interrupted one. |
+| New campaign | Start from one of the paper's campaigns (`experiments/presets/`) or from empty; engines and splittings by their paper names; the exact `main.py` commands it will run. |
+| Residual viewer | Regenerates one matrix of a campaign, decomposes it once outside any timing, and plays the residual back as a heat map, permutation by permutation. |
+| Paper figures | Redraws the paper's tables and figures (`src.reproduce`'s scripts) from a chosen campaign, into `figures_ui/`. |
+| Gallery | Further visualizations, such as interactive WWFA demos. Add one with a file in `gallery/` and an entry in `gallery/gallery.toml`. |
+
+The **?** button lists every option of `main.py`, read from its parser.
+
+A campaign runs as its own background process (`python -m src.campaign <spec.json>`), so closing the UI
+or the browser never stops it; opening the UI again shows it where it is. Finished steps are listed in
+`run/<campaign>/steps_done.txt` and skipped when a campaign is started again. With the idle check on,
+a step starts only when other programs use under 3% of the CPU, and a step during which they used more
+than 3% on average, or 15% once, is renamed `*_disturbed_<time>` and run again, as in
+`experiments/run_euler_1000.ps1`.
+
 ---
 
 ## Reproducing the paper
@@ -109,8 +136,18 @@ exits with code 2.
 Every campaign uses the same generated demand: `n = 256` ports, each matrix the sum of `k = 256`
 random permutations with integer weights up to 64, `--random-seed 42`. Matrix `i` is generated
 with seed `42 + i`, so every campaign sees the same matrices. Of 1000 matrices the first 5 are
-discarded (Numba warm-up), leaving 995. Each campaign ran three times (`sweep1`-`sweep3`); the
-paper's times are the mean of the three, and N and C are identical across them.
+discarded (Numba warm-up), leaving 995.
+
+**Since 2026-12-09 the paper quotes the campaign of the fast engines**, `run/fast_engines_2026_12/`
+(launcher `experiments/run_fast_engines_2026_12.ps1`, see its `README.md`): GW Dynamic, GW Static and
+WWFA rewritten to visit only the non-zero entries, one sweep of every engine, Radix, unsplit and
+Euler on all 1000 matrices, and the workloads (traffic model, MoE n = 8 and n = 256, Radix scale).
+Hungarian, whose engine did not change, is taken from the first sweep of the November rerun. The
+scripts read it with `BVN_CAMPAIGN=2026_12` and `BVN_RUN_ROOT=run/fast_engines_2026_12`, which
+`python -m src.reproduce` sets.
+
+The November 2026 rerun below, three sweeps (`sweep1`-`sweep3`) whose times were averaged, is the
+earlier version of the same campaigns, kept because Hungarian's results come from it:
 
 | Data | Folder in `run/` | Launcher (`experiments/`) |
 | :--- | :--- | :--- |
@@ -156,45 +193,22 @@ python -m src.plotting.paper.fig_paper_tradeoffs   # one figure (BVN_VENUE=sand 
 
 The outputs go to a folder named `paper` next to this repository (set `BVN_PAPER_DIR` to write
 elsewhere): tables to `tables/`, figures to `plots_pdf/` (main paper) or `plots_pdf_sand/` (SAND
-2027). By default the modules read the campaigns the paper quotes (`BVN_CAMPAIGN=2026_11`, the
-workloads in `BVN_RUN_ROOT=run/rerun_2026_11e`); `BVN_CAMPAIGN=variance_2026` reads the August
-2026 campaign instead.
+2027). `python -m src.reproduce` reads the data the paper quotes (`BVN_CAMPAIGN=2026_12`,
+`BVN_RUN_ROOT=run/fast_engines_2026_12`); on 2026-12-10 every table it draws was identical to the
+paper's. A module run on its own reads `BVN_CAMPAIGN=2026_11` and `run/rerun_2026_11e` unless these
+are set, so set them first to get the paper's numbers. `BVN_CAMPAIGN=variance_2026` reads the August
+2026 campaign.
 
 | Output | Module |
+| :| Analysis (`python -m src.analyses.<name>`) | Behind |
 | :--- | :--- |
-| `tables/tab_results_summary.tex`, `tab_euler_all_engines.tex`, `tab_euler_vs_radix.tex` | `src.tables.make_paper_tables` |
-| `tables/tm_tab_comparison.tex` | `src.tables.tm_paper_figures` |
-| `tables/moe256_tab_summary.tex` | `src.tables.make_moe256_table` |
-| `splitting_overview*` (the four splittings of one matrix) | `src.plotting.paper.fig_splitting_paper` |
-| `euler_bipartite_paper*` (the multigraph of Euler splitting) | `src.plotting.paper.fig_euler_bipartite_weighted` |
-| `euler_walk_example` (Euler splitting of a 3x3 matrix, step by step) | `src.plotting.paper.fig_euler_walk_example` |
-| `euler_tradeoff_*`, `scaled_tradeoff_*`, `tradeoff_legend*` | `src.plotting.paper.fig_paper_tradeoffs` |
-| `tm_euler_*`, `tm_radix_*` | `src.plotting.paper.fig_tm_tradeoffs` |
-| `moe_tradeoff_*` | `src.plotting.paper.fig_moe_tradeoffs` |
-| `winner_map_tcalc_sensitivity*` | `src.plotting.paper.winner_map_tcalc_sensitivity` |
-| `dct_winner_map*` | `src.plotting.paper.dct_parameter_space` |
-
-Each generated table starts with a comment naming its module and data. The SAND layouts (shorter
-panels, figures side by side) are chosen by further variables such as `BVN_PANEL_H` and
-`BVN_OUT_SUFFIX`, described at the top of each module. The numbers quoted in the text that no table
-holds come from the modules of `src/analyses/`; the header of each says what it measures.
-
---- | :--- |
-| `tables/tab_results_summary.tex`, `tab_euler_all_engines.tex`, `tab_euler_vs_radix.tex` | `make_paper_tables.py` |
-| `tables/tm_tab_comparison.tex` | `tm_paper_figures.py` |
-| `tables/moe256_tab_summary.tex` | `make_moe256_table.py` |
-| `splitting_overview*` (the four splittings of one matrix) | `fig_splitting_paper.py` |
-| `euler_bipartite_paper*` (the multigraph of Euler splitting) | `fig_euler_bipartite_weighted.py` |
-| `euler_walk_example` (Euler splitting of a 3x3 matrix, step by step) | `fig_euler_walk_example.py` |
-| `euler_tradeoff_*`, `scaled_tradeoff_*`, `tradeoff_legend*` | `fig_paper_tradeoffs.py` |
-| `tm_euler_*`, `tm_radix_*` | `fig_tm_tradeoffs.py` |
-| `moe_tradeoff_*` | `fig_moe_tradeoffs.py` |
-| `winner_map_tcalc_sensitivity*` | `winner_map_tcalc_sensitivity.py` |
-| `dct_winner_map*` | `dct_parameter_space.py` |
-
-Each generated table starts with a comment naming its script and data. The SAND layouts (shorter
-panels, figures side by side) are chosen by further variables such as `BVN_PANEL_H` and
-`BVN_OUT_SUFFIX`, described at the top of each script.
+| `count_repeated_configurations` | N as a set of distinct configurations in the main tables (`run/repeated_configurations_2026_12/`, `run/distinct_configurations_2026_12/`) |
+| `count_distinct_workloads` | the same for the traffic model and MoE n = 256 (`run/distinct_configurations_2026_12/workloads_per_matrix.csv`, read by `make_moe256_table`) |
+| `fast_engines` | the check that the fast GW Static and WWFA make the same choices as the engines timed before (also `tests/test_fast_engines.py`) |
+| `binary_plane_bound` | Radix at B = 2 reaches the fewest configurations a binary plane allows |
+| `spread_across_matrices` | the spread across matrices shaded in the Radix and Euler figures |
+| `measure_euler_sparsity` | how sparse Euler splitting's components are, with and without the same-direction heuristic |
+| `moe256_planes`, `moe_digit_extraction`, `n8_control`, `tm_radix_planes` | the explanations of the MoE and traffic-model results |
 
 ---
 

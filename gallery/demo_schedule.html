@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The schedule as a timeline</title>
+<!-- BvN Lab demonstration (2026-12-10). The permutations come from src/demos/methods.py through the app
+     (/api/demo/methods), which runs the campaigns' own code on one small matrix, untimed. -->
+</head><body>
+<h1>The schedule as a timeline</h1>
+<div class="sub">The switch holds each permutation for its weight, and every change of configuration costs a
+reconfiguration delay δ during which nothing is sent. One pass of the schedule therefore lasts
+<b>cycle length + N · δ</b>. Move δ to see when fewer permutations beat a shorter cycle. Hover a block for its permutation.</div>
+<div class="bar"><select id="ex"></select><textarea id="ta"></textarea><button id="run">Run</button><span class="err" id="err"></span></div>
+<div class="bar"><span style="color:var(--t3)">δ</span><input type="range" id="delta" min="0" max="100" value="10" style="width:320px;padding:0"><b id="dval"></b>
+  <span style="color:var(--t3)">engine</span><select id="eng"></select></div>
+<div class="card" style="margin-bottom:12px"><div class="lbl" style="margin-top:0">Timelines (same scale)</div><div id="lines"></div></div>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start">
+  <div class="card"><div class="lbl" style="margin-top:0">Ranked by the length of one pass at this δ</div><div id="rank"></div></div>
+  <div class="card"><div class="say" id="say" style="margin:0"></div></div>
+</div>
+<script src="demo_common.js"></script>
+<script>
+const COL = {unsplit: '#b9c0d4', radix: '#f5b041', euler: '#3ecf8e'};
+let R = null;
+D.$('#run').onclick = run; D.$('#delta').oninput = draw; D.$('#eng').onchange = draw;
+D.examples(D.$('#ex'), D.$('#ta'), [['schedule4', '4 × 4, k = 40: the best setup changes with δ'], ['engines4', '4 × 4, k = 14'], ['euler4', '4 × 4, k = 6'], ['figure2', 'Figure 2 of the paper (3 × 3)']]).then(run);
+
+async function run() {
+  D.$('#err').textContent = '';
+  try { R = await D.api('methods', {matrix: D.parse(D.$('#ta').value)}); } catch (e) { D.$('#err').textContent = e.message; return; }
+  const keep = D.$('#eng').value || 'GW Dynamic';
+  D.$('#eng').innerHTML = [...new Set(R.rows.map(r => r.engine))].map(e => `<option ${e === keep ? 'selected' : ''}>${e}</option>`).join('');
+  draw();
+}
+
+const delta = () => +D.$('#delta').value / 100 * R.k / 2;     // 0 to k/2
+
+function draw() {
+  if (!R) return;
+  const d = delta(), rows = R.rows.filter(r => r.engine === D.$('#eng').value).map(r => ({...r, total: r.cycle + r.N * d}));
+  D.$('#dval').textContent = D.fmt(+d.toFixed(2));
+  const span = Math.max(...rows.map(r => r.total)), W = 900;
+  D.$('#lines').innerHTML = rows.map(r => {
+    let x = 0, s = `<div style="display:flex;align-items:center;gap:8px;margin:3px 0"><div style="width:120px;font-size:12px;color:${COL[r.kind]}">${r.setup}</div>` +
+      `<svg width="${W}" height="18" style="background:#141720;border-radius:3px">`;
+    for (const [i, p] of r.perms.entries()) {
+      const g = d / span * W, w = p.weight / span * W;
+      if (g > 0) s += `<rect x="${x}" y="2" width="${g}" height="14" fill="#ef6b6b" opacity=".35"><title>reconfiguration δ = ${D.fmt(+d.toFixed(2))}</title></rect>`;
+      x += g;
+      s += `<rect x="${x}" y="2" width="${Math.max(0.5, w - 0.6)}" height="14" fill="${COL[r.kind]}" opacity="${i % 2 ? .65 : .9}"><title>permutation ${i + 1}, weight ${D.fmt(p.weight)}: ${p.matching.map(([a, b]) => a + '→' + b).join(' ')}</title></rect>`;
+      x += w;
+    }
+    return s + `</svg><div style="font-size:12px;color:var(--t2);width:150px">${D.fmt(+r.total.toFixed(2))} (N = ${r.N})</div></div>`;
+  }).join('');
+  const ranked = [...rows].sort((a, b) => a.total - b.total || a.N - b.N);
+  D.$('#rank').innerHTML = `<table class="t"><tr><th>setup</th><th>N</th><th>cycle</th><th>one pass</th></tr>` +
+    ranked.map((r, i) => `<tr class="${i === 0 ? 'best' : ''}"><td>${r.setup}</td><td>${r.N}</td><td>${D.fmt(r.cycle)}</td><td>${D.fmt(+r.total.toFixed(2))}</td></tr>`).join('') + '</table>';
+  // where the best setup changes: for every pair, the δ at which their passes are equally long
+  const cuts = [];
+  for (const a of rows) for (const b of rows) if (a.N < b.N && a.cycle > b.cycle) cuts.push({d: (a.cycle - b.cycle) / (b.N - a.N), a, b});
+  const best = x => [...rows].sort((p, q) => (p.cycle + p.N * x) - (q.cycle + q.N * x) || p.N - q.N)[0];
+  const changes = cuts.map(c => c.d).sort((x, y) => x - y).filter((x, i, A) => i === 0 || x > A[i - 1] + 1e-9)
+    .filter(x => best(x - 1e-6).setup !== best(x + 1e-6).setup).map(x => `at δ = ${D.fmt(+x.toFixed(3))}: ${best(x - 1e-6).setup} → ${best(x + 1e-6).setup}`);
+  D.$('#say').innerHTML = `At δ = ${D.fmt(+d.toFixed(2))} the shortest pass is <b>${ranked[0].setup}</b> (${D.fmt(+ranked[0].total.toFixed(2))}). ` +
+    `With δ = 0 the cycle length decides alone; the larger δ, the more each permutation costs. ` +
+    (changes.length ? `With ${D.$('#eng').value}, the best setup changes ${changes.join('; ')}.` : `With ${D.$('#eng').value}, one setup is best for every δ.`);
+}
+</script>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>One matrix, every method</title>
+<!-- BvN Lab demonstration (2026-12-10). The numbers come from src/demos/methods.py through the app
+     (/api/demo/methods), which runs the campaigns' own code on one small matrix, untimed. -->
+</head><body>
+<h1>One matrix, every method</h1>
+<div class="sub">Unsplit, Radix (every base) and Euler splitting (every depth the row sum allows), each with every
+engine, on the same matrix: the number of permutations N and the cycle length (the sum of their weights). Time is
+left out: on a matrix this small it would say nothing. Click a column title to sort, a point or row to mark it.</div>
+<div class="bar"><select id="ex"></select><textarea id="ta"></textarea><button id="run">Run</button><span class="err" id="err"></span></div>
+<div class="bar" id="filter"></div>
+<div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start">
+  <div class="card" id="tab" style="max-height:640px;overflow:auto"></div>
+  <div class="card"><div id="chart"></div><div class="say" id="say" style="margin-top:12px"></div></div>
+</div>
+<script src="demo_common.js"></script>
+<script>
+const COL = {unsplit: '#b9c0d4', radix: '#f5b041', euler: '#3ecf8e'};
+let R = null, only = 'all', sortBy = 'N', asc = true, mark = -1;
+D.$('#run').onclick = run;
+D.examples(D.$('#ex'), D.$('#ta'), [['engines4', '4 × 4, k = 14'], ['euler4', '4 × 4, k = 6'], ['figure2', 'Figure 2 of the paper (3 × 3)']]).then(run);
+D.$('#filter').onclick = e => { if (e.target.dataset.f) { only = e.target.dataset.f; draw(); } };
+
+async function run() {
+  D.$('#err').textContent = '';
+  try { R = await D.api('methods', {matrix: D.parse(D.$('#ta').value)}); } catch (e) { D.$('#err').textContent = e.message; return; }
+  R.rows.forEach((r, i) => r.id = i); mark = -1; draw();
+}
+
+function draw() {
+  const engines = [...new Set(R.rows.map(r => r.engine))];
+  D.$('#filter').innerHTML = ['all', ...engines].map(f => `<button data-f="${f}" class="${f === only ? 'on' : ''}">${f === 'all' ? 'every engine' : f}</button>`).join('');
+  const rows = R.rows.filter(r => only === 'all' || r.engine === only)
+    .sort((a, b) => (asc ? 1 : -1) * (sortBy === 'setup' ? (a.setup + a.engine).localeCompare(b.setup + b.engine) : a[sortBy] - b[sortBy] || a.cycle - b.cycle));
+  const bestN = Math.min(...rows.map(r => r.N)), bestC = Math.min(...rows.map(r => r.cycle));
+  D.$('#tab').innerHTML = `<table class="t"><tr><th data-s="setup">setup</th><th>engine</th><th data-s="N">N</th><th data-s="cycle">cycle</th></tr>` +
+    rows.map(r => `<tr data-i="${r.id}" class="${r.id === mark ? 'cur' : ''}" style="cursor:pointer"><td><span style="color:${COL[r.kind]}">●</span> ${r.setup}</td><td>${r.engine}</td>` +
+      `<td style="${r.N === bestN ? 'color:var(--ok)' : ''}">${r.N}</td><td style="${r.cycle === bestC ? 'color:var(--ok)' : ''}">${D.fmt(r.cycle)}</td></tr>`).join('') + '</table>';
+  D.$('#tab').onclick = e => {
+    const th = e.target.closest('th'), tr = e.target.closest('tr[data-i]');
+    if (th && th.dataset.s) { asc = sortBy === th.dataset.s ? !asc : true; sortBy = th.dataset.s; draw(); }
+    else if (tr) { mark = +tr.dataset.i; draw(); }
+  };
+  D.$('#chart').innerHTML = D.scatter(rows.map(r => ({x: r.N, y: r.cycle, col: COL[r.kind], hi: r.id === mark,
+    label: only === 'all' ? '' : r.setup.replace('Euler depth ', 'd').replace('Radix ', 'B'), id: r.id})), {w: 620, h: 400});
+  D.$('#chart').querySelectorAll('circle').forEach((c, i) => { c.style.cursor = 'pointer'; c.onclick = () => { mark = rows[i].id; draw(); }; });
+  const m = R.rows[mark];
+  D.$('#say').innerHTML = (m ? `<b>${m.setup} · ${m.engine}</b>: N = ${m.N}, cycle ${D.fmt(m.cycle)}. ` : '') +
+    `Grey: unsplit; amber: Radix; green: Euler splitting. k = ${R.k}, so no exact schedule is shorter than ${R.k}; ` +
+    `lowest N here ${bestN}, shortest cycle ${D.fmt(bestC)}.` + (only === 'all' ? ' Pick one engine to label the points.' : '');
+}
+</script>
+</body></html>

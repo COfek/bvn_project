@@ -17,7 +17,7 @@ RUN = os.environ.get("BVN_RUN_ROOT", "run/rerun_2026_11e")
 res = pd.read_csv(os.path.join(str(REPO), RUN, "moe256", "moe256_results.csv"))
 m = res.groupby(["engine", "config", "regime"])[["runtime_ms", "N", "C_over_S"]].mean()
 # N counts distinct configurations (Proposition 3 takes the union as a set, Chen 2026-12-09):
-# run/distinct_configurations_2026_12/workloads_per_matrix.csv (agent_scripts/
+# run/distinct_configurations_2026_12/workloads_per_matrix.csv (src/analyses/
 # count_distinct_workloads.py) holds both counts for the same matrices; its multiset N is checked
 # against the campaign before its set N replaces it.
 _w = pd.read_csv(os.path.join(str(REPO), "run", "distinct_configurations_2026_12",

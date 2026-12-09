@@ -4,7 +4,7 @@ GW Static, GW Dynamic and WWFA rewritten so that no extraction visits more than 
 (`src/algorithms/sorted_array_matching.py`, `src/algorithms/wwfa.py`; the old engines kept as `*_dense`).
 Asked by Ofek on 2026-12-08 after Chen's note O29 on Table 6. GW Static and WWFA make exactly the same choices
 as before; GW Dynamic orders equal values by (row, col), so its N moves by a few percent. Checks:
-`tests/test_fast_engines.py`, `agent_scripts/fast_engines.py`.
+`tests/test_fast_engines.py`, `src/analyses/fast_engines.py`.
 
 Launcher `experiments/run_fast_engines_2026_12.ps1`, 2026-12-08 23:42 to 2026-12-09 05:37 (5.9 h), idle machine,
 all 25 steps exit 0, no restart. One sweep (the November campaigns are the mean of three), n = 256, k = 256,

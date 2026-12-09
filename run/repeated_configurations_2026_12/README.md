@@ -3,7 +3,7 @@
 How often a decomposition holds the same configuration more than once, and how much merging the
 repeats (weights added, cycle length C unchanged) would lower the permutation count N.
 
-- Script: `agent_scripts/count_repeated_configurations.py` (run 2026-12-07, 20 worker processes,
+- Script: `src/analyses/count_repeated_configurations.py` (run 2026-12-07, 20 worker processes,
   no timing involved).
 - Matrices: the paper's campaign, n = 256, k = 256, max_weight = 64, matrix i seeded 42 + i,
   i = 5..999 (995 matrices; the first 5 are the campaign's warm-up).

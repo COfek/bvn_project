@@ -134,7 +134,7 @@ def _jit_decompose_wwfa_dense(matrix, n, tol, strategy_int=0):
 # diagonal once (rows ascending, the sweep's order), sweeps the diagonals in the same rotating order
 # reading only those lists, and drops cells that reach 0 as it meets them: O(m + n) per extraction.
 # It accepts the same cells in the same order, so its configurations are identical
-# (agent_scripts/fast_engines.py checks it).
+# (src/analyses/fast_engines.py checks it).
 # ------------------------------------------------------------------
 
 

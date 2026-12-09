@@ -1,0 +1,220 @@
+{
+ "name": "smoke",
+ "root": "run/_smoke_ui",
+ "steps": [
+  {
+   "label": "radix heavy",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "heavy",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "4",
+    "-o",
+    "run/_smoke_ui/sweep1/radix/heavy"
+   ],
+   "log": "run/_smoke_ui/logs/radix_heavy.log",
+   "out": "run/_smoke_ui/sweep1/radix/heavy",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "radix",
+    "engine": "heavy",
+    "bases": [
+     4
+    ]
+   }
+  },
+  {
+   "label": "radix wwfa",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "wwfa",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "4",
+    "-o",
+    "run/_smoke_ui/sweep1/radix/wwfa"
+   ],
+   "log": "run/_smoke_ui/logs/radix_wwfa.log",
+   "out": "run/_smoke_ui/sweep1/radix/wwfa",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "radix",
+    "engine": "wwfa",
+    "bases": [
+     4
+    ]
+   }
+  },
+  {
+   "label": "baseline heavy",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "heavy_bvn",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "-o",
+    "run/_smoke_ui/sweep1/baseline/heavy"
+   ],
+   "log": "run/_smoke_ui/logs/baseline_heavy.log",
+   "out": "run/_smoke_ui/sweep1/baseline/heavy",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "baseline",
+    "engine": "heavy"
+   }
+  },
+  {
+   "label": "baseline wwfa",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "wwfa_bvn",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "--radix-bases",
+    "-o",
+    "run/_smoke_ui/sweep1/baseline/wwfa"
+   ],
+   "log": "run/_smoke_ui/logs/baseline_wwfa.log",
+   "out": "run/_smoke_ui/sweep1/baseline/wwfa",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "baseline",
+    "engine": "wwfa"
+   }
+  },
+  {
+   "label": "euler heavy",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "heavy",
+    "--euler-depths",
+    "1",
+    "2",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "-o",
+    "run/_smoke_ui/sweep1/euler/heavy"
+   ],
+   "log": "run/_smoke_ui/logs/euler_heavy.log",
+   "out": "run/_smoke_ui/sweep1/euler/heavy",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "heavy",
+    "depths": [
+     1,
+     2
+    ],
+    "block": null
+   }
+  },
+  {
+   "label": "euler wwfa",
+   "argv": [
+    "main.py",
+    "-n",
+    "16",
+    "-k",
+    "8",
+    "--max-weight",
+    "7",
+    "-s",
+    "7",
+    "--engine",
+    "euler_bvn",
+    "--euler-leaf-engine",
+    "wwfa",
+    "--euler-depths",
+    "1",
+    "2",
+    "--euler-split-method",
+    "heuristic_ruined",
+    "--random-seed",
+    "42",
+    "--no-plot",
+    "-o",
+    "run/_smoke_ui/sweep1/euler/wwfa"
+   ],
+   "log": "run/_smoke_ui/logs/euler_wwfa.log",
+   "out": "run/_smoke_ui/sweep1/euler/wwfa",
+   "env": {},
+   "timed": true,
+   "meta": {
+    "kind": "euler",
+    "engine": "wwfa",
+    "depths": [
+     1,
+     2
+    ],
+    "block": null
+   }
+  }
+ ],
+ "idle_check": false,
+ "window": null,
+ "retries": 1,
+ "description": "A tiny campaign (n = 16) that finishes in seconds, to try the UI."
+}

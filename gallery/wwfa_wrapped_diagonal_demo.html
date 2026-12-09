@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How WWFA's wrapped diagonals sweep the matrix</title>
+<style>
+:root { --text-primary:#e6e8ef; --text-secondary:#b9c0d4; --text-muted:#8a90a6; --text-accent:#9fb3ff;
+        --text-danger:#ff8a8a; --text-success:#7ee2b0; --surface-1:#171a23; --bg-accent:rgba(108,140,255,.18);
+        --bg-danger:rgba(239,91,91,.18); --bg-success:rgba(62,207,142,.18); --border:#2a2f40;
+        --border-accent:#6c8cff; --border-danger:#ef5b5b; --border-success:#3ecf8e; --radius:10px; }
+body { margin:0; padding:24px; background:#0f1117; color:var(--text-primary);
+       font-family: Inter, "Segoe UI", system-ui, sans-serif; font-size:14px; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+button { background:#1e2230; color:var(--text-primary); border:1px solid var(--border); border-radius:8px;
+          padding:6px 12px; cursor:pointer; }
+</style></head>
+<body>
+<a href="/" target="_top" style="display:inline-block;margin-bottom:10px;color:#9fb3ff;text-decoration:none;font-size:13px;border:1px solid #2a2f40;border-radius:8px;padding:4px 10px">← Back to BvN Lab</a>
+
+<!-- Interactive demo first drawn in a Claude session of 2026-12-06 (widget wwfa_wrapped_diagonal_demo), saved as a standalone page for the UI's gallery. Not a figure of the paper. -->
+<h2 class="sr-only">Interactive grid showing WWFA's wrapped diagonals on a 4 by 4 demand matrix, and stepping through its configurations.</h2>
+<style>
+.g{display:grid;grid-template-columns:44px repeat(4,56px);gap:4px;align-items:center}
+.c{height:56px;border-radius:var(--radius);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--text-primary);background:var(--surface-1);position:relative}
+.c.on{background:var(--bg-accent);border:1.5px solid var(--border-accent);color:var(--text-accent);font-weight:500}
+.c.took{background:var(--bg-success);border:1.5px solid var(--border-success);color:var(--text-success);font-weight:500}
+.c.skip{background:var(--bg-danger);border:1.5px solid var(--border-danger);color:var(--text-danger)}
+.c small{position:absolute;top:3px;left:5px;font-size:11px;color:var(--text-muted);font-weight:400}
+.h{font-size:13px;color:var(--text-secondary);text-align:center}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 1rem}
+</style>
+<div style="padding:1rem 0">
+<div class="row"><span style="font-size:14px;color:var(--text-secondary)">Show diagonal</span>
+<button onclick="showD(0)">d = 0</button><button onclick="showD(1)">d = 1</button><button onclick="showD(2)">d = 2</button><button onclick="showD(3)">d = 3</button>
+<span style="width:12px"></span><button onclick="step()">Next configuration <i class="ti ti-player-play" aria-hidden="true"></i></button><button onclick="reset()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+<div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
+<div class="g" id="grid"></div>
+<div style="flex:1;min-width:220px;font-size:14px;line-height:1.7;color:var(--text-primary)" id="info"></div>
+</div>
+<div style="font-size:13px;color:var(--text-secondary);margin-top:1rem">Small number in each cell: its diagonal, (column − row) mod 4. Rows are inputs, columns are outputs.</div>
+</div>
+<script>
+const n=4, M0=[[1,3,0,2],[2,1,3,0],[0,2,1,3],[3,0,2,1]];
+let M, t, total, cfgs;
+const grid=document.getElementById('grid'), info=document.getElementById('info');
+function draw(cls){grid.innerHTML='<div></div>'+[0,1,2,3].map(j=>`<div class="h">out ${j}</div>`).join('');
+for(let i=0;i<n;i++){grid.innerHTML+=`<div class="h">in ${i}</div>`;for(let j=0;j<n;j++){const d=((j-i)%n+n)%n;grid.innerHTML+=`<div class="c ${cls(i,j)||''}"><small>${d}</small>${M[i][j]}</div>`}}}
+function reset(){M=M0.map(r=>r.slice());t=0;total=0;cfgs=0;draw(()=> '');info.innerHTML='Every row and column sums to 6, so the best possible cycle is 6.<br><br>Pick a diagonal to see its cells, or press <b>Next configuration</b> to watch WWFA build one.'}
+function showD(d){draw((i,j)=>(((j-i)%n+n)%n)===d?'on':'');
+const cells=[...Array(n).keys()].map(i=>`(in ${i}, out ${(i+d)%n})`).join(', ');
+info.innerHTML=`Diagonal ${d}: each step down one row moves one column right, wrapping past the last column back to column 0.<br><br>${cells}<br><br>One cell in every row and every column: on its own it is a complete configuration.`}
+function step(){if(M.flat().every(v=>v===0)){info.innerHTML=`Done: ${cfgs} configurations, cycle ${total}. The optimum is 6.`;return}
+const start=t%n, rf=Array(n).fill(1), cf=Array(n).fill(1), took=[], skip=[];
+for(let s=0;s<n;s++){const d=(start+s)%n;for(let i=0;i<n;i++){const j=(i+d)%n;if(M[i][j]>0){if(rf[i]&&cf[j]){took.push([i,j]);rf[i]=0;cf[j]=0}else skip.push([i,j])}}}
+const lam=Math.min(...took.map(([i,j])=>M[i][j]));
+draw((i,j)=>took.some(c=>c[0]===i&&c[1]===j)?'took':(skip.some(c=>c[0]===i&&c[1]===j)?'skip':''));
+const order=[...Array(n).keys()].map(s=>(start+s)%n).join(', ');
+const idle=n-took.length;
+info.innerHTML=`<b>Configuration ${cfgs+1}</b>: reads diagonals ${order}.<br>Green: taken. Red: has traffic, but its input or output was already taken.<br><br>Held for ${lam} (its smallest green cell)${idle?`, with ${idle} port${idle>1?'s':''} idle`:', every port busy'}.`;
+took.forEach(([i,j])=>M[i][j]-=lam);total+=lam;cfgs+=1;t+=1;
+setTimeout(()=>{},0);
+info.innerHTML+=`<br><br>Cycle so far: ${total}. Press again for the next configuration; it starts one diagonal later.`}
+reset();
+</script>
+
+</body></html>

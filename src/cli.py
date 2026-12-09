@@ -1,7 +1,8 @@
 import argparse
 
 
-def parse_args() -> argparse.Namespace:
+def build_parser() -> argparse.ArgumentParser:
+    """The command-line options of main.py (the UI's Help screen reads them from here)."""
     parser = argparse.ArgumentParser(
         description="BvN-Arbiter: High-Performance Matrix Decomposition Suite"
     )
@@ -91,4 +92,8 @@ def parse_args() -> argparse.Namespace:
                              "baseline, the Radix planes and the Euler leaves; 'all' runs Radix "
                              "with each of the three and the baseline and Euler with min.")
 
-    return parser.parse_args()
+    return parser
+
+
+def parse_args() -> argparse.Namespace:
+    return build_parser().parse_args()

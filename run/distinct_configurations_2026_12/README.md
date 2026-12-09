@@ -9,9 +9,9 @@ engines of 2026-12-08, for the paper's four engines, and adds the two other work
 
 | Workload | Script | Matrices | Setups |
 |---|---|---|---|
-| main campaign (Tables 1, 2, 5) | `agent_scripts/count_repeated_configurations.py` with `BVN_COUNT_NO_WFA=1` | 995 (5..999) | BvN, Radix B = 2..16, Euler d = 1..4 |
-| traffic model (Table 3, Figure 6) | `agent_scripts/count_distinct_workloads.py` | 3 regimes x 10 | BvN, Radix, Euler |
-| MoE n = 256 (Table 4, Figure 7) | `agent_scripts/count_distinct_workloads.py` | 36 | BvN, Radix |
+| main campaign (Tables 1, 2, 5) | `src/analyses/count_repeated_configurations.py` with `BVN_COUNT_NO_WFA=1` | 995 (5..999) | BvN, Radix B = 2..16, Euler d = 1..4 |
+| traffic model (Table 3, Figure 6) | `src/analyses/count_distinct_workloads.py` | 3 regimes x 10 | BvN, Radix, Euler |
+| MoE n = 256 (Table 4, Figure 7) | `src/analyses/count_distinct_workloads.py` | 36 | BvN, Radix |
 
 No timing is involved. Every decomposition is rebuilt from the engines' plans (index lists); the
 count reproduces the campaigns' N on every row (main campaign: the per-setup means of

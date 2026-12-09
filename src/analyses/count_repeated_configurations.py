@@ -18,7 +18,7 @@ heavy_static (GW Static), wfa, wwfa; Euler has no WFA campaign, so wfa is Radix 
 
 No timing is involved (the engines are deterministic), so matrices run in parallel.
 
-    .venv\\Scripts\\python.exe agent_scripts\\count_repeated_configurations.py --first 5 --count 995 --out run/repeated_configurations_2026_12
+    .venv\\Scripts\\python.exe -m src.analyses.count_repeated_configurations --first 5 --count 995 --out run/repeated_configurations_2026_12
 """
 from __future__ import annotations
 
@@ -31,7 +31,6 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 
 import numpy as np
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from src.utils.paths import REPO  # noqa: E402
 from src.utils.matrix_generator import generate_matrix  # noqa: E402
 from src.algorithms.bvn import _bvn_plan  # noqa: E402

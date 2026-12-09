@@ -38,6 +38,9 @@ if CAMPAIGN != "variance_2026":   # the November rerun: WWFA is the weak engine,
     ENG = [("WWFA", c, m) if n == "WFA" else (n, c, m) for n, c, m in ENG]
 BASES = [16, 8, 4, 2]
 DEPTHS = [1, 2, 3, 4]
+# BVN_CAMPAIGN=custom (BvN Lab, one run): leave out what the run lacks, printing "not in this run: ...",
+# and let the axes fit the data (the fixed ticks and limits below are the paper's matrices, S ~ 8200)
+CUSTOM = CAMPAIGN == "custom"
 
 
 def _style(ax, xlab, ylab, logx=False, logy=True):
@@ -118,16 +121,34 @@ figs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(4)]
 axes = [ax for _, ax in figs]
 BASE_LABELS = [[], [], [], []]   # (x, y, base, colour, offset) per panel, placed after the axes
 S_ALL = []
+RADIX_DRAWN = []
 for name, col, mk in ENG:
     key, pre = RADIX_KEYS[name]
-    d = radix_frame(key)
-    Cs = [d["bvn_cycle"].mean()] + [d[f"{pre}_{B}_cycle"].mean() for B in BASES]
-    Ns = [d["bvn_perms"].mean()] + [d[f"{pre}_{B}_perms"].mean() for B in BASES]
-    Ts = [d["bvn_runtime"].mean() * 1000] + [d[f"{pre}_{B}_time"].mean() * 1000 for B in BASES]
+    try:
+        d = radix_frame(key)
+    except FileNotFoundError:
+        if not CUSTOM:
+            raise
+        print(f"not in this run: {name} (Radix and unsplit)")
+        continue
+    bases = [B for B in BASES if f"{pre}_{B}_cycle" in d.columns]
+    unsplit = not d["bvn_cycle"].isna().all()
+    if CUSTOM and len(bases) < len(BASES):
+        print(f"not in this run: {name} Radix " + ", ".join(str(B) for B in BASES if B not in bases))
+    if CUSTOM and not unsplit:
+        print(f"not in this run: {name} unsplit")
+    labels = (["unsplit"] if unsplit else []) + [str(B) for B in bases]
+    if not labels:
+        continue
+    RADIX_DRAWN.append(name)
+    head = [0] if unsplit else []
+    Cs = [d["bvn_cycle"].mean() for _ in head] + [d[f"{pre}_{B}_cycle"].mean() for B in bases]
+    Ns = [d["bvn_perms"].mean() for _ in head] + [d[f"{pre}_{B}_perms"].mean() for B in bases]
+    Ts = [d["bvn_runtime"].mean() * 1000 for _ in head] + [d[f"{pre}_{B}_time"].mean() * 1000 for B in bases]
     # standard deviation across the matrices: dashed lines at T +- sd, the band between them
     # shaded at 15% (Chen K10, Ofek 2026-11-26)
-    Tsd = [d["bvn_runtime"].std() * 1000] + [d[f"{pre}_{B}_time"].std() * 1000 for B in BASES]
-    if name != "WWFA":                       # the strong engines' baseline cycle is S
+    Tsd = [d["bvn_runtime"].std() * 1000 for _ in head] + [d[f"{pre}_{B}_time"].std() * 1000 for B in bases]
+    if name != "WWFA" and unsplit:           # the strong engines' baseline cycle is S
         S_ALL.append(Cs[0])
     print(name, [f"{x:.1f}" for x in Ts], [f"{x:.0f}" for x in Cs], [f"{x:.0f}" for x in Ns])
     # (a) time against cycle, (b) time against N, (c) cycle against N, (d) N against cycle: Radix's
@@ -143,10 +164,13 @@ for name, col, mk in ENG:
         ax.plot(xs, ys, "-", color=col, lw=1.3, alpha=.95)
         ax.plot(xs, ys, mk, color=col, ms=5, markeredgecolor="white",
                 markeredgewidth=.5, label=name)
-        for x, y, t in zip(xs, ys, LABELS):   # the base of each point, labelled below
+        for x, y, t in zip(xs, ys, labels):   # the base of each point, labelled below
             BASE_LABELS[k].append((x, y, t, col, LABEL_OFFSET.get((k, name, t), (3, 3))))
 # C = S line: the strong engines' baseline cycle, S of the campaign's matrices
-S0 = float(np.mean(S_ALL))
+S0 = float(np.mean(S_ALL)) if S_ALL else None
+if CUSTOM:   # free axes: room at the edges for the labels beside the outer points
+    for ax in axes:
+        ax.margins(x=0.18, y=0.12)
 
 
 def _style9(ax, xlab, ylab, logx=False, logy=True):
@@ -164,43 +188,48 @@ NC = "number of configurations $N$"
 _style9(axes[0], "cycle length $C$", r"$T_{\mathrm{parallel}}$ [ms]")
 _style9(axes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
 _style9(axes[2], NC, "cycle length $C$", logx=True, logy=False)
-for ax in (axes[1], axes[2]):   # labelled ticks on the N axis
+for ax in ((axes[1], axes[2]) if not CUSTOM else ()):   # labelled ticks on the N axis
     lo, hi = ax.get_xlim()
     ax.xaxis.set_major_locator(FixedLocator([t for t in N_TICKS if lo <= t <= hi]))
     ax.xaxis.set_minor_locator(NullLocator())
     ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 # cycle-length ticks every 1000: a label at 11500 would stand past the right edge of (a)
-axes[0].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
-# room left of C = S for the unsplit labels, which sit to the left of their markers; the shorter
-# panels of the shortened SAND copy need more, or the labels run out of the frame (Ofek 2026-12-01)
-axes[0].set_xlim(left=7650 if PANEL_H >= 2.0 else 7200)
+if not CUSTOM:
+    axes[0].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
+    # room left of C = S for the unsplit labels, which sit to the left of their markers; the shorter
+    # panels of the shortened SAND copy need more, or the labels run out of the frame (Ofek 2026-12-01)
+    axes[0].set_xlim(left=7650 if PANEL_H >= 2.0 else 7200)
 for ax in (axes[0], axes[1]):   # headroom, so the labels of the top points stay inside the frame
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
-for ax in (axes[0], axes[1]):   # labelled time ticks in plain ms, not only the decades (Chen K3)
+for ax in ((axes[0], axes[1]) if not CUSTOM else ()):   # labelled time ticks in plain ms (Chen K3)
     lo, hi = ax.get_ylim()
     ax.yaxis.set_major_locator(FixedLocator([v for v in T_TICKS if lo <= v <= hi]))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_formatter(NullFormatter())
 # the dotted line C = S, labelled S
-axes[0].axvline(S0, color="gray", ls=":", lw=1.0)
-axes[0].annotate("$S$", (S0, 0), xycoords=("data", "axes fraction"), xytext=(3, 3),
-                 textcoords="offset points", color="gray")
-axes[2].axhline(S0, color="gray", ls=":", lw=1.0)
-axes[2].annotate("$S$", (0.62, S0), xycoords=("axes fraction", "data"), xytext=(0, 2),
-                 textcoords="offset points", color="gray", ha="center")
+if S0 is not None:
+    axes[0].axvline(S0, color="gray", ls=":", lw=1.0)
+    axes[0].annotate("$S$", (S0, 0), xycoords=("data", "axes fraction"), xytext=(3, 3),
+                     textcoords="offset points", color="gray")
+    axes[2].axhline(S0, color="gray", ls=":", lw=1.0)
+    axes[2].annotate("$S$", (0.62, S0), xycoords=("axes fraction", "data"), xytext=(0, 2),
+                     textcoords="offset points", color="gray", ha="center")
 # (d) N against the cycle: the same cycle axis as (a), N on a log axis with labelled ticks
 _style9(axes[3], "cycle length $C$", NC)
-axes[3].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
+if not CUSTOM:
+    axes[3].xaxis.set_major_locator(FixedLocator([8000, 9000, 10000, 11000]))
 _lo, _hi = axes[0].get_xlim()
 axes[3].set_xlim(_lo, _hi + 0.05 * (_hi - _lo))   # room for the B = 2 labels at the right edge
 axes[3].set_ylim(top=axes[3].get_ylim()[1] * 1.5)
 lo, hi = axes[3].get_ylim()
-axes[3].yaxis.set_major_locator(FixedLocator([v for v in N_TICKS + [10000] if lo <= v <= hi]))
-axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-axes[3].yaxis.set_minor_locator(NullLocator())
-axes[3].axvline(S0, color="gray", ls=":", lw=1.0)
-axes[3].annotate("$S$", (S0, 1), xycoords=("data", "axes fraction"), xytext=(3, -12),
-                 textcoords="offset points", color="gray")
+if not CUSTOM:
+    axes[3].yaxis.set_major_locator(FixedLocator([v for v in N_TICKS + [10000] if lo <= v <= hi]))
+    axes[3].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axes[3].yaxis.set_minor_locator(NullLocator())
+if S0 is not None:
+    axes[3].axvline(S0, color="gray", ls=":", lw=1.0)
+    axes[3].annotate("$S$", (S0, 1), xycoords=("data", "axes fraction"), xytext=(3, -12),
+                     textcoords="offset points", color="gray")
 def place_labels(ax, labs):
     """Label each point (x, y, text, colour, offset) in its engine's colour. (Until 2026-11-26,
     the same text of several engines close together became one dark-grey label; Ofek: those
@@ -329,7 +358,7 @@ for (fig, _), tag in zip(figs, "abcd"):
     fig.subplots_adjust(left=ML / w, right=1 - MR / w, bottom=MB / h, top=1 - top / h)
     if LINEAR:
         declutter(fig, fig.axes[0])
-    for e in ("pdf", "png"):
+    for e in (("pdf", "png") if RADIX_DRAWN or not CUSTOM else ()):   # a run without Radix: none
         fig.savefig(os.path.join(PLOTS, f"scaled_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
 print("saved scaled_tradeoff_a/b/c (three panels, one column wide each)")
@@ -371,18 +400,33 @@ efigs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
 DEPTH_LABELS = [[], [], []]
 S_ref = None
+EULER_DRAWN = []
 for name, re_, pre in KEYS:
-    de = euler_frame(pre)
-    N = [de["bvn_perms"].mean()] + [de[f"euler_heuristic_ruined_depth{d}_perms"].mean() for d in DEPTHS]
-    C = [de["bvn_cycle"].mean()] + [de[f"euler_heuristic_ruined_depth{d}_cycle"].mean() for d in DEPTHS]
+    try:
+        de = euler_frame(pre)
+    except FileNotFoundError:
+        if not CUSTOM:
+            raise
+        print(f"not in this run: {name} (Euler splitting)")
+        continue
+    depths = [d for d in DEPTHS if f"euler_heuristic_ruined_depth{d}_cycle" in de.columns]
+    if CUSTOM and len(depths) < len(DEPTHS):
+        print(f"not in this run: {name} Euler depth " + ", ".join(str(d) for d in DEPTHS if d not in depths)
+              + " (the paper's split, heuristic_ruined)")
+    if not depths:
+        continue
+    EULER_DRAWN.append(name)
+    DLABELS = ["unsplit"] + [str(d) for d in depths]
+    N = [de["bvn_perms"].mean()] + [de[f"euler_heuristic_ruined_depth{d}_perms"].mean() for d in depths]
+    C = [de["bvn_cycle"].mean()] + [de[f"euler_heuristic_ruined_depth{d}_cycle"].mean() for d in depths]
     T = [de["bvn_runtime"].mean()*1000] + [
         (de[f"euler_heuristic_ruined_depth{d}_time"].mean()
-         + de[f"euler_heuristic_ruined_depth{d}_split"].mean())*1000 for d in DEPTHS]
+         + de[f"euler_heuristic_ruined_depth{d}_split"].mean())*1000 for d in depths]
     # standard deviation across the matrices of split + slowest component (Chen K10)
     Tsd = [de["bvn_runtime"].std()*1000] + [
         (de[f"euler_heuristic_ruined_depth{d}_time"]
-         + de[f"euler_heuristic_ruined_depth{d}_split"]).std()*1000 for d in DEPTHS]
-    if name == "Hungarian":
+         + de[f"euler_heuristic_ruined_depth{d}_split"]).std()*1000 for d in depths]
+    if name == "Hungarian" or (CUSTOM and S_ref is None and name != "WWFA"):
         S_ref = C[0]
     for k, (ax, xs) in enumerate(((eaxes[0], C), (eaxes[1], N))):
         up, lo = [y + s for y, s in zip(T, Tsd)], [y - s for y, s in zip(T, Tsd)]
@@ -412,10 +456,10 @@ for name, re_, pre in KEYS:
         DEPTH_LABELS[2].append(((min(N[1:]) + max(N[1:])) / 2, C[1], "1--4", COL[name], (0, -3, "c")))
         DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-2, 30, "l")))
     elif name == "Hungarian":
-        for d, x, y in zip(DEPTHS, N[1:], C[1:]):
+        for d, x, y in zip(depths, N[1:], C[1:]):
             DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3 if d % 2 else 10, "a")))
     elif name == "GW Dynamic":
-        for d, x, y in zip(DEPTHS, N[1:], C[1:]):
+        for d, x, y in zip(depths, N[1:], C[1:]):
             DEPTH_LABELS[2].append((x, y, str(d), COL[name], (0, 3, "a")))
         if FULL_DEPTH_LABELS:
             DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-2, 15, "l")))
@@ -424,6 +468,12 @@ for name, re_, pre in KEYS:
                                 (-5, 0, "r") if os.environ.get("BVN_LINEAR") == "1" else (-4, 5, "r")))
         if FULL_DEPTH_LABELS:
             DEPTH_LABELS[2].append((N[0], C[0], "unsplit", COL[name], (-3, -3, "b")))
+if CUSTOM:
+    for ax in eaxes:
+        ax.margins(x=0.18, y=0.12)
+if CUSTOM and not EULER_DRAWN:
+    print("not in this run: Euler splitting (no euler/<engine>/ results), so no Euler figure")
+    raise SystemExit(0)
 _style9(eaxes[2], NC, "cycle length $C$", logx=True, logy=False)
 _style9(eaxes[0], "cycle length $C$", r"$T_{\mathrm{parallel}}$ [ms]")
 _style9(eaxes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
@@ -431,28 +481,34 @@ _style9(eaxes[1], NC, r"$T_{\mathrm{parallel}}$ [ms]", logx=True)
 lo, hi = eaxes[0].get_xlim()
 eaxes[0].set_xlim(lo, hi + 0.06 * (hi - lo))
 lo, hi = eaxes[1].get_xlim()
-eaxes[1].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
-eaxes[1].xaxis.set_minor_locator(NullLocator())
-eaxes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+if not CUSTOM:
+    eaxes[1].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
+    eaxes[1].xaxis.set_minor_locator(NullLocator())
+    eaxes[1].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
 eaxes[2].set_xlim(eaxes[1].get_xlim())   # the same N axis as (b), so the depths line up
-eaxes[2].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
-eaxes[2].xaxis.set_minor_locator(NullLocator())
-eaxes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-eaxes[2].axhline(S_ref, color="gray", ls=":", lw=1.0)
-eaxes[2].annotate("$S$", (0.5 if os.environ.get("BVN_LINEAR") == "1" else 0.69, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
-                  textcoords="offset points", color="gray", ha="center")
-# room below the line C = S; with BVN_FULL_DEPTH_LABELS a row of labels stands there
-eaxes[2].set_ylim(S_ref - (0.15 if FULL_DEPTH_LABELS else 0.08) * (eaxes[2].get_ylim()[1] - S_ref),
-                  eaxes[2].get_ylim()[1])
+if not CUSTOM:
+    eaxes[2].xaxis.set_major_locator(FixedLocator([t for t in N_TICKS + [10000] if lo <= t <= hi]))
+    eaxes[2].xaxis.set_minor_locator(NullLocator())
+    eaxes[2].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+if S_ref is not None:
+    eaxes[2].axhline(S_ref, color="gray", ls=":", lw=1.0)
+    eaxes[2].annotate("$S$", (0.5 if os.environ.get("BVN_LINEAR") == "1" else 0.69, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
+                      textcoords="offset points", color="gray", ha="center")
+    # room below the line C = S; with BVN_FULL_DEPTH_LABELS a row of labels stands there
+    eaxes[2].set_ylim(S_ref - (0.15 if FULL_DEPTH_LABELS else 0.08) * (eaxes[2].get_ylim()[1] - S_ref),
+                      eaxes[2].get_ylim()[1])
 for ax in eaxes[:2]:
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)
+    if CUSTOM:
+        continue
     lo, hi = ax.get_ylim()   # the same plain-ms time ticks as Figure 3 (Chen K3)
     ax.yaxis.set_major_locator(FixedLocator([v for v in T_TICKS if lo <= v <= hi]))
     ax.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     ax.yaxis.set_minor_formatter(NullFormatter())
-eaxes[0].axvline(S_ref, color="gray", ls=":", lw=1.0)
-eaxes[0].annotate("$S$", (S_ref, 1), xycoords=("data", "axes fraction"), xytext=(3, -12),
-                  textcoords="offset points", color="gray")
+if S_ref is not None:
+    eaxes[0].axvline(S_ref, color="gray", ls=":", lw=1.0)
+    eaxes[0].annotate("$S$", (S_ref, 1), xycoords=("data", "axes fraction"), xytext=(3, -12),
+                      textcoords="offset points", color="gray")
 for ax, labs in zip(eaxes, DEPTH_LABELS):
     place_labels(ax, labs)
 if LINEAR:   # (b) time against N, (c) the cycle against N, on the same N axis
@@ -485,4 +541,5 @@ for (fig, _), tag in zip(efigs, "abc"):
     for e in ("pdf", "png"):
         fig.savefig(os.path.join(PLOTS, f"euler_tradeoff_{tag}{SUF}.{e}"), dpi=200)
     plt.close(fig)
-print(f"saved euler_tradeoff_a/b/c (three panels, one column wide each)  C=S={S_ref:.0f}")
+print(f"saved euler_tradeoff_a/b/c (three panels, one column wide each)  C=S={S_ref:.0f}"
+      if S_ref is not None else "saved euler_tradeoff_a/b/c")

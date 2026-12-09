@@ -1,0 +1,62 @@
+# The UI's gallery: visualizations beyond the paper's figures, related to a campaign or not.
+# Add an item by putting its file in this folder and one [[item]] entry below, then committing.
+#   title        shown on the card
+#   description  one line on what it shows
+#   file         the file, relative to this folder
+#   kind         html (interactive, opens in a frame), png or pdf
+#   campaign     optional: the campaign folder under run/ it belongs to
+#   script       optional: the command that redraws it
+
+[[item]]
+title = "WWFA on Figure 1's matrix"
+description = "The 6 x 6 demand matrix of Figure 1: cells shaded by the order WWFA reads them, stepping through the configurations it picks."
+file = "wwfa_figure1_matrix_demo.html"
+kind = "html"
+
+[[item]]
+title = "WWFA's wrapped diagonals"
+description = "How the wrapped wave front sweeps the matrix, one diagonal after another."
+file = "wwfa_wrapped_diagonal_demo.html"
+kind = "html"
+
+[[item]]
+title = "One Euler split, step by step"
+description = "The walk of one Euler split on a small matrix, the paper's four-tier heuristic or the plain walk: at every step the vertex's four tier stacks, the walk array, cnt, the pair directions and the red and blue halves; the one sort is the first step. Your own matrix too."
+file = "demo_euler.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (the steps come from src/demos/euler_trace.py)"
+
+[[item]]
+title = "The matching engines, step by step"
+description = "WFA, WWFA, GW Dynamic and GW Static on one matrix, permutation by permutation: the diagonals as they progress (WWFA's start moving on), GW's list built from the matrix, sorted (GW Dynamic re-sorting every time, GW Static only once), the selection, the repair path and the subtraction."
+file = "demo_engines.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (the steps come from src/demos/engine_trace.py)"
+
+[[item]]
+title = "Radix, step by step"
+description = "Every entry written in base B, the digit planes with their weights B^d, and each plane decomposed permutation by permutation with the engine you pick; at the end N and the cycle length, and a table and chart of every base on the same matrix."
+file = "demo_radix.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (src/demos/methods.py runs the campaigns' own code)"
+
+[[item]]
+title = "Euler splitting down to depth d"
+description = "The whole tree of splits with the paper's split: every level halving the row sum, then each leaf decomposed with the engine you pick; N and cycle length for every depth on the same matrix."
+file = "demo_euler_tree.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (src/demos/methods.py runs the campaigns' own code)"
+
+[[item]]
+title = "One matrix, every method"
+description = "Unsplit, every Radix base and every Euler depth, each with every engine, on one small matrix: N and cycle length in a sortable table and a chart. No time: on a small matrix it says nothing."
+file = "demo_methods.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (src/demos/methods.py runs the campaigns' own code)"
+
+[[item]]
+title = "The schedule as a timeline"
+description = "Each setup's permutations laid out in time, with a reconfiguration delay δ before each one: one pass lasts cycle length + N·δ. Move δ to see which setup gives the shortest pass, and where the best one changes."
+file = "demo_schedule.html"
+kind = "html"
+script = "served by BvN Lab: python -m src.ui (src/demos/methods.py runs the campaigns' own code)"
