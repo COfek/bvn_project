@@ -2,7 +2,8 @@
 
 Chen's note on the fast-engines results (2026-12-09, p. 4 of for_chen/fast_engines_2026_12.pdf, via Ofek):
 "a DCT graph comparing, at each point of the map, the winner against Radix B=2, to see how much we gain
-over previous work (maybe not much)". For us, not for the paper (Ofek: baseline WWFA, both panels).
+over previous work (maybe not much)". In the paper since 2026-12-10, as an appendix of the shortened SAND
+copy (Ofek: "I want this to also be an appendix with a short paragraph"); moved from agent_scripts/.
 
 Same setups, data and grid as Figure 5 (src/plotting/paper/winner_map_tcalc_sensitivity.py with
 BVN_TCFG_LO_EXP=-6, BVN_PANELS=256): every engine x {unsplit, Radix B=16..2, Euler d=1..4},
@@ -11,8 +12,8 @@ from 1 ns to 1 ms; s = 1 (measured) and s = 1/256. Plotted: DCT(WWFA B=2) / min 
 1 means the earlier design is the best setup at that point.
 
 Run (PowerShell): $env:BVN_CAMPAIGN='2026_12'; $env:BVN_RUN_ROOT='run/fast_engines_2026_12'
-                  .venv\\Scripts\\python.exe -m agent_scripts.dct_gain_over_bhavan
-Output: run/dct_gain_2026_12/dct_gain_over_bhavan.pdf|png and summary.txt
+                  $env:BVN_VENUE='sand'; .venv\\Scripts\\python.exe -m src.plotting.paper.fig_dct_gain
+Output: PLOTS/dct_gain_over_bhavan.pdf|png (the figure), run/dct_gain_2026_12/summary.txt (the numbers)
 """
 import os
 
@@ -23,7 +24,9 @@ import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
 from matplotlib.ticker import FuncFormatter
 
-from src.utils.paths import REPO
+from src.utils.paths import REPO, PLOTS
+from src.plotting.winner_colors import PAPER_RC, tex_time
+from src.plotting.venue import FULL_W
 from src.utils.campaign_data import CAMPAIGN, radix_frame, euler_frame, EULER_WINDOW
 
 assert CAMPAIGN == "2026_12", "set BVN_CAMPAIGN=2026_12 (the campaign Figure 5 is drawn from)"
@@ -61,20 +64,34 @@ def tfmt(v, _p):
 
 
 lines = [f"baseline WWFA B=2: N={NCT[BASE,0]:.0f}, C={NCT[BASE,1]:.0f}, T_parallel={NCT[BASE,2]:.2f} ms"]
-fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
-for ax, (s, title) in zip(axes, [(1.0, "(a) measured $T_{\\mathrm{parallel}}$"),
-                                 (1 / 256, "(b) $T_{\\mathrm{parallel}}/256$")]):
+# In the style of Figure 5 (winner_map_tcalc_sensitivity.py with BVN_SIDE=1): the text width, two maps
+# side by side, (a) and (b) below them, the dashed line at T_unit = 10 T_config.
+plt.rcParams.update(PAPER_RC)
+L_IN, R_IN, GAPX_IN, CB_IN, CBGAP_IN, MAP_H, TOP_IN, BOT_IN = 0.50, 0.50, 0.38, 0.08, 0.10, 1.25, 0.06, 0.55
+MAP_W = (FULL_W - L_IN - R_IN - GAPX_IN - CBGAP_IN - CB_IN) / 2
+H_IN = TOP_IN + MAP_H + BOT_IN
+fig = plt.figure(figsize=(FULL_W, H_IN))
+axes = [fig.add_axes([(L_IN + j * (MAP_W + GAPX_IN)) / FULL_W, BOT_IN / H_IN, MAP_W / FULL_W, MAP_H / H_IN])
+        for j in range(2)]
+cax = fig.add_axes([(L_IN + 2 * MAP_W + GAPX_IN + CBGAP_IN) / FULL_W, BOT_IN / H_IN, CB_IN / FULL_W, MAP_H / H_IN])
+for j, (ax, (s, title)) in enumerate(zip(axes, [(1.0, r"measured $T_{\mathrm{parallel}}$"),
+                                                (1 / 256, r"$T_{\mathrm{parallel}}/256$")])):
     allD = np.stack([s * NCT[i, 2] + TC * (NCT[i, 0] + NCT[i, 1] * R) for i in range(len(labels))])
     best = allD.min(axis=0)
     win = allD.argmin(axis=0)
     ratio = allD[BASE] / best
-    pc = ax.pcolormesh(TC, R, ratio, cmap="viridis", vmin=1, vmax=1.4, shading="auto")
-    cs = ax.contour(TC, R, ratio, levels=[1.05, 1.1, 1.2, 1.3, 1.35], colors="w", linewidths=0.7)
-    ax.clabel(cs, fmt=lambda v: f"{v:g}x", fontsize=7)
-    ax.axhline(10, color="r", ls="--", lw=1)
+    pc = ax.pcolormesh(TC, R, ratio, cmap="viridis", vmin=1, vmax=1.4, shading="auto", rasterized=True)
+    cs = ax.contour(TC, R, ratio, levels=[1.05, 1.1, 1.2, 1.3], colors="w", linewidths=0.6)
+    ax.clabel(cs, fmt=lambda v: f"{v:g}", fontsize=6)
+    ax.axhline(10, color="k", ls="--", lw=1.0)
     ax.set_xscale("log"); ax.set_yscale("log")
-    ax.xaxis.set_major_formatter(FuncFormatter(tfmt))
-    ax.set_xlabel("$T_{\\mathrm{config}}$"); ax.set_title(title, fontsize=10)
+    ax.xaxis.set_major_formatter(FuncFormatter(tex_time))
+    ax.tick_params(pad=1.5)
+    if j:
+        ax.tick_params(labelleft=False)
+    ax.set_xlabel(r"$T_{\mathrm{config}}$", labelpad=1)
+    ax.annotate(f"({'ab'[j]}) " + title, (0.5, 0), xycoords="axes fraction",
+                xytext=(0, -23), textcoords="offset points", ha="center", va="top")
     on10 = np.abs(np.log(rgrid / 10)).argmin()
     lines += [f"\n{title}",
               f"  ratio DCT(WWFA B2) / best: min {ratio.min():.3f}, median {np.median(ratio):.3f}, max {ratio.max():.2f}",
@@ -85,9 +102,9 @@ for ax, (s, title) in zip(axes, [(1.0, "(a) measured $T_{\\mathrm{parallel}}$"),
         m = win == w
         lines.append(f"  where {labels[w]:18s} wins ({m.mean() * 100:5.1f}% of the map): "
                      f"gain {ratio[m].min():.2f}x to {ratio[m].max():.2f}x, median {np.median(ratio[m]):.2f}x")
-axes[0].set_ylabel("$r = T_{\\mathrm{unit}}/T_{\\mathrm{config}}$")
-fig.colorbar(pc, ax=axes, label="DCT(PD(radix-split(D,2), WWFA)) / DCT(best setup)")
-fig.savefig(OUT / "dct_gain_over_bhavan.pdf", bbox_inches="tight")
-fig.savefig(OUT / "dct_gain_over_bhavan.png", dpi=160, bbox_inches="tight")
+axes[0].set_ylabel(r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", labelpad=1)
+fig.colorbar(pc, cax=cax).set_label("gain", labelpad=2)
+fig.savefig(PLOTS / "dct_gain_over_bhavan.pdf", dpi=600)
+fig.savefig(PLOTS / "dct_gain_over_bhavan.png", dpi=140)
 open(OUT / "summary.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("\n".join(lines))

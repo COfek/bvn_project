@@ -1,6 +1,6 @@
 baseline WWFA B=2: N=657, C=11348, T_parallel=6.48 ms
 
-(a) measured $T_{\mathrm{parallel}}$
+measured $T_{\mathrm{parallel}}$
   ratio DCT(WWFA B2) / best: min 1.001, median 1.295, max 1.38
   share of the map where WWFA B2 is within 5% of the best: 37.6%, where the best is at least 2x better: 0.0%
   on the line T_unit = 10 T_config: from 1.00x to 1.38x
@@ -13,7 +13,7 @@ baseline WWFA B=2: N=657, C=11348, T_parallel=6.48 ms
   where GW Dynamic Euler d4 wins ( 19.0% of the map): gain 1.04x to 1.38x, median 1.29x
   where GW Static B2       wins ( 33.1% of the map): gain 1.00x to 1.00x, median 1.00x
 
-(b) $T_{\mathrm{parallel}}/256$
+$T_{\mathrm{parallel}}/256$
   ratio DCT(WWFA B2) / best: min 1.001, median 1.381, max 1.38
   share of the map where WWFA B2 is within 5% of the best: 3.8%, where the best is at least 2x better: 0.0%
   on the line T_unit = 10 T_config: from 1.00x to 1.38x
