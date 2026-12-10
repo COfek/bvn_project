@@ -10,7 +10,7 @@ from nicegui import run, ui
 
 from src.campaign import launcher, queue, resources, status
 from src.campaign.spec import CampaignSpec, steps_summary
-from src.ui import file_browser, numbers_ui, run_figures, thumbs
+from src.ui import file_browser, numbers_ui, run_figures, run_numbers, thumbs
 from src.ui.names import config_setups, setup_title
 
 REPO = Path(__file__).resolve().parents[2]
@@ -209,6 +209,10 @@ async def figures_dialog(folder: Path, state: dict):
             d.open()
             return
     rows = thumbs.listing(sorted(run_figures.plots_dir(folder).glob("*")), run_figures.group)
+    if await run.io_bound(run_numbers.too_short_for_figures, folder):
+        ui.notify(f"This run has {run_numbers.WARMUP} matrices or fewer. The paper's figure scripts leave the "
+                  f"first {run_numbers.WARMUP} out as warm-up, so these figures are empty. Run at least "
+                  f"{run_numbers.WARMUP + 1}.", type="warning", multi_line=True, timeout=12000)
     file_browser.browse(title, rows, "The script drew nothing: this run has no Radix or Euler results "
                         "the paper's figures use.")
 

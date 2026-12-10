@@ -93,8 +93,14 @@ def add(spec_path) -> dict:
 def remove(item_id: str) -> None:
     with _locked():
         q = read()
-        q["items"] = [i for i in q["items"] if not (i["id"] == item_id and i["state"] == "pending")]
+        gone = [i for i in q["items"] if i["id"] == item_id and i["state"] == "pending"]
+        q["items"] = [i for i in q["items"] if i not in gone]
         _write(q)
+    for i in gone:                     # never ran: its folder holds only the spec the UI wrote, so free the name
+        spec = Path(i["spec"])
+        if spec.parent.is_dir() and [f.name for f in spec.parent.iterdir()] == [spec.name]:
+            spec.unlink()
+            spec.parent.rmdir()
 
 
 def move(item_id: str, delta: int) -> None:

@@ -49,7 +49,9 @@ async def _demo(request, run_trace):
     try:
         body = await request.json()
         return JSONResponse(run_trace(body))
-    except (ValueError, KeyError, TypeError) as e:
+    except KeyError as e:
+        return JSONResponse({"error": f"The request has no {e.args[0]!r} field."}, status_code=400)
+    except (ValueError, TypeError) as e:
         return JSONResponse({"error": str(e)}, status_code=400)
 
 

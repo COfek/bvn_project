@@ -113,3 +113,12 @@ def folder_in_use(folder) -> bool:
     earlier campaign's steps_done.txt. Resuming a campaign (Runs) is the one case that should."""
     folder = Path(folder)
     return folder.is_dir() and any(folder.iterdir())
+
+
+def free_name(run_dir, base: str) -> str:
+    """`base`, or `base_2`, `base_3`, ...: the first name whose folder under `run_dir` is not in use."""
+    name, i = base, 1
+    while folder_in_use(Path(run_dir) / name):
+        i += 1
+        name = f"{base}_{i}"
+    return name

@@ -8,6 +8,7 @@ from nicegui import ui
 
 from src.campaign import launcher, queue, status
 from src.campaign.spec import CampaignSpec, build_spec, load_preset, preset_names, step_title
+from src.ui.run_numbers import WARMUP
 from src.ui.names import CAMPAIGN_ENGINES, SPLIT_PAPER, engine_name
 
 REPO = Path(__file__).resolve().parents[2]
@@ -51,7 +52,7 @@ def _block_size(spec: CampaignSpec) -> int:
 
 
 def build() -> None:
-    form = dict(DEFAULTS)
+    form = dict(DEFAULTS, name=status.free_name(REPO / "run", DEFAULTS["name"]))
     state = {"preset": None}
 
     def spec_now() -> CampaignSpec:
@@ -104,9 +105,11 @@ def build() -> None:
 
         with ui.card().classes("w-5/12 bvn-card"):
             ui.label("What will run").classes("text-lg font-semibold")
-            ui.label("The exact commands, so the campaign can be repeated without the UI. Finished steps "
-                     "are skipped when a campaign of the same name is started again.").classes("text-xs text-grey-5")
+            ui.label("The exact commands, so the campaign can be repeated without the UI. A stopped or "
+                     "paused campaign continues with Resume in Runs, skipping the steps already done."
+                     ).classes("text-xs text-grey-5")
             summary = ui.label().classes("text-sm mt-2")
+            short = ui.label().classes("text-sm text-orange-4")
             cmds = ui.html("", sanitize=False).classes("bvn-cmd w-full")
             with ui.row().classes("mt-3 gap-2"):
                 ui.button("Start in background", on_click=lambda: start()).props("color=indigo-5 no-caps")
@@ -120,6 +123,11 @@ def build() -> None:
             summary.text, cmds.content = f"Not ready: {e}", ""
             return
         titles = list(dict.fromkeys(step_title(s) for s in spec.steps))
+        argv = spec.steps[0].argv if spec.steps else []
+        samples = int(argv[argv.index("-s") + 1]) if "-s" in argv else None
+        short.text = (f"With {samples} matrices the paper's figures will be empty: their scripts leave the "
+                      f"first {WARMUP} out as warm-up. The Numbers table still averages all of them."
+                      if samples is not None and samples <= WARMUP else "")
         summary.text = f"{len(spec.steps)} steps into run/{Path(spec.root).name}/: " + ", ".join(titles[:8]) + \
             (f" (+{len(titles) - 8} more)" if len(titles) > 8 else "")
         lines = [" ".join(["python", *s.argv]) for s in spec.steps[:40]]

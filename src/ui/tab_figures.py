@@ -30,18 +30,19 @@ RUN_ROOT = {"2026_12": "run/fast_engines_2026_12", "2026_11": "run/rerun_2026_11
 
 def build_figures(state) -> None:
     f = {"campaign": "2026_12", "venue": "main", "module": "all", "other": False}
+    later = {"show": lambda: None}             # bind_value fires on_change before show() exists
     with ui.card().classes("w-full bvn-card"):
         ui.label("Redraws the paper's tables and figures with the same scripts as python -m src.reproduce, "
                  "into figures_ui/ in this repository (never into the paper's own folder). They are shown "
                  "in the paper's order and numbering, read from the paper's .tex files.") \
             .classes("text-xs text-grey-5")
         with ui.row().classes("w-full items-end gap-3"):
-            ui.select(CAMPAIGNS, label="data from", on_change=lambda: show()).bind_value(f, "campaign").classes("w-96")
+            ui.select(CAMPAIGNS, label="data from", on_change=lambda: later['show']()).bind_value(f, "campaign").classes("w-96")
             ui.select({"main": "Main paper", "sand": "SAND 2027"}, label="version",
-                      on_change=lambda: show()).bind_value(f, "venue").classes("w-40")
+                      on_change=lambda: later['show']()).bind_value(f, "venue").classes("w-40")
             ui.select({"all": "all of them", **LABELS}, label="table or figure").bind_value(f, "module").classes("w-80")
             go = ui.button("Redraw", on_click=lambda: redraw()).props("color=indigo-5 no-caps")
-            ui.switch("also the files the paper does not include", on_change=lambda: show()) \
+            ui.switch("also the files the paper does not include", on_change=lambda: later['show']()) \
                 .bind_value(f, "other").classes("text-xs")
         msg = ui.label().classes("text-sm")
         grid = ui.column().classes("w-full")
@@ -125,6 +126,7 @@ def build_figures(state) -> None:
         msg.text = "Done." if not failed else "Done, with failures: " + "; ".join(failed)
         show()
 
+    later["show"] = show
     show()
 
 

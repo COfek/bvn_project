@@ -76,3 +76,15 @@ def test_folder_in_use(tmp_path):
     assert not status.folder_in_use(root)          # empty folder
     (root / status.DONE).write_text("radix heavy\n", encoding="utf-8")
     assert status.folder_in_use(root)
+
+
+def test_free_name(tmp_path):
+    # the New campaign form proposes a name no earlier campaign uses
+    assert status.free_name(tmp_path, "my_campaign") == "my_campaign"
+    (tmp_path / "my_campaign").mkdir()
+    assert status.free_name(tmp_path, "my_campaign") == "my_campaign"          # empty folder: free
+    (tmp_path / "my_campaign" / status.DONE).write_text("x\n", encoding="utf-8")
+    assert status.free_name(tmp_path, "my_campaign") == "my_campaign_2"
+    (tmp_path / "my_campaign_2").mkdir()
+    (tmp_path / "my_campaign_2" / "campaign.log").write_text("", encoding="utf-8")
+    assert status.free_name(tmp_path, "my_campaign") == "my_campaign_3"

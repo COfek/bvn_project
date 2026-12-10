@@ -85,3 +85,20 @@ def test_a_second_runner_does_not_start(qfile, tmp_path, monkeypatch):
     monkeypatch.setattr(queue, "runner_alive", lambda q=None: True)
     assert queue.run_queue() == 2
     assert queue.items()[0]["state"] == "pending"
+
+
+def test_remove_frees_the_name_of_a_campaign_that_never_ran(qfile, tmp_path):
+    # queueing writes run/<name>/campaign_spec.json; removing the item before it ran must not
+    # leave that name refused by New campaign (status.folder_in_use; QA 2026-12-10)
+    from src.campaign.spec import CampaignSpec
+    never = tmp_path / "never"
+    CampaignSpec("never", str(never), []).to_json(never / "campaign_spec.json")
+    item = queue.add(never / "campaign_spec.json")
+    queue.remove(item["id"])
+    assert not status.folder_in_use(never)
+    ran = tmp_path / "ran"                                   # a folder with anything else is kept
+    CampaignSpec("ran", str(ran), []).to_json(ran / "campaign_spec.json")
+    (ran / status.DONE).write_text("a\n", encoding="utf-8")
+    item = queue.add(ran / "campaign_spec.json")
+    queue.remove(item["id"])
+    assert (ran / "campaign_spec.json").exists() and (ran / status.DONE).exists()

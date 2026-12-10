@@ -23,7 +23,8 @@ async def numbers_dialog(folder: Path) -> None:
         with ui.row().classes("w-full items-center justify-between"):
             with ui.column().classes("gap-0"):
                 ui.label(f"Numbers of {folder.name}").classes("text-lg font-semibold")
-                ui.label(f"Means over the matrices after the first {run_numbers.WARMUP} (warm-up), then over the "
+                ui.label(f"Means over the matrices after the first {run_numbers.WARMUP} (warm-up; over all of "
+                         f"them when a run has {run_numbers.WARMUP} or fewer), then over the "
                          "sweeps, as the paper's scripts. Spread: (largest - smallest) / mean of the sweeps' mean "
                          "times. Every value comes from the CSVs in the last column.").classes("text-xs text-grey-5")
             with ui.row().classes("gap-2"):

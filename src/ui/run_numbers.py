@@ -121,6 +121,7 @@ def setups(run_dir) -> list[dict]:
         kind, engine, param, method = key
         out.append({
             "setup": title(kind, engine, param, method), "sweeps": len(sw), "matrices": n - lo,
+            "warmup_left_out": lo > 0,
             "time_ms": mt,
             "time_spread_pct": (max(times) - min(times)) / mt * 100 if len(sw) > 1 and mt else None,
             "cycle": sum(m[1] for m in means) / len(means), "perms": sum(m[2] for m in means) / len(means),
@@ -147,3 +148,9 @@ def export_csv(rows: list[dict], path) -> Path:
         for r in rows:
             w.writerow([" ; ".join(r[c]) if c == "sources" else ("" if r[c] is None else r[c]) for c in COLUMNS])
     return path
+
+
+def too_short_for_figures(run_dir) -> bool:
+    """True if a setup of this run has WARMUP matrices or fewer: the paper's figure scripts leave the
+    first WARMUP out (src/utils/campaign_data.py), so they would draw it empty."""
+    return any(not r["warmup_left_out"] for r in setups(run_dir))

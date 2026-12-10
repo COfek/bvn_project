@@ -100,3 +100,20 @@ def test_compare_chart_one_series_per_run(fake_run):
     assert [s["name"] for s in o["series"]] == ["a", "b"]
     assert o["xAxis"]["type"] == "log" and o["yAxis"]["type"] == "value"
     assert o["series"][1]["data"] == [[rows[0]["time_ms"], rows[0]["perms"], rows[0]["setup"]]]
+
+
+def test_a_short_run_keeps_every_matrix_and_says_so(tmp_path):
+    # 5 matrices or fewer: Numbers averages all of them, but the paper's figure scripts drop the
+    # first 5 and draw nothing, so the Figures view warns (QA, 2026-12-10)
+    run = tmp_path / "short"
+    _csv(run / "sweep1" / "radix" / "heavy" / "20261201_000000",
+         {"matrix_index": [0, 1, 2], "bvn_perms": [0] * 3, "bvn_cycle": [None] * 3,
+          "heavy_4_time": [0.01] * 3, "heavy_4_cycle": [100.0] * 3, "heavy_4_perms": [10] * 3})
+    r = run_numbers.setups(run)[0]
+    assert r["matrices"] == 3 and r["warmup_left_out"] is False
+    assert run_numbers.too_short_for_figures(run)
+
+
+def test_a_long_run_leaves_the_warmup_out(fake_run):
+    assert all(r["warmup_left_out"] for r in run_numbers.setups(fake_run))
+    assert not run_numbers.too_short_for_figures(fake_run)
