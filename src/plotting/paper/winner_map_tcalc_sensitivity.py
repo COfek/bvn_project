@@ -194,6 +194,18 @@ def draw_engine_style(ax, wf, w):
                     va="center", fontsize=6, rotation=90,
                     bbox=dict(fc="white", ec="none", pad=0.5, alpha=0.9))
             continue
+        if SIDE and small:
+            # small regions of the side-by-side maps (the thin Radix strips at the lower left): a
+            # smaller label along the strip, at the region's centre (Ofek 2026-12-10: "B 2 is kind of
+            # ruined can we make it small and diagonal")
+            pts = np.c_[fx * MAP_W, fy * MAP_H]
+            v = np.linalg.svd(pts - pts.mean(0), full_matrices=False)[2][0]
+            ang = np.degrees(np.arctan2(v[1], v[0]))
+            ang = ang - 180 if ang > 90 else ang + 180 if ang <= -90 else ang
+            ax.text(fx[k], fy[k], lab, transform=ax.transAxes, ha="center", va="center",
+                    fontsize=4.5, rotation=ang, rotation_mode="anchor",
+                    bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.9))
+            continue
         ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
                 transform=ax.transAxes, ha="left" if small else "center", va="center",
                 fontsize=5.5 if HALF else 6 if SIDE else 7,
