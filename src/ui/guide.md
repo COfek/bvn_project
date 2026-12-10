@@ -77,7 +77,7 @@ Below the cards, **Earlier runs** lists every campaign folder under `run/`, with
    campaign appears under Runs. **Add to queue** puts it in the queue instead (see Runs).
 
 The campaign name becomes its folder, `run/<name>/`, so use letters, digits, `_`, `-` and `.` only.
-Starting a campaign with a name that exists continues it: steps already done are skipped.
+A new campaign needs a new name: the app refuses a name whose folder already holds a campaign, so the steps of an earlier run are never taken for this one's. To continue a stopped or paused campaign, use **Resume** in Runs: it skips the steps already done.
 
 ## Residual viewer
 

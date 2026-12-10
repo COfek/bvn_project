@@ -65,3 +65,14 @@ def test_run_log_is_the_newest(tmp_path):
         (tmp_path / stamp / "log.txt").write_text("x", encoding="utf-8")
         os.utime(tmp_path / stamp / "log.txt", (1000 + i, 1000 + i))
     assert status.run_log(tmp_path).parent.name == "20260102_000000"
+
+
+def test_folder_in_use(tmp_path):
+    # a new campaign must not start in the folder of an earlier one: the launcher would skip
+    # every step whose label is in the earlier campaign's steps_done.txt (Ofek, 2026-12-10)
+    root = tmp_path / "my_campaign"
+    assert not status.folder_in_use(root)          # no folder
+    root.mkdir()
+    assert not status.folder_in_use(root)          # empty folder
+    (root / status.DONE).write_text("radix heavy\n", encoding="utf-8")
+    assert status.folder_in_use(root)

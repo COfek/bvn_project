@@ -164,6 +164,11 @@ def build() -> None:
         if queue_it and any(i["root"] == spec.root and i["state"] in ("pending", "running") for i in queue.items()):
             ui.notify("This campaign is already in the queue.", type="warning")
             return
+        if status.folder_in_use(root):
+            ui.notify(f"{spec.root} already holds an earlier campaign with this name. Choose another name "
+                      "(or delete that folder first). To continue a stopped or paused campaign, use Resume in Runs.",
+                      type="warning", multi_line=True, timeout=10000)
+            return
         spec_path = root / "campaign_spec.json"
         spec.to_json(spec_path)
         if queue_it:

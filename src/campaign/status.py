@@ -104,3 +104,12 @@ def tail(path, lines: int = 20) -> list[str]:
     except OSError:
         return []
     return text.splitlines()[-lines:]
+
+
+def folder_in_use(folder) -> bool:
+    """True if `folder` holds anything: an earlier campaign (or a queued one) already uses this name.
+
+    A new campaign must not start there, because the launcher skips every step listed in the
+    earlier campaign's steps_done.txt. Resuming a campaign (Runs) is the one case that should."""
+    folder = Path(folder)
+    return folder.is_dir() and any(folder.iterdir())
