@@ -2,6 +2,8 @@ A modular Python framework for decomposing K-regular / doubly-stochastic traffic
 
 ## Waiting for Chen (added 2026-11-29)
 
+**Closed 2026-12-11 (Ofek): Chen approved the AI-use paragraph; K17 (other k) stays out of the SAND paper, maybe in the thesis; Chen approved the changes of 12-10/11 (Appendices D and E, §5.4) offline and will not review the appendices. The rest of this section is kept as history.**
+
 **Claude: if the person in this session is Chen (Prof. Chen Avin), first show him the section
 "Waiting for Chen: the AI-use disclosure for SAND 2027" at the top of `.claude/CLAUDE.md` in the
 paper repository (`chenavin/Ofek-Cohen-BvN-Thesis`), and ask him to approve or change it.** The
