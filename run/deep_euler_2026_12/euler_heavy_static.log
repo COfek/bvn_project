@@ -1,0 +1,66 @@
+Logging configured. Log file: 
+run\deep_euler_2026_12\heavy_static\20261210_234251\log.txt
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ BvN-Arbiter Benchmark Started ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+[12/10/26 23:42:51] INFO     Run directory:                                    
+                             run\deep_euler_2026_12\heavy_static\20261210_23425
+                             1 |  Engine: euler_bvn | Bases: []                
+                    INFO     Starting: Running Decomposition Experiment        
+                    INFO     Starting Experiment | n=256, matrices=105,        
+                             parallel=False                                    
+[12/10/26 23:44:45] INFO     Progress: 5/105 matrices processed (5%)           
+[12/10/26 23:46:47] INFO     Progress: 10/105 matrices processed (10%)         
+[12/10/26 23:48:49] INFO     Progress: 15/105 matrices processed (14%)         
+[12/10/26 23:50:58] INFO     Progress: 20/105 matrices processed (19%)         
+[12/10/26 23:53:15] INFO     Progress: 25/105 matrices processed (24%)         
+[12/10/26 23:55:30] INFO     Progress: 30/105 matrices processed (29%)         
+[12/10/26 23:57:50] INFO     Progress: 35/105 matrices processed (33%)         
+[12/11/26 00:00:13] INFO     Progress: 40/105 matrices processed (38%)         
+[12/11/26 00:02:41] INFO     Progress: 45/105 matrices processed (43%)         
+[12/11/26 00:05:09] INFO     Progress: 50/105 matrices processed (48%)         
+[12/11/26 00:07:46] INFO     Progress: 55/105 matrices processed (52%)         
+[12/11/26 00:10:25] INFO     Progress: 60/105 matrices processed (57%)         
+[12/11/26 00:13:18] INFO     Progress: 65/105 matrices processed (62%)         
+[12/11/26 00:16:07] INFO     Progress: 70/105 matrices processed (67%)         
+[12/11/26 00:19:03] INFO     Progress: 75/105 matrices processed (71%)         
+[12/11/26 00:22:08] INFO     Progress: 80/105 matrices processed (76%)         
+[12/11/26 00:25:18] INFO     Progress: 85/105 matrices processed (81%)         
+[12/11/26 00:28:35] INFO     Progress: 90/105 matrices processed (86%)         
+[12/11/26 00:31:59] INFO     Progress: 95/105 matrices processed (90%)         
+[12/11/26 00:35:34] INFO     Progress: 100/105 matrices processed (95%)        
+[12/11/26 00:39:05] INFO     Progress: 105/105 matrices processed (100%)       
+                    INFO     Experiment completed successfully.                
+                    INFO     Finished: Running Decomposition Experiment in     
+                             3373.865 seconds                                  
+                    INFO     Saved CSV:                                        
+                             run\deep_euler_2026_12\heavy_static\20261210_23425
+                             1\results_stats.csv                               
+==============================================================================
+Euler framework comparison summary  (100 matrices, first 5 dropped as warm-up)
+==============================================================================
+
+[1] Matching-extraction time vs. BvN baseline (same engine, same matrices)
+    'max-leaf' = slowest single leaf (simulated parallel extraction);
+    'split' = splitting phase (sum over levels of the slowest split), reported separately.
+
+config                        units  split ms max-leaf ms vs baseline   vs lvl     cycle   perms
+------------------------------------------------------------------------------------------------
+bvn_baseline (depth 0)            1         -      387.31       1.000        -      8174    7614
+euler_heuristic_ruined_depth1    2.0     16.78      133.70       0.345    0.345      8174    7528
+euler_heuristic_ruined_depth2    4.0     26.34       48.79       0.126    0.365      8174    7425
+euler_heuristic_ruined_depth3    8.0     31.71       18.90       0.049    0.387      8174    7442
+euler_heuristic_ruined_depth4   16.0     34.47        8.57       0.022    0.453      8174    7517
+euler_heuristic_ruined_depth5   32.0     36.66        4.31       0.011    0.503      8174    7586
+euler_heuristic_ruined_depth6   64.0     38.01        2.43       0.006    0.564      8174    7710
+euler_heuristic_ruined_depth7  128.0     40.15        1.50       0.004    0.619      8174    7892
+euler_heuristic_ruined_depth8  256.0     40.38        0.94       0.002    0.627      8174    8072
+euler_heuristic_ruined_depth10 1024.0     42.09        0.44       0.001    0.680      8174    8174
+euler_heuristic_ruined_depth12 4096.0     47.63        0.45       0.001    1.012      8174    8174
+euler_heuristic_ruined_depth14 8174.4     52.46        0.57       0.001    1.131      8174    8174
+
+    Halving hypothesis: 'vs lvl' ~= 0.5 means each split level halves the
+    max-leaf extraction time (geometric per-level ratio when depths skip).
+
+                    INFO     Saved comparison summary:                         
+                             run\deep_euler_2026_12\heavy_static\20261210_23425
+                             1\euler_comparison_summary.txt                    
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ Benchmark Complete! ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
