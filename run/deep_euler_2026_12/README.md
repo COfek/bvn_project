@@ -40,8 +40,8 @@ the differences between consecutive depths.
 
 | engine | d1 | +level 2 | +level 3 | +level 4 | d4 | d14 | mean per level, 5 to 14 |
 |---|---|---|---|---|---|---|---|
-| Hungarian    | 16.2 | 8.4 | 4.5 | 2.6 | 31.8 | 54.1 | 2.2 |
-| GW Dynamic   | 16.4 | 9.0 | 4.3 | 2.6 | 32.4 | 51.4 | 1.9 |
+| Hungarian    | 16.4 | 9.0 | 4.3 | 2.6 | 32.4 | 51.4 | 1.9 |
+| GW Dynamic   | 16.2 | 8.4 | 4.5 | 2.6 | 31.8 | 54.1 | 2.2 |
 | GW Static    | 16.8 | 9.6 | 5.4 | 2.8 | 34.5 | 52.5 | 1.8 |
 | WWFA         | 17.3 | 9.4 | 6.0 | 3.1 | 35.7 | 55.8 | 2.0 |
 
