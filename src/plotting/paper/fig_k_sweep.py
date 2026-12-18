@@ -68,7 +68,8 @@ for k in KS:
     for dep in DEPTHS:
         p = f"euler_heuristic_ruined_depth{dep}_"
         rows.append(dict(k=k, setup=f"d={dep}", n=len(e), S=S, N=e[p + "perms"].mean(),
-                         C=e[p + "cycle"].mean(), T_ms=(e[p + "time"] + e[p + "split"]).mean() * 1e3))
+                         C=e[p + "cycle"].mean(), T_ms=(e[p + "time"] + e[p + "split"]).mean() * 1e3,
+                         split_ms=e[p + "split"].mean() * 1e3))
 d = pd.DataFrame(rows)
 d["C_over_S"] = d.C / d.S
 d["N_over_k"] = d.N / d.k
@@ -78,39 +79,63 @@ OUT_TXT.write_text("Hungarian engine, matrices 5..104 of each k\n"
 print(OUT_TXT.read_text(encoding="utf-8"))
 
 plt.rcParams.update(PAPER_RC)
-L_IN, R_IN, GAPX_IN, MAP_H, TOP_IN, BOT_IN = 0.50, 0.08, 0.55, 1.45, 0.06, 0.95
+# Only the Hungarian engine is drawn, so every line takes its engine color of Figures 5.1-5.3
+# (fig_paper_tradeoffs.py); Radix is solid with squares, Euler dashed with triangles, and each line
+# is labeled at its right end with its base B or depth d, as the points of Figures 5.1 and 5.2 are.
+HUNG = "#0072B2"
+L_IN, R_IN, GAPX_IN, MAP_H, TOP_IN, BOT_IN = 0.50, 0.42, 0.85, 1.60, 0.06, 0.78
 W = (FULL_W - L_IN - R_IN - GAPX_IN) / 2
 H_IN = TOP_IN + MAP_H + BOT_IN
 fig = plt.figure(figsize=(FULL_W, H_IN))
 ax = [fig.add_axes([(L_IN + j * (W + GAPX_IN)) / FULL_W, BOT_IN / H_IN, W / FULL_W, MAP_H / H_IN])
       for j in range(2)]
-blues = {b: plt.cm.Blues(0.45 + 0.17 * i) for i, b in enumerate(BASES)}
-oranges = {dep: plt.cm.Oranges(0.45 + 0.17 * i) for i, dep in enumerate(DEPTHS)}
+RAD = dict(ls="-", marker="s", color=HUNG, ms=3.0, lw=0.9, markeredgecolor="white", markeredgewidth=.4)
+EUL = dict(ls="--", marker="^", color=HUNG, ms=3.0, lw=0.9, markeredgecolor="white", markeredgewidth=.4)
+
+
+# End labels at k = 1024. Where two lines end close together, the label is set at a fixed height
+# beside its line rather than on it (in (b), B=4, d=4, d=3, B=8 and d=2 end within a factor of 2.3).
+LABEL_Y = {(0, "B=4"): 1.19, (0, "B=16"): 1.145,
+           (1, "B=4"): 8.6, (1, "d=4"): 6.8, (1, "d=3"): 5.2, (1, "B=8"): 4.0, (1, "d=2"): 3.1}
+
+
+def tag(a, y, text, key):
+    y = LABEL_Y.get((ax.index(a), key), y)
+    a.annotate(text, (1024, y), textcoords="offset points", xytext=(4, 0), va="center", fontsize=7)
+
+
 for b in BASES:
     s = d[d.setup == f"B={b}"]
-    ax[0].plot(s.k, s.C_over_S, "-s", color=blues[b], ms=3.2, lw=1, label=f"Radix $B={b}$")
-    ax[1].plot(s.k, s.speedup, "-s", color=blues[b], ms=3.2, lw=1)
+    ax[0].plot(s.k, s.C_over_S, **RAD)
+    ax[1].plot(s.k, s.speedup, **RAD)
+    tag(ax[0], s.C_over_S.iloc[-1], f"$B{{=}}{b}$", f"B={b}")
+    tag(ax[1], s.speedup.iloc[-1], f"$B{{=}}{b}$", f"B={b}")
 s = d[d.setup == "d=4"]
-ax[0].plot(s.k, s.C_over_S, "--^", color=oranges[4], ms=3.2, lw=1, label="Euler, every depth")
+ax[0].plot(s.k, s.C_over_S, **EUL)
+tag(ax[0], 1.0, r"$d{=}1..4$", "d")
 for dep in DEPTHS:
     s = d[d.setup == f"d={dep}"]
-    ax[1].plot(s.k, s.speedup, "--^", color=oranges[dep], ms=3.2, lw=1, label=f"Euler $d={dep}$")
+    ax[1].plot(s.k, s.speedup, **EUL)
+    tag(ax[1], s.speedup.iloc[-1], f"$d{{=}}{dep}$", f"d={dep}")
 ax[1].axhline(1, color="k", ls=":", lw=0.8)
+ax[0].set_ylim(0.97, 1.50)
 ax[0].set_ylabel(r"cycle ratio $C/S$", labelpad=1)
 ax[1].set_ylabel(r"speed-up over unsplit", labelpad=1)
 ax[1].set_yscale("log")
+ax[1].set_yticks([0.5, 1, 2, 5, 10, 20])
+ax[1].set_yticklabels(["0.5", "1", "2", "5", "10", "20"])
+ax[1].minorticks_off()
 for j, a in enumerate(ax):
     a.set_xscale("log", base=2)
     a.set_xticks(list(KS), [str(k) for k in KS])
-    a.minorticks_off() if j == 0 else None
+    a.minorticks_off()
     a.set_xlabel(r"permutations per matrix $k$", labelpad=1)
     a.tick_params(pad=1.5)
     a.annotate(f"({'ab'[j]})", (0.5, 0), xycoords="axes fraction", xytext=(0, -23),
                textcoords="offset points", ha="center", va="top")
-ax[1].set_xticks(list(KS), [str(k) for k in KS])
-h0, l0 = ax[0].get_legend_handles_labels()
-h1, l1 = ax[1].get_legend_handles_labels()
-fig.legend(h0[:4] + h1, l0[:4] + l1, loc="lower center", ncol=4, frameon=False,
-           bbox_to_anchor=(0.5, 0.0), handlelength=1.8, columnspacing=1.0, fontsize=8)
+ax[1].set_yticks([0.5, 1, 2, 5, 10, 20], ["0.5", "1", "2", "5", "10", "20"])
+h = [plt.Line2D([], [], **RAD), plt.Line2D([], [], **EUL)]
+fig.legend(h, ["Radix, base $B$", "Euler, depth $d$"], loc="lower center", ncol=2, frameon=False,
+           bbox_to_anchor=(0.5, 0.0), handlelength=2.2, columnspacing=1.5)
 fig.savefig(PLOTS / "k_sweep.pdf")
 fig.savefig(PLOTS / "k_sweep.png", dpi=140)

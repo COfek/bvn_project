@@ -41,6 +41,9 @@ MODULES = [
     "src.plotting.paper.fig_moe_tradeoffs",
     "src.plotting.paper.winner_map_tcalc_sensitivity",
     "src.plotting.paper.dct_parameter_space",
+    "src.plotting.paper.fig_dct_gain",
+    "src.plotting.paper.fig_deep_euler",
+    "src.plotting.paper.fig_k_sweep",          # thesis Section 6.3
 ]
 
 
