@@ -15,7 +15,7 @@ kind = "html"
 
 [[item]]
 title = "WWFA's wrapped diagonals"
-description = "How the wrapped wave front sweeps the matrix, one diagonal after another."
+description = "How the wrapped wave front sweeps the matrix, one diagonal after another; step one diagonal as bits to see how a circuit decides all its cells in one clock (one AND gate per cell)."
 file = "wwfa_wrapped_diagonal_demo.html"
 kind = "html"
 

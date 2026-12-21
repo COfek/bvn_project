@@ -24,12 +24,13 @@ button { background:#1e2230; color:var(--text-primary); border:1px solid var(--b
 .c.skip{background:var(--bg-danger);border:1.5px solid var(--border-danger);color:var(--text-danger)}
 .c small{position:absolute;top:3px;left:5px;font-size:11px;color:var(--text-muted);font-weight:400}
 .h{font-size:13px;color:var(--text-secondary);text-align:center}
+.bits{font-family:Consolas,monospace;white-space:pre;line-height:1.8;margin:8px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 1rem}
 </style>
 <div style="padding:1rem 0">
 <div class="row"><span style="font-size:14px;color:var(--text-secondary)">Show diagonal</span>
 <button onclick="showD(0)">d = 0</button><button onclick="showD(1)">d = 1</button><button onclick="showD(2)">d = 2</button><button onclick="showD(3)">d = 3</button>
-<span style="width:12px"></span><button onclick="step()">Next configuration <i class="ti ti-player-play" aria-hidden="true"></i></button><button onclick="reset()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button></div>
+<span style="width:12px"></span><button onclick="stepDiag()">Next diagonal, as bits <i class="ti ti-binary" aria-hidden="true"></i></button><button onclick="step()">Next configuration <i class="ti ti-player-play" aria-hidden="true"></i></button><button onclick="reset()">Reset <i class="ti ti-refresh" aria-hidden="true"></i></button></div>
 <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start">
 <div class="g" id="grid"></div>
 <div style="flex:1;min-width:220px;font-size:14px;line-height:1.7;color:var(--text-primary)" id="info"></div>
@@ -42,21 +43,39 @@ let M, t, total, cfgs;
 const grid=document.getElementById('grid'), info=document.getElementById('info');
 function draw(cls){grid.innerHTML='<div></div>'+[0,1,2,3].map(j=>`<div class="h">out ${j}</div>`).join('');
 for(let i=0;i<n;i++){grid.innerHTML+=`<div class="h">in ${i}</div>`;for(let j=0;j<n;j++){const d=((j-i)%n+n)%n;grid.innerHTML+=`<div class="c ${cls(i,j)||''}"><small>${d}</small>${M[i][j]}</div>`}}}
-function reset(){M=M0.map(r=>r.slice());t=0;total=0;cfgs=0;draw(()=> '');info.innerHTML='Every row and column sums to 6, so the best possible cycle is 6.<br><br>Pick a diagonal to see its cells, or press <b>Next configuration</b> to watch WWFA build one.'}
+let cur=null;
+function reset(){M=M0.map(r=>r.slice());t=0;total=0;cfgs=0;cur=null;draw(()=> '');info.innerHTML='Every row and column sums to 6, so the best possible cycle is 6.<br><br>Pick a diagonal to see its cells, press <b>Next diagonal, as bits</b> to see how a circuit decides one diagonal, or press <b>Next configuration</b> to watch WWFA build one.'}
 function showD(d){draw((i,j)=>(((j-i)%n+n)%n)===d?'on':'');
 const cells=[...Array(n).keys()].map(i=>`(in ${i}, out ${(i+d)%n})`).join(', ');
 info.innerHTML=`Diagonal ${d}: each step down one row moves one column right, wrapping past the last column back to column 0.<br><br>${cells}<br><br>One cell in every row and every column: on its own it is a complete configuration.`}
-function step(){if(M.flat().every(v=>v===0)){info.innerHTML=`Done: ${cfgs} configurations, cycle ${total}. The optimum is 6.`;return}
-const start=t%n, rf=Array(n).fill(1), cf=Array(n).fill(1), took=[], skip=[];
-for(let s=0;s<n;s++){const d=(start+s)%n;for(let i=0;i<n;i++){const j=(i+d)%n;if(M[i][j]>0){if(rf[i]&&cf[j]){took.push([i,j]);rf[i]=0;cf[j]=0}else skip.push([i,j])}}}
+function empty(){return M.flat().every(v=>v===0)}
+function beginCfg(){cur={start:t%n,s:0,rf:Array(n).fill(1),cf:Array(n).fill(1),took:[],skip:[]}}
+function doDiag(){const d=(cur.start+cur.s)%n, r={d,dm:[],rf:[],cf:[],a:[]};
+for(let i=0;i<n;i++){const j=(i+d)%n, dm=M[i][j]>0?1:0, a=dm&cur.rf[i]&cur.cf[j];
+r.dm.push(dm);r.rf.push(cur.rf[i]);r.cf.push(cur.cf[j]);r.a.push(a);
+if(a){cur.took.push([i,j]);cur.rf[i]=0;cur.cf[j]=0}else if(dm)cur.skip.push([i,j])}
+cur.s++;return r}
+function marks(i,j,d){return cur.took.some(c=>c[0]===i&&c[1]===j)?'took':(cur.skip.some(c=>c[0]===i&&c[1]===j)?'skip':((d!==undefined&&(((j-i)%n+n)%n)===d)?'on':''))}
+function finishCfg(){const took=cur.took, start=cur.start;
 const lam=Math.min(...took.map(([i,j])=>M[i][j]));
-draw((i,j)=>took.some(c=>c[0]===i&&c[1]===j)?'took':(skip.some(c=>c[0]===i&&c[1]===j)?'skip':''));
+draw((i,j)=>marks(i,j));
 const order=[...Array(n).keys()].map(s=>(start+s)%n).join(', ');
 const idle=n-took.length;
 info.innerHTML=`<b>Configuration ${cfgs+1}</b>: reads diagonals ${order}.<br>Green: taken. Red: has traffic, but its input or output was already taken.<br><br>Held for ${lam} (its smallest green cell)${idle?`, with ${idle} port${idle>1?'s':''} idle`:', every port busy'}.`;
-took.forEach(([i,j])=>M[i][j]-=lam);total+=lam;cfgs+=1;t+=1;
-setTimeout(()=>{},0);
+took.forEach(([i,j])=>M[i][j]-=lam);total+=lam;cfgs+=1;t+=1;cur=null;
 info.innerHTML+=`<br><br>Cycle so far: ${total}. Press again for the next configuration; it starts one diagonal later.`}
+function step(){if(!cur&&empty()){info.innerHTML=`Done: ${cfgs} configurations, cycle ${total}. The optimum is 6.`;return}
+if(!cur)beginCfg();while(cur.s<n)doDiag();finishCfg()}
+function stepDiag(){if(!cur&&empty()){info.innerHTML=`Done: ${cfgs} configurations, cycle ${total}. The optimum is 6.`;return}
+if(cur&&cur.s===n){finishCfg();return}
+if(!cur)beginCfg();
+const r=doDiag(), b=a=>a.join('   ');
+draw((i,j)=>marks(i,j,r.d));
+const cells=[...Array(n).keys()].map(i=>`${i}→${(i+r.d)%n}`).join(' ');
+info.innerHTML=`<b>Configuration ${cfgs+1}, diagonal ${r.d}</b> (step ${cur.s} of ${n}). Its ${n} cells, one per input:`+
+`<div class="bits">cell (in→out)  ${cells}\nhas traffic    ${b(r.dm)}\ninput free     ${b(r.rf)}\noutput free    ${b(r.cf)}\n<span style="color:var(--text-secondary)">AND            ${'─'.repeat(4*n-3)}</span>\n<span style="color:var(--text-success)">taken          ${b(r.a)}</span></div>`+
+`A cell is taken only if all three bits are 1. The AND of bits is their product (1·1·1 = 1, any 0 gives 0), so each cell needs one AND gate. The ${n} cells of a diagonal share no input and no output, so the ${n} gates work side by side: the whole diagonal is decided in one clock, whatever the matrix.`+
+(cur.s===n?`<br><br>All ${n} diagonals read. Press again to hold the configuration.`:`<br><br>Press again for diagonal ${(cur.start+cur.s)%n}.`)}
 reset();
 </script>
 
