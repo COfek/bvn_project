@@ -103,3 +103,8 @@ figures_ui/
 .nicegui/
 # BvN Lab's campaign queue
 .bvn_lab/
+
+# hardware simulation (hls/): exported matrices and test vectors, written by hls/euler/export.py and the gen_vectors scripts
+hls/data/
+hls/wwfa/vectors/
+hls/gws/comp_*.txt
