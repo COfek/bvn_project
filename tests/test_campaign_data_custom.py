@@ -1,12 +1,14 @@
 """BVN_CAMPAIGN=custom: the paper's data loader and trade-off figure on one run folder (BvN Lab,
 Runs -> Figures). The paper's own data sets are checked byte for byte separately (see the ledger)."""
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import pytest
 
 REPO = Path(__file__).resolve().parents[1]
 ROWS = 12          # 5 warm-up rows are dropped
@@ -55,6 +57,7 @@ def test_custom_reads_one_folder_and_its_sweeps(tmp_path):
     assert r.stdout.split() == ["custom", "(1,", "2)", "7", "2048", "7", "7", "no", "max"]
 
 
+@pytest.mark.skipif(shutil.which("latex") is None, reason="the paper's figures are drawn with LaTeX")
 def test_tradeoff_figures_leave_out_what_the_run_lacks(tmp_path):
     root = _run(tmp_path)
     r = subprocess.run([sys.executable, "-m", "src.plotting.paper.fig_paper_tradeoffs"], cwd=REPO,

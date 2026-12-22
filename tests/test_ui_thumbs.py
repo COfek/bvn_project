@@ -29,7 +29,8 @@ def test_thumbnail_is_a_png_of_the_width_asked(tmp_path):
 def test_inside_refuses_paths_out_of_the_root(tmp_path):
     (tmp_path / "x").mkdir()
     assert thumbs.inside(tmp_path, "x") == (tmp_path / "x").resolve()
-    for bad in ("../x", "x/../../y", "C:/Windows"):
+    absolute = Path(tmp_path.anchor, "Windows").as_posix()      # C:/Windows, or /Windows on Linux
+    for bad in ("../x", "x/../../y", absolute):
         with pytest.raises(ValueError):
             thumbs.inside(tmp_path, bad)
 
