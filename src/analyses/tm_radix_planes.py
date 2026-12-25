@@ -1,11 +1,13 @@
 """Why Radix is not monotone in B on the traffic model: the digit planes of the TM dense matrices.
 
-Regenerates the 10 TM dense matrices of tm_workload_experiment.py (same seed 42, same warm-up
+Regenerates the TM dense matrices of tm_workload_experiment.py (same seed 42, same warm-up
 matrix discarded first) and, for B = 16 and B = 8, prints per digit plane k (weight B^k): the
 number of non-zero entries, the range of the row sums, the largest row or column sum S*, and the
 term B^k S* of the Radix cycle bound (Proposition prop:radixbound), together with the number of
-configurations Hungarian needs for the plane. Means over the 10 matrices. No timing is taken:
+configurations Hungarian needs for the plane. Means over the matrices. No timing is taken:
 the times quoted in the paper come from tm_results.csv.
+
+Usage: python -m src.analyses.tm_radix_planes [number of matrices, default 10; the thesis quotes 100]
 """
 from __future__ import annotations
 from src.utils.paths import REPO
@@ -15,7 +17,7 @@ sys.path.insert(0, str(REPO))
 from src.utils.griner_avin_tm import tm_integer
 from src.algorithms.bvn import bvn_decomposition_timed
 
-N, N_F, N_MATRICES = 256, 512, 10
+N, N_F, N_MATRICES = 256, 512, int(sys.argv[1]) if len(sys.argv) > 1 else 10
 rng = np.random.default_rng(42)
 tm_integer(N, N_F, rng, w_small=7)                # the campaign's warm-up matrix, discarded
 mats = [tm_integer(N, N_F, rng, w_small=7) for _ in range(N_MATRICES)]

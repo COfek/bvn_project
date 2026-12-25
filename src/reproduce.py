@@ -13,7 +13,8 @@ The data is the one the paper quotes since 2026-12-09: the campaign of the fast 
 run/fast_engines_2026_12: traffic model, MoE n = 8 and n = 256, Radix scale). Checked on 2026-12-10:
 every table the paper includes comes out identical to the paper's copy. Set either variable to
 read another campaign (for example BVN_CAMPAIGN=2026_11 BVN_RUN_ROOT=run/rerun_2026_11e for the
-November rerun).
+November rerun). Section 6.1 of the thesis reads the traffic model from run/tm100_2026_12 (100 matrices
+instead of 10); its table and figure are separate files, drawn with the SAND version.
 
 Some figures of the SAND version have layout variants (shorter panels, side by side), drawn with
 further variables described at the top of each module; this command draws the default layout.
@@ -46,6 +47,10 @@ MODULES = [
     "src.plotting.paper.fig_k_sweep",          # thesis Section 6.3
 ]
 
+# the thesis's own table and figure (drawn with the SAND venue, whose folder and font the thesis uses)
+THESIS_DATA = {"BVN_CAMPAIGN": "2026_12", "BVN_RUN_ROOT": "run/tm100_2026_12"}
+THESIS_MODULES = ["src.tables.make_tm_comparison_thesis", "src.plotting.paper.fig_tm_costs"]
+
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -55,7 +60,10 @@ def main() -> int:
     failed = []
     for venue in venues:
         env = {**PAPER_DATA, **os.environ, "BVN_VENUE": venue}   # the paper's data unless set
-        for mod in MODULES:
+        jobs = [(mod, env) for mod in MODULES]
+        if venue == "sand":
+            jobs += [(mod, {**os.environ, **THESIS_DATA, "BVN_VENUE": venue}) for mod in THESIS_MODULES]
+        for mod, env in jobs:
             r = subprocess.run([sys.executable, "-m", mod], cwd=REPO, env=env,
                                capture_output=True, text=True)
             print(f"[{venue}] {mod}: {'ok' if r.returncode == 0 else 'FAILED'}")
