@@ -14,7 +14,8 @@ run/fast_engines_2026_12: traffic model, MoE n = 8 and n = 256, Radix scale). Ch
 every table the paper includes comes out identical to the paper's copy. Set either variable to
 read another campaign (for example BVN_CAMPAIGN=2026_11 BVN_RUN_ROOT=run/rerun_2026_11e for the
 November rerun). Section 6.1 of the thesis reads the traffic model from run/tm100_2026_12 (100 matrices
-instead of 10); its table and figure are separate files, drawn with the SAND version.
+instead of 10); its table and figure are separate files, drawn with the SAND version. So are those of
+Section 5.9, which read the clocks of the simulated circuits from hls/rtl/hw_table.csv.
 
 Some figures of the SAND version have layout variants (shorter panels, side by side), drawn with
 further variables described at the top of each module; this command draws the default layout.
@@ -50,6 +51,9 @@ MODULES = [
 # the thesis's own table and figure (drawn with the SAND venue, whose folder and font the thesis uses)
 THESIS_DATA = {"BVN_CAMPAIGN": "2026_12", "BVN_RUN_ROOT": "run/tm100_2026_12"}
 THESIS_MODULES = ["src.tables.make_tm_comparison_thesis", "src.plotting.paper.fig_tm_costs"]
+# thesis Section 5.9, the simulated circuits: its table, and the winner map with their times
+HW_MAP = {**PAPER_DATA, "BVN_HW": "1", "BVN_SIDE": "1", "BVN_ENGINE_STYLE": "1", "BVN_TCFG_LO_EXP": "-6"}
+HW_MODULES = ["src.tables.make_hw_table_thesis", "src.plotting.paper.winner_map_tcalc_sensitivity"]
 
 
 def main() -> int:
@@ -63,6 +67,7 @@ def main() -> int:
         jobs = [(mod, env) for mod in MODULES]
         if venue == "sand":
             jobs += [(mod, {**os.environ, **THESIS_DATA, "BVN_VENUE": venue}) for mod in THESIS_MODULES]
+            jobs += [(mod, {**os.environ, **HW_MAP, "BVN_VENUE": venue}) for mod in HW_MODULES]
         for mod, env in jobs:
             r = subprocess.run([sys.executable, "-m", mod], cwd=REPO, env=env,
                                capture_output=True, text=True)

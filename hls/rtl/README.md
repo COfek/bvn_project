@@ -1,6 +1,7 @@
 # Decomposition circuits: WWFA, GW Static, GW Dynamic, Hungarian, Euler split (2026-12-21)
 
-Side analysis, not in the paper. SystemVerilog circuits for n = 256, simulated clock by clock with Verilator on the paper's 995
+In the thesis since 2026-12-25 (Section 5.9; not in the SAND paper): `python -m src.tables.make_hw_table_thesis` writes its table and prints every
+number of the text, `src/plotting/paper/winner_map_tcalc_sensitivity.py` with `BVN_HW=1` draws its map (both run by `src.reproduce`). SystemVerilog circuits for n = 256, simulated clock by clock with Verilator on the paper's 995
 matrices (`generate_matrix(256, 256, 64, default_rng(42 + i))`, i = 5..999) in 36 setups: each engine unsplit, with Radix
 B = 2, 4, 8, 16, and with Euler depth 1 to 4.
 
@@ -28,3 +29,7 @@ What is assumed, not measured:
 - pipeline depths, given as parameters: arbitration 3 clocks, list restart 2, minimum tree 3, lap batch 6, choice refresh 2,
   stuck search 5, Hungarian iteration 6 and dual update 2. The code is a clock-accurate model of these designs, not RTL tuned for synthesis;
 - one unit per digit plane or component (up to 16 engine units, and 8 Euler units at depth 4).
+
+Two counts on 20 matrices (ids 5, 55, ..., 955), quoted in the thesis: `euler_walk_20.csv` (`VERB=1 ./sim d995.bin INDEX 1 1 w e OUT.csv`, the
+clocks of the first split) and `hung_warm_start_20.csv` (`./count_hung d995.bin INDEX 1 1`: search steps from scratch, with the previous
+matching's duals, and with a greedy start as well).

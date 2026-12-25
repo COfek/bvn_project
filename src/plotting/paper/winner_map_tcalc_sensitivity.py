@@ -48,6 +48,13 @@ for name, re_, pre in ENG:
     for d in [1, 2, 3, 4]:
         tc = (de[f"euler_heuristic_ruined_depth{d}_time"].mean() + de[f"euler_heuristic_ruined_depth{d}_split"].mean())*1000
         configs[f"{name} Euler d{d}"] = (de[f"euler_heuristic_ruined_depth{d}_perms"].mean(), de[f"euler_heuristic_ruined_depth{d}_cycle"].mean(), tc)
+# BVN_HW=1 (Ofek 2026-12-25, thesis Section 5.9): the times, N and C of the simulated circuits
+# (hls/rtl/hw_table.csv, at an assumed 1 GHz), in two panels, 1 GHz and 100 MHz; writes hw_winner_map
+HW = _os.environ.get("BVN_HW") == "1"
+if HW:
+    _h = pd.read_csv(REPO / "hls" / "rtl" / "hw_table.csv")
+    configs = {f"{e} " + s.replace("Radix B=", "B").replace("Euler depth ", "Euler d"): (n, c, us / 1e3)
+               for e, s, n, c, us in zip(_h.engine, _h.setup, _h.N_hw, _h.C_hw, _h.hw_us)}
 labels = list(configs)
 NCT = np.array([configs[l] for l in labels])
 
@@ -80,6 +87,9 @@ SCALES = [
     (1/256.,  r"$T_{\mathrm{parallel}}/256$"),
     (0.0,     r"$T_{\mathrm{parallel}}=0$ (prescheduled)"),
 ]
+if HW:   # the factor on every time: a clock ten times slower takes ten times longer
+    PANELS = (1.0, 10.0)
+    SCALES = [(1.0, "1 GHz"), (10.0, "100 MHz")]
 bvn_i = labels.index("Hungarian unsplit")
 wins = []
 for s, _ in SCALES:
@@ -123,6 +133,8 @@ plt.rcParams.update(PAPER_RC)
 SCALES = [(s, r"measured $T_{\mathrm{parallel}}$" if s == 1.0
            else rf"$T_{{\mathrm{{parallel}}}}/{round(1 / s)}$") for s, _ in SCALES]
 from src.plotting.venue import FULL_W, SAND
+if HW:
+    SCALES = [(1.0, r"clock of $1$\,GHz"), (10.0, r"clock of $100$\,MHz")]
 # SAND (LIPIcs): the whole text width, each map a little taller (Ofek 2026-11-29)
 W_IN, L_IN, R_IN, MAP_H, GAP_IN, TOP_IN, BOT_IN = (FULL_W, 0.62, 0.16, 1.4 if SAND else 1.2,
                                                    0.33, 0.28, 0.42)
@@ -206,6 +218,8 @@ def draw_engine_style(ax, wf, w):
                     fontsize=4.5, rotation=ang, rotation_mode="anchor",
                     bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.9))
             continue
+        if HW and rest.startswith("B"):   # the Radix regions are triangles: the label at their centre
+            reaches = False
         ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
                 transform=ax.transAxes, ha="left" if small else "center", va="center",
                 fontsize=5.5 if HALF else 6 if SIDE else 7,
@@ -271,6 +285,7 @@ if ENGINE_STYLE:   # the legend of the shortened copy's Figure 4, one row below 
                    ncol=3 if HALF else len(h),
                    frameon=False, handlelength=1.2, columnspacing=0.8, handletextpad=0.3,
                    fontsize=8)
-fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity{SUF}.pdf", dpi=600)
-fig.savefig(f"{OUT}/winner_map_tcalc_sensitivity{SUF}.png", dpi=140)
-print("saved winner_map_tcalc_sensitivity")
+NAME = "hw_winner_map" if HW else "winner_map_tcalc_sensitivity"
+fig.savefig(f"{OUT}/{NAME}{SUF}.pdf", dpi=600)
+fig.savefig(f"{OUT}/{NAME}{SUF}.png", dpi=140)
+print(f"saved {NAME}{SUF}")
