@@ -15,6 +15,7 @@ Run (PowerShell): $env:BVN_VENUE='sand'; .venv\\Scripts\\python.exe -m src.plott
 Output: PLOTS/deep_euler.pdf|png, and the numbers it draws in run/deep_euler_2026_12/summary.txt
 """
 import glob
+import os
 
 import numpy as np
 import pandas as pd
@@ -50,6 +51,7 @@ def load(engine):
     return out, len(d)
 
 
+THESIS = os.environ.get("BVN_THESIS") == "1"   # the thesis: labelled time ticks, own file (2026-12-26)
 plt.rcParams.update(PAPER_RC)
 L_IN, R_IN, GAPX_IN, MAP_H, TOP_IN, BOT_IN = 0.50, 0.08, 0.55, 1.35, 0.06, 0.78
 W = (FULL_W - L_IN - R_IN - GAPX_IN) / 2
@@ -82,11 +84,18 @@ for j, ax in enumerate(axes):
     ax.annotate(f"({'ab'[j]})", (0.5, 0), xycoords="axes fraction", xytext=(0, -23),
                 textcoords="offset points", ha="center", va="top")
 axes[0].set_ylim(top=1000)
+if THESIS:
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullFormatter
+    axes[0].yaxis.set_major_locator(FixedLocator([20, 50, 100, 200, 500]))
+    axes[0].yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axes[0].yaxis.set_minor_formatter(NullFormatter())
+    axes[0].set_ylabel(r"$T_{\mathrm{parallel}}$ [ms]", labelpad=1)
+NAME = "deep_euler_thesis" if THESIS else "deep_euler"
 h, l = axes[0].get_legend_handles_labels()
 h.append(plt.Line2D([], [], color="0.3", ls="--", lw=0.7)); l.append("split alone")
 fig.legend(h, l, loc="lower center", ncol=5, frameon=False, bbox_to_anchor=(0.5, 0.0),
            handlelength=1.8, columnspacing=1.2)
-fig.savefig(PLOTS / "deep_euler.pdf")
-fig.savefig(PLOTS / "deep_euler.png", dpi=140)
+fig.savefig(PLOTS / f"{NAME}.pdf")
+fig.savefig(PLOTS / f"{NAME}.png", dpi=140)
 open(RUN / "summary.txt", "w", encoding="utf-8").write("\n\n".join(lines) + "\n")
 print("\n\n".join(lines))

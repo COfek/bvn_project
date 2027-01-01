@@ -1,0 +1,32 @@
+=== MoE throughput: 54 matrices, mean S 25202, mean entry 68.9, largest entry 245
+  B = 16
+    plane x1   row sums  1713.6 -  2245.0   S*  2254.6   B^k S*     2255   (present in 54 matrices)
+    plane x16  row sums   610.4 -  1366.0   S*  1462.8   B^k S*    23404   (present in 54 matrices)
+    bound sum_k B^k S* / S = 1.022
+  B = 8
+    plane x1   row sums   789.6 -   999.2   S*  1007.8   B^k S*     1008   (present in 54 matrices)
+    plane x8   row sums   554.8 -  1056.6   S*  1172.1   B^k S*     9377   (present in 54 matrices)
+    plane x64  row sums    73.9 -   261.1   S*   295.5   B^k S*    18912   (present in 54 matrices)
+    bound sum_k B^k S* / S = 1.182
+=== MoE mmlu: 54 matrices, mean S 4554, mean entry 12.5, largest entry 73
+  B = 16
+    plane x1   row sums   624.6 -  2167.9   S*  2167.9   B^k S*     2168   (present in 54 matrices)
+    plane x16  row sums     0.0 -   165.6   S*   172.2   B^k S*     2755   (present in 54 matrices)
+    bound sum_k B^k S* / S = 1.114
+  B = 8
+    plane x1   row sums   548.7 -   992.3   S*  1013.8   B^k S*     1014   (present in 54 matrices)
+    plane x8   row sums     2.4 -   466.0   S*   466.1   B^k S*     3729   (present in 54 matrices)
+    plane x64  row sums     0.0 -     1.3   S*     1.4   B^k S*       87   (present in 14 matrices)
+    bound sum_k B^k S* / S = 1.065
+
+Slowest plane [ms] with and without Augment, and the share of its extractions without a perfect matching (mean over the matrices of the family):
+                              slowest_with_repair_ms  slowest_without_repair_ms  share_not_perfect
+family         B  engine                                                                          
+MoE mmlu       8  GW Dynamic                 302.839                    114.391              0.564
+                  GW Static                  207.803                     64.396              0.676
+               16 GW Dynamic                 324.530                    218.141              0.721
+                  GW Static                  243.855                    132.145              0.792
+MoE throughput 8  GW Dynamic                 447.386                    115.751              0.439
+                  GW Static                  265.361                     60.785              0.415
+               16 GW Dynamic                 325.456                    204.810              0.489
+                  GW Static                  202.583                    125.213              0.460

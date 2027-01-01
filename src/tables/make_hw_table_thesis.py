@@ -9,6 +9,7 @@ import itertools
 
 import numpy as np
 import pandas as pd
+from scipy.optimize import linprog
 
 from src.utils.paths import PAPER, REPO
 
@@ -29,6 +30,12 @@ def shares(times):
     X, R = np.meshgrid(np.logspace(-9, -3, 440), np.logspace(np.log10(5), 3, 220))
     w = np.argmin([x + X * (n + c * R) for x, n, c in zip(times, N, C)], axis=0)
     return {L[i]: 100 * (w == i).mean() for i in np.unique(w)}
+
+
+def best_somewhere(i):
+    """Is there any switch, T_config and T_unit >= 0, on which setup i attains the smallest DCT?"""
+    A = np.column_stack([(N[i] - N) / 1e3, (C[i] - C) / 1e3])
+    return linprog([0, 0], A_ub=A, b_ub=(t - t[i]) * 1e6, bounds=[(0, None)] * 2).status == 0
 
 
 def table(star):
@@ -73,6 +80,15 @@ if __name__ == "__main__":
     for ghz in (1, 0.1):
         d = shares(t / ghz)
         print(f"{ghz} GHz: {len(d)} winners, unsplit {sum(v for k, v in d.items() if 'unsplit' in k):.1f}%,", {k: round(v, 1) for k, v in d.items()})
+        X, R = np.meshgrid(np.logspace(-9, -3, 440), np.logspace(np.log10(5), 3, 220))
+        dct = np.array([x + X * (n + c * R) for x, n, c in zip(t / ghz, N, C)])
+        won, gain = np.array(L)[dct.argmin(axis=0)], 1 - dct.min(axis=0) / dct[[i for i, k in enumerate(L) if "unsplit" in k]].min(axis=0)
+        euler, radix = np.char.find(won, "Euler") >= 0, np.char.find(won, "Radix") >= 0
+        print(f"  Euler at most {gain[euler].max():.2%} below the best unsplit; Radix wins up to T_config = {X[radix].max() * 1e9:.0f} ns")
+    some = {L[i] for i in range(len(L)) if best_somewhere(i)}
+    print(f"not dominated and best on some switch: {len(some & hw)}, {sorted(some & hw)}")
+    two = T[T.setup == "Radix B=2"]
+    print(f"base 2, slowest over fastest engine: circuits {two.hw_us.max() / two.hw_us.min():.0f}, software {two.sw_ms.max() / two.sw_ms.min():.1f}")
     # the four circuits (WWFA, GW, Hungarian, Euler split) each at its own clock
     split = T.split_us.values / 1e6
     unit = T.engine.map({"WWFA": 0, "GW Static": 1, "GW Dynamic": 1, "Hungarian": 2}).values

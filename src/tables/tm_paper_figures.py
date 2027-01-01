@@ -383,7 +383,8 @@ def tab_euler_vs_radix(regime, fname="tm_tab_euler_vs_radix.tex"):
     print(f"wrote {fname}")
 
 
-def tab_compare(a=PRIMARY, b=BASELINE, fname="tm_tab_comparison.tex"):
+def tab_compare(a=PRIMARY, b=BASELINE, fname="tm_tab_comparison.tex", names=None):
+    """names: {config: row label}, the rows to print; the thesis names more of them than the papers."""
     # the second workload's column head: "Unif." (uniform workload) unless the paper defines \WLabbr;
     # the shortened SAND copy sets it to "WS" (weighted-sum workload; Chen, via Ofek 2026-12-08)
     L = [r"\providecommand{\WLabbr}{Unif.}",
@@ -393,13 +394,14 @@ def tab_compare(a=PRIMARY, b=BASELINE, fname="tm_tab_comparison.tex"):
          r"\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}",
          r"\textbf{Engine} & \textbf{Splitting} & TM & \WLabbr & TM & \WLabbr & TM & \WLabbr \\",
          r"\midrule"]
-    key = ["BvN", "B2", "Euler d4"]
+    names = names or {"BvN": "Unsplit", "B2": "B2", "Euler d4": "Euler d4"}
+    key = list(names)
     for i, (name, _, _) in enumerate(ENG):
         da, db = sub(a, name), sub(b, name)
-        L.append(r"\multirow{3}{*}{%s}" % name)
+        L.append(r"\multirow{%d}{*}{%s}" % (len(key), name))
         for c in key:
             ra, rb = da.loc[c], db.loc[c]
-            lbl = "Unsplit" if c == "BvN" else c
+            lbl = names[c]
             L.append(f"  & {lbl} & {_fmt(ra.runtime_ms,1)} & {_fmt(rb.runtime_ms,1)} & "
                      f"{_fmt(ra.N)} & {_fmt(rb.N)} & {ra.C/S_of(a):.3f} & "
                      f"{rb.C/S_of(b):.3f} " + r"\\")

@@ -3,8 +3,9 @@
 // global order (value descending, row, column). The order is strict, so the stable outcome is unique: the greedy matching.
 // Repair: one BFS row per clock with bit masks, two clocks per hop when the path is flipped. Columns reached by a search
 // that failed lead to no free column, so the later searches of the same matching skip them.
+// REP=0 leaves the repair out (the matching of an odd Euler split, one=1, keeps it).
 // Timing: ARB clocks per arbitration, RST clocks to restart a bumped row's list read, MT clocks for the minimum tree.
-module gw #(parameter N=256, W=14, DYN=0, ARB=3, RST=2, MT=3) (
+module gw #(parameter N=256, W=14, DYN=0, REP=1, ARB=3, RST=2, MT=3) (
   input logic clk, rst, ld_v, one, input logic [W-1:0] ld_x [N],   // load: column (row + k) mod N at clock k
   output logic cfg_v, output logic [W-1:0] cfg_w, output logic [8:0] cfg_c [N], output logic done,
   output logic [31:0] c_sort, c_greedy, c_repair, c_step, c_wait);
@@ -100,7 +101,7 @@ module gw #(parameter N=256, W=14, DYN=0, ARB=3, RST=2, MT=3) (
         if (!busy) begin
           for (int r=0;r<N;r++) begin fr[r]=rs[r]!=HELD; r2v[r]=rs[r]==HELD; r2c[r]=L[cur][r][ptr[r]].c; colfree[r]=!cv[r]; end
           for (int r=0;r<N;r++) if (adj[r]==0) fr[r]=0;     // a drained row has nothing to repair
-          hopeless='0; w=4'(MT+2); st=fr!=0?RNEXT:STEP; end end
+          hopeless='0; w=4'(MT+2); st=(REP!=0 || one) && fr!=0?RNEXT:STEP; end end
       RNEXT: begin c_repair=c_repair+1;
         if (fr==0) begin w=4'(MT+2); st=STEP; end
         else begin root=ix'(nxt(fr,0)); fr[root]=0; scur=root; sv=1; V=hopeless; bh=0; bt=0; st=RBFS; end end

@@ -165,6 +165,12 @@ ENGCOL = {"Hungarian": "#0072B2", "GW Dynamic": "#D55E00", "GW Static": "#009E73
           "WWFA": "#CC79A7"}
 
 
+# BVN_THESIS=1 (the thesis, 2026-12-26): every region also carries its engine's letter, given in the
+# legend, so that the map reads in greyscale; use BVN_OUT_SUFFIX for a file of its own
+THESIS = _os.environ.get("BVN_THESIS") == "1"
+TAG = {"Hungarian": "H", "GW Dynamic": "D", "GW Static": "S", "WWFA": "W"}
+
+
 def split_name(lab):
     for e in ENGCOL:
         if lab.startswith(e):
@@ -197,10 +203,12 @@ def draw_engine_style(ax, wf, w):
         rest = split_name(labels[x])[1]
         lab = ("$d{=}" + rest[len("Euler d"):] + "$") if rest.startswith("Euler d") else (
             "unsplit" if rest == "unsplit" else "$B{=}" + rest[1:] + "$")
+        if THESIS:   # the engine's letter as well, so the map can be read without its colours
+            lab = TAG[split_name(labels[x])[0]] + r"\," + lab
         small = m.mean() < 0.03
         # at the usual height when the region reaches it there, else at the region's centre
         reaches = np.any((np.abs(fx - fx[k]) < 0.02) & (np.abs(fy - 0.62) < 0.02))
-        narrow = SIDE and (fx.max() - fx.min()) < 0.09   # half-width maps: on its side, centred
+        narrow = SIDE and (fx.max() - fx.min()) < (0.09 if not THESIS or rest.startswith("B") else 0.2 if rest == "unsplit" else 0.125)   # half-width maps: on its side, centred
         if narrow:
             ax.text((fx.min() + fx.max()) / 2, 0.62, lab, transform=ax.transAxes, ha="center",
                     va="center", fontsize=6, rotation=90,
@@ -215,12 +223,12 @@ def draw_engine_style(ax, wf, w):
             ang = np.degrees(np.arctan2(v[1], v[0]))
             ang = ang - 180 if ang > 90 else ang + 180 if ang <= -90 else ang
             ax.text(fx[k], fy[k], lab, transform=ax.transAxes, ha="center", va="center",
-                    fontsize=4.5, rotation=ang, rotation_mode="anchor",
+                    fontsize=5.5 if THESIS else 4.5, rotation=ang, rotation_mode="anchor",
                     bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.9))
             continue
         if HW and rest.startswith("B"):   # the Radix regions are triangles: the label at their centre
             reaches = False
-        ax.text(fx.min() + 0.006 if small else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
+        ax.text(fx.min() + 0.006 if small else max(fx[k], 0.09) if THESIS else fx[k], fy[k] if (small or not reaches) else 0.62, lab,
                 transform=ax.transAxes, ha="left" if small else "center", va="center",
                 fontsize=5.5 if HALF else 6 if SIDE else 7,
                 bbox=dict(fc="white", ec="none", pad=0.5 if HALF else 1.0, alpha=0.9))
@@ -277,14 +285,14 @@ fig.text(0.08 / W_IN, (BOT_IN + (MAP_H if SIDE else NPAN * MAP_H + (NPAN - 1) * 
 if ENGINE_STYLE:   # the legend of the shortened copy's Figure 4, one row below the maps
     engs = sorted({split_name(labels[x])[0] for x in winners_all}, key=list(ENGCOL).index)
     with plt.rc_context({"hatch.linewidth": 0.8, "hatch.color": "white"}):
-        h = [Patch(color=ENGCOL[e], label=e) for e in engs]
-        h += [Patch(facecolor="#888888", label="Euler splitting"),
+        h = [Patch(color=ENGCOL[e], label=f"{e} ({TAG[e]})" if THESIS else e) for e in engs]
+        h += [Patch(facecolor="#888888", label="Euler" if THESIS else "Euler splitting"),
               Patch(facecolor="#888888", hatch="///", edgecolor="white", label="Radix"),
               Patch(facecolor="#888888", hatch="..", edgecolor="white", label="unsplit")]
         fig.legend(handles=h, loc="lower center", bbox_to_anchor=(0.5, 0.0),
                    ncol=3 if HALF else len(h),
-                   frameon=False, handlelength=1.2, columnspacing=0.8, handletextpad=0.3,
-                   fontsize=8)
+                   frameon=False, handlelength=1.2, columnspacing=0.6 if THESIS else 0.8, handletextpad=0.3,
+                   fontsize=7.2 if THESIS else 8)
 NAME = "hw_winner_map" if HW else "winner_map_tcalc_sensitivity"
 fig.savefig(f"{OUT}/{NAME}{SUF}.pdf", dpi=600)
 fig.savefig(f"{OUT}/{NAME}{SUF}.png", dpi=140)

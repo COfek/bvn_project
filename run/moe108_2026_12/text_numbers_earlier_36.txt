@@ -1,0 +1,84 @@
+36 matrices, per family {'MoE mmlu': 18, 'MoE throughput': 18}
+column skew 1.323 to 7.126
+family         MoE mmlu  MoE throughput
+S             4553.1111      25193.2778
+largest         41.6667        160.2778
+entry           12.4839         68.8544
+nonzero          0.9557          1.0000
+bound/S B=16     1.1141          1.0227
+bound/S B=8      1.0645          1.1841
+bound/S B=4      1.1325          1.1996
+bound/S B=2      1.2646          1.3419 
+largest entry {'MoE mmlu': 72, 'MoE throughput': 244}
+
+T_parallel, unsplit over B = 2:
+ regime          engine    
+MoE mmlu        GW Dynamic    13.8
+                GW Static     15.8
+                Hungarian     28.5
+                WWFA          26.5
+MoE throughput  GW Dynamic    71.5
+                GW Static     66.5
+                Hungarian     84.3
+                WWFA          87.8
+
+C/S over the bound:
+                              16     8      4      2 
+regime         engine                                
+MoE mmlu       GW Dynamic  1.007  1.041  1.025  1.084
+               GW Static   1.001  1.000  1.001  1.018
+               Hungarian   1.019  1.045  1.034  1.094
+               WWFA        1.014  1.020  1.017  1.008
+MoE throughput GW Dynamic  1.016  1.066  1.066  1.080
+               GW Static   1.012  1.012  1.012  1.016
+               Hungarian   1.015  1.068  1.069  1.082
+               WWFA        1.013  1.005  1.005  1.003
+
+C/S range over the engines:
+ regime      MoE mmlu  MoE throughput
+config                              
+B16    min     1.115           1.035
+       max     1.135           1.039
+B2     min     1.274           1.346
+       max     1.383           1.452
+B4     min     1.133           1.206
+       max     1.171           1.282
+B8     min     1.065           1.191
+       max     1.112           1.265
+BvN    min     1.004           1.001
+       max     1.052           1.024
+
+unsplit C = S exactly: 8 matrices, 30 decompositions, median share of full permutations 0.249
+strong engines, unsplit C/S: 1.0000 to 1.0626; means
+ regime          engine    
+MoE mmlu        GW Dynamic    1.0037
+                GW Static     1.0043
+                Hungarian     1.0042
+                WWFA          1.0525
+MoE throughput  GW Dynamic    1.0014
+                GW Static     1.0238
+                Hungarian     1.0095
+                WWFA          1.0146
+
+DCT at T_config = 10 us, over T_unit:
+   MoE mmlu [('0.001 us', 'WWFA B2'), ('28.8 us', 'WWFA B4'), ('175 us', 'GW Static B4'), ('254 us', 'WWFA B8'), ('1.1e+03 us', 'GW Dynamic BvN')]
+      GW Dynamic: some Radix base ahead of unsplit up to T_unit = 631 us
+      GW Static: some Radix base ahead of unsplit up to T_unit = 1222 us
+      Hungarian: some Radix base ahead of unsplit up to T_unit = 5408 us
+      WWFA: some Radix base ahead of unsplit up to T_unit = 1786 us
+   MoE throughput [('0.001 us', 'WWFA B2'), ('5.48 us', 'WWFA B4'), ('42.3 us', 'WWFA B16'), ('347 us', 'GW Static B16'), ('2.69e+03 us', 'WWFA BvN'), ('5.07e+03 us', 'GW Dynamic BvN')]
+      GW Dynamic: some Radix base ahead of unsplit up to T_unit = 3864 us
+      GW Static: some Radix base ahead of unsplit up to T_unit = 10000 us
+      Hungarian: some Radix base ahead of unsplit up to T_unit = 10000 us
+      WWFA: some Radix base ahead of unsplit up to T_unit = 2223 us
+
+                               slowest_with_repair_ms  share_not_perfect  slowest_without_repair_ms
+family         B  engine                                                                          
+MoE mmlu       8  GW Dynamic                 304.073              0.563                    111.344
+                  GW Static                  205.010              0.675                     59.828
+               16 GW Dynamic                 323.536              0.721                    214.446
+                  GW Static                  239.202              0.792                    126.863
+MoE throughput 8  GW Dynamic                 449.078              0.439                    114.672
+                  GW Static                  262.831              0.416                     58.572
+               16 GW Dynamic                 328.908              0.493                    203.449
+                  GW Static                  201.849              0.464                    121.171

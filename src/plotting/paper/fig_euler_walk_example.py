@@ -113,6 +113,7 @@ H = float(os.environ.get("BVN_R7_H", 1.07))       # about 77 pt, Chen's target
 # white with a dark outline (the paper's, chosen by Chen and Ofek 2026-12-06); none = plain dots
 # without labels
 VSTYLE = os.environ.get("BVN_R7_VSTYLE", "hollow")
+THESIS = os.environ.get("BVN_THESIS") == "1"   # the thesis: blue edges dashed (greyscale), larger numbers
 DX = 0.53                                         # distance between neighbouring vertices
 Y_ROW, Y_COL = 0.29, 0.93                          # rows along the bottom, columns along the top
 RV = 0.072                                         # vertex radius
@@ -120,6 +121,8 @@ RL = 0.048                                         # radius of a step label
 BEND, BEND_DIAG = 0.12, 0.17                       # bend of a parallel edge (control point, inches):
                                                    # a vertical pair, a diagonal pair
 VFS, LFS, MFS, SFS, TFS = 5.6, 5.2, 8, 6.5, 8      # vertex, step label, matrices, count, title
+if THESIS:
+    Y_ROW, Y_COL, RL, LFS = 0.29, H - 0.14, 0.058, 6.4
 
 
 def xy(v, x0):
@@ -149,7 +152,8 @@ def draw_panel(ax, walk, red, blue, x0, title, label_t):
         pts = bezier(p, q, side, ts)
         keep = (np.hypot(*(pts - p).T) > RV + 0.004) & (np.hypot(*(pts - q).T) > RV + 0.012)
         ax.add_patch(FancyArrowPatch(path=Path(pts[keep]), arrowstyle="-|>", mutation_scale=4.5,
-                                     color=col, lw=0.8, zorder=3))
+                                     color=col, lw=0.8, zorder=3,
+                                     linestyle=(0, (3, 1.2)) if THESIS and v >= N else "-"))
         t = label_t.get((i, j), 0.5)
         lp = bezier(p, q, side, [t])[0]
         ax.add_patch(Circle(lp, RL, facecolor="white", edgecolor=col, lw=0.6, zorder=5))

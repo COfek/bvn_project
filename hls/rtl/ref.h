@@ -8,6 +8,9 @@
 #include <cstring>
 #include <cstdint>
 constexpr int N=256;
+#ifndef REPAIR
+#define REPAIR 1                                  // 0: the greedy engines without Augment (run_noaug.sh)
+#endif
 using Mat=std::vector<int>;                       // N*N
 struct Cfg{int w; std::array<short,N> c;};        // c[r] = column, N if unmatched
 using Dec=std::vector<Cfg>;
@@ -22,7 +25,7 @@ inline Dec ref_gw(Mat M,bool dyn,bool one=false){ Dec D; std::vector<int> o; for
   for(;;){ o.erase(std::remove_if(o.begin(),o.end(),[&](int e){return !M[e];}),o.end()); if(o.empty())return D;
     int rc[N],cr[N],fr[N],q[N+1]; std::fill(rc,rc+N,-1);std::fill(cr,cr+N,-1);
     for(int e:o){int r=e/N,c=e%N; if(rc[r]<0&&cr[c]<0){rc[r]=c;cr[c]=r;}}
-    for(int r=0;r<N;r++)if(rc[r]<0){ bool v[N]={0}; int h=0,t=0,f=-1; q[t++]=r;
+    for(int r=0;r<N;r++)if((REPAIR||one)&&rc[r]<0){ bool v[N]={0}; int h=0,t=0,f=-1; q[t++]=r;
       while(h<t&&f<0){int u=q[h++]; for(int c=0;c<N;c++)if(M[u*N+c]&&!v[c]){v[c]=1;fr[c]=u; if(cr[c]<0){f=c;break;} q[t++]=cr[c];}}
       while(f>=0){int p=fr[f],pc=rc[p]; rc[p]=f;cr[f]=p;f=pc;} }
     Cfg k; k.w=1<<30; for(int r=0;r<N;r++){k.c[r]=rc[r]<0?N:rc[r]; if(rc[r]>=0)k.w=std::min(k.w,M[r*N+rc[r]]);}

@@ -116,6 +116,16 @@ if PANEL_H < 2.0:   # the shorter panels of the shortened SAND copy: the four "u
         # Hungarian's (640 ms), so their two labels move apart
         LABEL_OFFSET.update({(0, "Hungarian", "unsplit"): (-4, 4, "r"), (0, "GW Static", "unsplit"): (-4, 0, "r"),
                              (0, "GW Dynamic", "unsplit"): (-4, -1, "r")})
+# BVN_THESIS=1 (the thesis, 2026-12-26): labels that hid a point or were dropped are moved, and the
+# SAND settings of the environment stay as they are; the papers' files are not touched (own suffix)
+THESIS = os.environ.get("BVN_THESIS") == "1"
+if THESIS:
+    LABEL_OFFSET.update({(0, "WWFA", "unsplit"): (4, -9), (0, "Hungarian", "16"): (4, 3),
+                         (3, "GW Dynamic", "unsplit"): (-4, 0, "r"), (3, "Hungarian", "unsplit"): (-4, 2, "r"),
+                         (3, "GW Dynamic", "16"): (3, -10), (3, "Hungarian", "16"): (3, -10),
+                         (3, "GW Static", "16"): (-4, -2, "r"), (3, "WWFA", "16"): (4, 3),
+                         (3, "Hungarian", "8"): (2, -10), (3, "GW Dynamic", "8"): (-4, -5, "r"),
+                         (3, "GW Dynamic", "4"): (-4, -4, "r")})
 plt.rcParams.update(rc)
 figs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(4)]
 axes = [ax for _, ax in figs]
@@ -221,6 +231,8 @@ if not CUSTOM:
 _lo, _hi = axes[0].get_xlim()
 axes[3].set_xlim(_lo, _hi + 0.05 * (_hi - _lo))   # room for the B = 2 labels at the right edge
 axes[3].set_ylim(top=axes[3].get_ylim()[1] * 1.5)
+if THESIS:
+    axes[3].set_ylim(bottom=330)   # room for the labels below Hungarian's points
 lo, hi = axes[3].get_ylim()
 if not CUSTOM:
     axes[3].yaxis.set_major_locator(FixedLocator([v for v in N_TICKS + [10000] if lo <= v <= hi]))
@@ -240,8 +252,8 @@ def place_labels(ax, labs):
         mode = off[2] if len(off) == 3 else ""
         ax.annotate(
             t, (x, y), xytext=off[:2], textcoords="offset points", fontsize=FS, color=col,
-            ha={"r": "right", "c": "center", "a": "center"}.get(mode, "left"),
-            va={"r": "center", "c": "top", "a": "bottom", "b": "top", "l": "bottom"}.get(mode, "baseline"),
+            ha={"r": "right", "c": "center", "a": "center", "c+": "center"}.get(mode, "left"),
+            va={"r": "center", "c": "top", "a": "bottom", "c+": "bottom", "b": "top", "l": "bottom"}.get(mode, "baseline"),
             arrowprops=(dict(arrowstyle="-|>", mutation_scale=5, color=col, lw=0.6, shrinkA=0, shrinkB=3,
                              relpos=(0.1, 0)) if mode == "l" else None),
             path_effects=[patheffects.withStroke(linewidth=2, foreground="white")])
@@ -396,6 +408,8 @@ DEPTH_OFFSET.update({(1, "GW Static", str(d)): (-9, -3) for d in DEPTHS})
 FULL_DEPTH_LABELS = os.environ.get("BVN_FULL_DEPTH_LABELS") == "1"
 if FULL_DEPTH_LABELS:
     DEPTH_OFFSET.update({(1, "Hungarian", "3"): (-4, 0, "r"), (1, "GW Static", "3"): (4, -2)})
+if THESIS:
+    DEPTH_OFFSET.update({(1, "WWFA", "unsplit"): (-2, 5, "c+"), (1, "Hungarian", "4"): (0, -5, "c")})
 efigs = [plt.subplots(figsize=(PANEL_W, PANEL_H)) for _ in range(3)]
 eaxes = [ax for _, ax in efigs]
 DEPTH_LABELS = [[], [], []]
@@ -495,7 +509,7 @@ if S_ref is not None:
     eaxes[2].annotate("$S$", (0.5 if os.environ.get("BVN_LINEAR") == "1" else 0.69, S_ref), xycoords=("axes fraction", "data"), xytext=(0, 3),
                       textcoords="offset points", color="gray", ha="center")
     # room below the line C = S; with BVN_FULL_DEPTH_LABELS a row of labels stands there
-    eaxes[2].set_ylim(S_ref - (0.15 if FULL_DEPTH_LABELS else 0.08) * (eaxes[2].get_ylim()[1] - S_ref),
+    eaxes[2].set_ylim(S_ref - (0.2 if THESIS else 0.15 if FULL_DEPTH_LABELS else 0.08) * (eaxes[2].get_ylim()[1] - S_ref),
                       eaxes[2].get_ylim()[1])
 for ax in eaxes[:2]:
     ax.set_ylim(top=ax.get_ylim()[1] * 1.5)

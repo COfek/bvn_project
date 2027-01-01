@@ -66,6 +66,8 @@ def tfmt(v, _p):
 lines = [f"baseline WWFA B=2: N={NCT[BASE,0]:.0f}, C={NCT[BASE,1]:.0f}, T_parallel={NCT[BASE,2]:.2f} ms"]
 # In the style of Figure 5 (winner_map_tcalc_sensitivity.py with BVN_SIDE=1): the text width, two maps
 # side by side, (a) and (b) below them, the dashed line at T_unit = 10 T_config.
+THESIS = os.environ.get("BVN_THESIS") == "1"   # the thesis: contour labels inside the frame, own file
+NAME = "dct_gain_thesis" if THESIS else "dct_gain_over_bhavan"
 plt.rcParams.update(PAPER_RC)
 L_IN, R_IN, GAPX_IN, CB_IN, CBGAP_IN, MAP_H, TOP_IN, BOT_IN = 0.50, 0.50, 0.38, 0.08, 0.10, 1.25, 0.06, 0.55
 MAP_W = (FULL_W - L_IN - R_IN - GAPX_IN - CBGAP_IN - CB_IN) / 2
@@ -82,7 +84,20 @@ for j, (ax, (s, title)) in enumerate(zip(axes, [(1.0, r"measured $T_{\mathrm{par
     ratio = allD[BASE] / best
     pc = ax.pcolormesh(TC, R, ratio, cmap="viridis", vmin=1, vmax=1.4, shading="auto", rasterized=True)
     cs = ax.contour(TC, R, ratio, levels=[1.05, 1.1, 1.2, 1.3], colors="w", linewidths=0.6)
-    ax.clabel(cs, fmt=lambda v: f"{v:g}", fontsize=6)
+    if THESIS:   # labels at chosen heights, inside the frame (the automatic ones were cut by it)
+        spots = []
+        for lev, y in zip((1.05, 1.1, 1.2, 1.3), ((30, 110, 50, 200) if j == 0 else (None, None, 14, 60))):
+            if y is None:
+                continue
+            row = np.abs(np.log(rgrid / y)).argmin()
+            col = np.argmax(ratio[row] >= lev)
+            if 0 < col:
+                spots.append((tcfg[col], rgrid[row], lev))
+        for x_, y_, lev in spots:
+            ax.text(x_, y_, f"{lev:g}", fontsize=6.5, color="w", ha="center", va="center",
+                    bbox=dict(boxstyle="square,pad=0.08", fc="#31688e", ec="none"))
+    else:
+        ax.clabel(cs, fmt=lambda v: f"{v:g}", fontsize=6)
     ax.axhline(10, color="k", ls="--", lw=1.0)
     ax.set_xscale("log"); ax.set_yscale("log")
     ax.xaxis.set_major_formatter(FuncFormatter(tex_time))
@@ -104,7 +119,7 @@ for j, (ax, (s, title)) in enumerate(zip(axes, [(1.0, r"measured $T_{\mathrm{par
                      f"gain {ratio[m].min():.2f}x to {ratio[m].max():.2f}x, median {np.median(ratio[m]):.2f}x")
 axes[0].set_ylabel(r"ratio $r = T_{\mathrm{unit}}/T_{\mathrm{config}}$", labelpad=1)
 fig.colorbar(pc, cax=cax).set_label("gain", labelpad=2)
-fig.savefig(PLOTS / "dct_gain_over_bhavan.pdf", dpi=600)
-fig.savefig(PLOTS / "dct_gain_over_bhavan.png", dpi=140)
+fig.savefig(PLOTS / f"{NAME}.pdf", dpi=600)
+fig.savefig(PLOTS / f"{NAME}.png", dpi=140)
 open(OUT / "summary.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print("\n".join(lines))

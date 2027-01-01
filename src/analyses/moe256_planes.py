@@ -12,11 +12,13 @@ irregular plane many extractions have no perfect matching, and the repair search
 the share of the slowest plane's extractions without a perfect matching. Timed on an otherwise
 idle machine, one run per plane after a warm-up. Writes moe256_repair.csv (one row per matrix,
 base and engine) into BVN_RUN_ROOT/moe256/.
-Run with BVN_CAMPAIGN=2026_12 BVN_RUN_ROOT=run/fast_engines_2026_12 (before 2026-12-09 it timed the
+The thesis: MOE256_SAMPLES=9 BVN_RUN_ROOT=run/moe108_2026_12, the 108 matrices of moe256_clean_campaign.py.
+The SAND paper: BVN_CAMPAIGN=2026_12 BVN_RUN_ROOT=run/fast_engines_2026_12 (before 2026-12-09 it timed the
 old dense GW Static, heavy_static against heavy_static_noaug, on run/rerun_2026_11e).
 """
 from __future__ import annotations
 from src.utils.paths import REPO
+import gc
 import inspect
 import os
 import re
@@ -33,11 +35,12 @@ from src.algorithms.radix_decomposition import extract_digit_planes
 
 RUN = os.environ.get("BVN_RUN_ROOT", "run/fast_engines_2026_12")
 
+SAMPLES = int(os.environ.get("MOE256_SAMPLES", mc.SAMPLES))     # 9 for run/moe108_2026_12 (the thesis)
 traces = load_all(mc.mt.TRACES)
 mats = []
 for i, t in enumerate(traces):
     fam = "MoE mmlu" if "mmlu" in t.dataset else "MoE throughput"
-    for s in range(mc.SAMPLES):
+    for s in range(SAMPLES):
         mats.append((fam, mc.matrix_for(i, s, t)))
 
 rows = []
@@ -98,6 +101,7 @@ for m, (fam, M) in enumerate(mats):
             for tag, f in (("with", f_aug), ("without", f_no)):
                 worst, share = 0.0, np.nan
                 for P in planes:
+                    gc.collect()                       # no collector pass inside the timed call
                     t0 = time.perf_counter()
                     _, ms = f(P.copy(), 0, 1e-9)
                     dt = time.perf_counter() - t0
@@ -112,6 +116,6 @@ for m, (fam, M) in enumerate(mats):
 o = pd.DataFrame(out)
 o.to_csv(os.path.join(str(REPO), RUN, "moe256", "moe256_repair.csv"), index=False)
 print("\nSlowest plane [ms] with and without Augment, and the share of its extractions without a "
-      "perfect matching (mean over 18 matrices):")
+      "perfect matching (mean over the matrices of the family):")
 print(o.groupby(["family", "B", "engine"])[["slowest_with_repair_ms", "slowest_without_repair_ms",
                                             "share_not_perfect"]].mean().round(3).to_string())

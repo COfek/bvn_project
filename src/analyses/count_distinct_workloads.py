@@ -15,6 +15,8 @@ pairs; partial matchings count as the same only if they are equal sets.
 
     .venv\\Scripts\\python.exe -m src.analyses.count_distinct_workloads --workers 20
 Output: run/distinct_configurations_2026_12/workloads_per_matrix.csv
+The thesis's 108 MoE matrices (moe256_clean_campaign.py), MoE only: add --moe-samples 9, which writes
+run/moe108_2026_12/moe256/distinct_per_matrix.csv.
 """
 from __future__ import annotations
 
@@ -110,14 +112,18 @@ def moe_job(i, s):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 4))
+    ap.add_argument("--moe-samples", type=int, default=0, help="only the MoE matrices, this many per trace")
     a = ap.parse_args()
     out = os.path.join(str(REPO), "run", "distinct_configurations_2026_12", "workloads_per_matrix.csv")
+    if a.moe_samples:
+        out = os.path.join(str(REPO), "run", "moe108_2026_12", "moe256", "distinct_per_matrix.csv")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     n_traces = len(load_all(mc.mt.TRACES))
     rows = []
     with ProcessPoolExecutor(a.workers) as ex:
-        futs = [ex.submit(tm_job, r, m) for r in range(len(tm.REGIMES)) for m in range(tm.N_MATRICES)]
-        futs += [ex.submit(moe_job, i, s) for i in range(n_traces) for s in range(mc.SAMPLES)]
+        futs = [] if a.moe_samples else \
+            [ex.submit(tm_job, r, m) for r in range(len(tm.REGIMES)) for m in range(tm.N_MATRICES)]
+        futs += [ex.submit(moe_job, i, s) for i in range(n_traces) for s in range(a.moe_samples or mc.SAMPLES)]
         for j, fu in enumerate(as_completed(futs), 1):
             rows.extend(fu.result())
             print(f"{j}/{len(futs)} matrices", flush=True)
